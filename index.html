@@ -157,6 +157,7 @@ p { margin: 5px 0; }
 }
 .watch { margin-top: 8px; font-size: 0.88rem; }
 .watch strong { color: var(--warn); }
+.legend { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
 .journey { margin-top: 16px; display: grid; gap: 14px; }
 .city-card {
   padding: 16px;
@@ -220,15 +221,20 @@ p { margin: 5px 0; }
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--card);
 }
 .mini-map svg { display: block; width: 100%; height: auto; }
-.mm-bg { fill: var(--bg); }
-.mm-route-soft { fill: none; stroke: var(--border); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.mm-bg { fill: var(--card); }
+.mm-water { fill: var(--accent-soft); }
+.mm-coast { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.6; }
+.mm-border { fill: none; stroke: var(--border); stroke-width: 1.2; }
+.mm-state { fill: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.65; }
+.mm-route-soft { fill: none; stroke: var(--card); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
 .mm-route { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .mm-dot { fill: var(--muted); }
 .mm-halo { fill: var(--accent); opacity: 0.22; }
 .mm-active { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.mm-label-halo { fill: none; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
 .mm-label { fill: var(--text); font-size: 10px; font-weight: 700; }
 .mini-foot {
   display: flex;
@@ -260,6 +266,16 @@ p { margin: 5px 0; }
   padding: 10px 0;
   border-top: 1px solid var(--border);
 }
+.stop-row.preferred {
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border-top-color: transparent;
+  background: var(--accent-soft);
+}
+.stop-row.preferred.dog { border-left: 4px solid var(--accent); }
+.stop-row.preferred.rest { border-left: 4px solid var(--ok); }
+.stop-row.preferred.loves { border-left: 4px solid var(--warn); }
 .stop-main { flex: 1 1 260px; min-width: 0; }
 .stop-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .type-tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 6px; }
@@ -497,6 +513,43 @@ const ROUTE_GEOJSON = {
   ]
 };
 
+const BASEMAP_GEOJSON = {
+  type: "FeatureCollection",
+  features: [
+    {
+      type: "Feature",
+      geometry: { type: "Polygon", coordinates: [[
+        [-126, 42], [-124.4, 42], [-124.2, 40.4], [-123.8, 39.4], [-123.0, 38.0],
+        [-122.5, 37.8], [-122.5, 37.0], [-121.9, 36.6], [-121.0, 35.7],
+        [-120.6, 34.5], [-118.5, 34.0], [-117.1, 32.5], [-126, 32.5], [-126, 42]
+      ]] },
+      properties: { kind: "water" }
+    },
+    {
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: [
+        [-124.4, 42], [-124.2, 40.4], [-123.8, 39.4], [-123.0, 38.0],
+        [-122.5, 37.8], [-122.5, 37.0], [-121.9, 36.6], [-121.0, 35.7],
+        [-120.6, 34.5], [-118.5, 34.0], [-117.1, 32.5]
+      ] },
+      properties: { kind: "coast" }
+    },
+    {
+      type: "Feature",
+      geometry: { type: "MultiLineString", coordinates: [
+        [[-120.0, 42.0], [-120.0, 39.0], [-114.63, 35.0], [-114.73, 34.0], [-114.63, 32.72]],
+        [[-109.05, 31.33], [-109.05, 37.0], [-103.0, 37.0]],
+        [[-103.0, 37.0], [-103.0, 41.0]]
+      ] },
+      properties: { kind: "border" }
+    },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-119.5, 36.5] }, properties: { kind: "state", label: "CA" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-112.5, 34.2] }, properties: { kind: "state", label: "AZ" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-107.0, 34.6] }, properties: { kind: "state", label: "NM" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-105.7, 38.8] }, properties: { kind: "state", label: "CO" } }
+  ]
+};
+
 const STOPS = [
   { id: "loves-441", type: "gas", brand: "Love's", from: "santanella", seq: 10, name: "Love's #441", city: "Santa Nella, CA", highway: "I-5 Exit 407 / CA-33", address: "29025 West Plaza Dr", amenities: "85 truck · 8 DEF · 7 showers · dog park · laundry · Del Taco · 24h", pill: "24h", note: "Right at the CA-152 / I-5 junction; remodeled 2026.", map: "37.111363,-121.016625" },
   { id: "erreca", type: "rest", from: "santanella", seq: 20, name: "John \"Chuck\" Erreca Rest Area", city: "Near Firebaugh, CA", highway: "I-5 · 0.7 mi N of Fresno Co. Line", amenities: "Restrooms · picnic tables · water · parking", note: "First southbound I-5 rest area after CA-152.", map: "36.862435,-120.783805" },
@@ -730,6 +783,26 @@ function statusPill(stop) {
   return "";
 }
 
+function isDogPark(stop) {
+  return /dog park/i.test(stop.amenities || "");
+}
+
+function preferredLevel(stop) {
+  if (stop.closed || stop.wrongWay) return "";
+  if (isDogPark(stop)) return "dog";
+  if (stop.type === "rest") return "rest";
+  if (stop.brand === "Love's") return "loves";
+  return "";
+}
+
+function preferredPills(stop) {
+  const level = preferredLevel(stop);
+  if (level === "dog") return '<span class="pill ok">Dog park</span><span class="pill">Sleep-friendly</span>';
+  if (level === "rest") return '<span class="pill ok">State rest area</span><span class="pill">Sleep-friendly</span>';
+  if (level === "loves") return '<span class="pill warn">Sleep-friendly</span>';
+  return "";
+}
+
 function miniMap(city) {
   const feats = ROUTE_GEOJSON.features.filter(f => f.properties.leg === city.leg);
   const coords = [];
@@ -766,13 +839,29 @@ function miniMap(city) {
   const toRight = cx < 140;
   const labelX = toRight ? Math.min(cx + 9, 160) : Math.max(cx - 9, 60);
   const labelY = Math.min(Math.max(cy - 8, 14), 142);
+  const anchor = toRight ? "start" : "end";
+  const water = BASEMAP_GEOJSON.features.filter(f => f.properties.kind === "water").map(f =>
+    `<polygon class="mm-water" points="${f.geometry.coordinates[0].map(xy).map(p => p.join(",")).join(" ")}"></polygon>`
+  ).join("");
+  const borders = BASEMAP_GEOJSON.features.filter(f => f.properties.kind === "border" || f.properties.kind === "coast").map(f => {
+    const segs = f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    return segs.map(seg => `<polyline class="mm-${f.properties.kind}" points="${seg.map(xy).map(p => p.join(",")).join(" ")}"></polyline>`).join("");
+  }).join("");
+  const stateLabels = BASEMAP_GEOJSON.features.filter(f => f.properties.kind === "state").map(f => {
+    const [x, y] = xy(f.geometry.coordinates);
+    return `<text class="mm-state" x="${x}" y="${y}">${esc(f.properties.label)}</text>`;
+  }).join("");
   return `<div class="mini-map">
     <svg viewBox="0 0 220 150" role="img" aria-label="Route position for ${esc(city.name)}">
       <rect class="mm-bg" width="220" height="150"></rect>
+      ${water}
+      ${borders}
+      ${stateLabels}
       <polyline class="mm-route-soft" points="${path}"></polyline>
       <polyline class="mm-route" points="${path}"></polyline>
       ${dots}
-      <text class="mm-label" x="${labelX}" y="${labelY}" text-anchor="${toRight ? "start" : "end"}">${esc(short)}</text>
+      <text class="mm-label-halo" x="${labelX}" y="${labelY}" text-anchor="${anchor}">${esc(short)}</text>
+      <text class="mm-label" x="${labelX}" y="${labelY}" text-anchor="${anchor}">${esc(short)}</text>
     </svg>
     <div class="mini-foot"><span>Leg ${city.leg + 1} corridor</span><a href="${esc(applePlace(city.name + ", " + city.state, city.lat, city.lon))}" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></div>
   </div>`;
@@ -794,7 +883,8 @@ function renderIntro() {
   const target = document.getElementById("intro");
   if (state.stage === 3) {
     target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the Southern Winter Bypass · ~1,277 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
-      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>`;
+      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>
+      <p class="legend">Preferred stops: <strong>dog-park Love's</strong> → <strong>state rest areas</strong> → <strong>Love's overnight</strong>; all in travel order and open in Apple Maps.</p>`;
     return;
   }
   const leg = LEGS[state.stage];
@@ -803,6 +893,7 @@ function renderIntro() {
       <div class="btn-row">${linkBtn(appleLegRoute(leg.index), "This leg · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
     <div class="road">${esc(leg.roads)}</div>
     <p class="watch"><strong>Watch:</strong> ${esc(leg.watch)}</p>
+    <p class="legend">Preferred stops: <strong>dog-park Love's</strong> → <strong>state rest areas</strong> → <strong>Love's overnight</strong>; all in travel order and open in Apple Maps.</p>
     <div class="quick-links">${dotBtns}</div>`;
 }
 
@@ -846,15 +937,16 @@ function renderCity(city) {
 }
 
 function renderStop(stop) {
+  const pref = preferredLevel(stop);
   const tagClass = stop.type === "rest" ? "rest" : (stop.brand === "Love's" ? "loves" : "maverik");
   const tagText = stop.type === "rest" ? "REST" : esc(stop.brand);
   const where = stop.address ? `${esc(stop.highway)} · ${esc(stop.address)}` : esc(stop.highway);
-  return `<div class="stop-row"><div class="stop-main">
-      <div class="stop-line"><span class="type-tag ${tagClass}">${tagText}</span><h3>${esc(stop.name)}</h3>${statusPill(stop)}</div>
+  return `<div class="stop-row ${pref ? "preferred " + pref : ""}"><div class="stop-main">
+      <div class="stop-line"><span class="type-tag ${tagClass}">${tagText}</span><h3>${esc(stop.name)}</h3>${statusPill(stop)}${preferredPills(stop)}</div>
       <div class="stop-where">${where} · ${esc(stop.city)}</div>
       <div class="stop-amen">${esc(stop.amenities)}</div>
       ${stop.note ? `<div class="note">${esc(stop.note)}</div>` : ""}
-    </div><div class="stop-actions">${linkBtn(appleStopDir(stop), "Directions · Apple Maps", true, true)}${linkBtn(appleStopPlace(stop), "Show on map", false, true)}</div></div>`;
+    </div><div class="stop-actions">${linkBtn(appleStopDir(stop), "Directions · Apple Maps", !!pref, true)}${linkBtn(appleStopPlace(stop), "Show on map", false, true)}</div></div>`;
 }
 
 function renderJourney() {
@@ -1095,6 +1187,12 @@ function attachEvents() {
   });
   document.getElementById("intro").addEventListener("click", e => {
     if (e.target.closest("#refreshBtn")) refreshAll();
+  });
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='http']");
+    if (!a) return;
+    if (!a.target) a.target = "_blank";
+    if (a.target === "_blank" && !a.rel) a.rel = "noopener noreferrer";
   });
 }
 
