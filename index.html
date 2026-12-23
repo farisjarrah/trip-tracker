@@ -424,8 +424,8 @@ const DEFAULT_STATE = {
 
 const POSITIONS = [
   { id: "sf", label: "San Francisco, CA — start", leg: 0 },
-  { id: "centralvalley", label: "Fresno / Bakersfield, CA — CA-99", leg: 0 },
-  { id: "tehachapi", label: "Tehachapi / Boron, CA — CA-58", leg: 0 },
+  { id: "centralvalley", label: "Santa Nella / Firebaugh, CA — I-5", leg: 0 },
+  { id: "tehachapi", label: "Buttonwillow / Tehachapi, CA — CA-58", leg: 0 },
   { id: "barstow", label: "Barstow / Needles, CA — I-40", leg: 0 },
   { id: "kingman", label: "Kingman, AZ — I-40", leg: 0 },
   { id: "williams", label: "Williams, AZ — I-40", leg: 0 },
@@ -453,14 +453,14 @@ const LEGS = [
     index: 0,
     from: "San Francisco, CA",
     to: "Flagstaff, AZ",
-    miles: 765,
+    miles: 760,
     hours: "~12 hr",
     states: ["CA", "AZ"],
-    roads: "I-280 → US-101 → CA-152 → CA-99 → CA-58 → I-40",
-    via: "Gilroy · Los Banos · Fresno · Bakersfield · Barstow · Needles · Kingman · Williams",
-    watch: "Tehachapi Pass wind and snow; 77 mi desert gap between Desert Oasis and Needles; climb from Kingman to Flagstaff; John Wilkie / Fenner rest area closure reported by Caltrans.",
+    roads: "I-280 → US-101 → CA-152 → I-5 → CA-58 → I-40",
+    via: "Gilroy · Santa Nella · Coalinga · Kettleman City · Buttonwillow · Tehachapi · Boron · Barstow · Needles · Kingman · Williams",
+    watch: "Tehachapi Pass wind and snow on CA-58; 77 mi desert gap between Desert Oasis and Needles; climb from Kingman to Flagstaff; John Wilkie / Fenner rest area closure reported by Caltrans. I-5 Grapevine / Tejon Pass is not on this route.",
     dot: ["CA", "AZ"],
-    reason: "Avoids I-80 and Donner Summit entirely."
+    reason: "I-5 is the faster Central Valley corridor; avoids I-80 / Donner Summit and the I-5 Grapevine."
   },
   {
     index: 1,
@@ -497,7 +497,7 @@ const DOT = {
     hero: "https://quickmap.dot.ca.gov/",
     conditions: "https://roads.dot.ca.gov/",
     phone: "1-800-427-7623",
-    note: "511 retired in CA; use QuickMap, roads.dot.ca.gov, or 1-800-427-7623. Check CA-99, CA-58, and I-40; I-80 is the avoided route.",
+    note: "511 retired in CA; use QuickMap, roads.dot.ca.gov, or 1-800-427-7623. Check I-5, CA-58, and I-40; I-80 (Donner) and the I-5 Grapevine / Tejon Pass are avoided.",
     links: [
       { label: "Caltrans QuickMap", url: "https://quickmap.dot.ca.gov/" },
       { label: "Road conditions", url: "https://roads.dot.ca.gov/" },
@@ -505,7 +505,7 @@ const DOT = {
       { label: "Rest areas", url: "https://dot.ca.gov/programs/design/lap-landscape-architecture-and-community-livability/lap-liv-h-safety-roadside-rest-areas" }
     ],
     routeUrls: [
-      { label: "CA-99", url: "https://roads.dot.ca.gov/?roadnumber=99" },
+      { label: "I-5", url: "https://roads.dot.ca.gov/?roadnumber=5" },
       { label: "CA-58", url: "https://roads.dot.ca.gov/?roadnumber=58" },
       { label: "I-40", url: "https://roads.dot.ca.gov/?roadnumber=40" },
       { label: "I-80 avoided", url: "https://roads.dot.ca.gov/?roadnumber=80" }
@@ -587,8 +587,9 @@ const ALERT_POINTS = [
 ];
 
 const REST_STOPS = [
-  { id: "warlow", leg: 0, state: "CA", highway: "CA-99 · Exit 109 / Dodge Ave", name: "C.H. Warlow Rest Area", location: "Near Kings River, Kingsburg, CA", amenities: "Restrooms · picnic tables · drinking water · parking", note: "First CA-99 stop after the Central Valley run.", map: "36.492079,-119.520707" },
-  { id: "raine", leg: 0, state: "CA", highway: "CA-99 · 2.5 mi N of Tipton", name: "Phillip S. Raine Rest Area", location: "Tipton, CA", amenities: "Restrooms · picnic tables · drinking water · parking", note: "Pair with C.H. Warlow when checking direction-specific access.", map: "36.107746,-119.323" },
+  { id: "erreca", leg: 0, state: "CA", highway: "I-5 · 0.7 mi N of Fresno Co. Line", name: "John \"Chuck\" Erreca Rest Area", location: "Near Firebaugh, CA", amenities: "Restrooms · picnic tables · drinking water · parking", note: "First I-5 southbound rest area after CA-152 / Santa Nella.", map: "36.862435,-120.783805" },
+  { id: "coalinga-avenal", leg: 0, state: "CA", highway: "I-5 · 1.2 mi N of Lassen Ave", name: "Coalinga – Avenal Rest Area", location: "Near Avenal, CA", amenities: "Restrooms · picnic tables · drinking water · parking", note: "Mid-valley break on the Westside Freeway; ~50 mi between I-5 rest areas.", map: "36.089546,-120.116582" },
+  { id: "buttonwillow", leg: 0, state: "CA", highway: "I-5 · 2 mi N of CA-58 interchange · Kern PM 54.1", name: "Buttonwillow Rest Area", location: "Buttonwillow, CA", amenities: "Restrooms · picnic tables · drinking water · pet area · vending", note: "Last I-5 rest area before turning east onto CA-58 over Tehachapi Pass.", map: "35.417048,-119.424525" },
   { id: "boron-ra", leg: 0, state: "CA", highway: "CA-58 · Exit 199 · 3.9 mi W of Boron", name: "Boron Rest Area", location: "Boron, CA", amenities: "Restrooms · picnic tables · drinking water · truck parking", note: "Key stop before the Mojave and I-40 desert segment.", map: "35.00787,-117.719259" },
   { id: "desert-oasis", leg: 0, state: "CA", highway: "I-40 · PM 29.3 · 9 mi E of Newberry Springs", name: "Desert Oasis Safety Roadside Rest Area", location: "Newberry Springs, CA", amenities: "Restrooms · shaded picnic area · drinking water · parking", note: "77 mi to the next I-40 rest area; carry water.", map: "34.801519,-116.521216" },
   { id: "john-wilkie", leg: 0, state: "CA", highway: "I-40 · PM 105.5 · 45 mi W of Needles", name: "John Wilkie / Fenner Rest Area", location: "Fenner, CA", amenities: "Restrooms · picnic area · parking when open", note: "Caltrans QuickMap reported closed both directions for emergency work (Nov 2026); verify before relying on it.", closed: true, map: "34.80814,-115.21907" },
@@ -610,7 +611,8 @@ const REST_STOPS = [
 ];
 
 const GAS = [
-  { id: "loves-830", leg: 0, brand: "Love's", name: "Love's #830", city: "Bakersfield, CA", highway: "CA-99 Exit 18 / Taft Hwy", address: "1500 Taft Hwy", amenities: "113 truck spaces · 8 DEF · 9 showers · 24h", pill: "24h", map: "Love's Travel Stop 1500 Taft Hwy Bakersfield CA" },
+  { id: "loves-441", leg: 0, brand: "Love's", name: "Love's #441", city: "Santa Nella, CA", highway: "I-5 Exit 407 / CA-33", address: "29025 West Plaza Dr", amenities: "85 truck spaces · 8 DEF · 7 showers · dog park · laundry · Del Taco · 24h", pill: "24h", note: "Right at the CA-152 / I-5 junction; remodeled in 2026.", map: "37.111363,-121.016625" },
+  { id: "loves-230", leg: 0, brand: "Love's", name: "Love's #230", city: "Lost Hills, CA", highway: "I-5 Exit 278 / CA-46", address: "21948 Highway 46", amenities: "75 truck spaces · 7 DEF · 7 showers · dog park · laundry · RV dump · Arby's · 24h", pill: "24h", note: "Last Love's on I-5 before CA-58; TA Buttonwillow at Exit 257 is the major travel center at the CA-58 turnoff.", map: "35.616981,-119.65888" },
   { id: "loves-755", leg: 0, brand: "Love's", name: "Love's #755", city: "Boron, CA", highway: "CA-58 Exit 199 / Boron Ave", address: "27201 Boron Frontage Rd N", amenities: "85 truck spaces · 8 DEF · 8 showers · 6 L3 EV · dog park · laundry · Carl's Jr. · 24h", pill: "24h", map: "Love's Travel Stop 27201 Boron Frontage Rd N Boron CA" },
   { id: "loves-374", leg: 0, brand: "Love's", name: "Love's #374", city: "Barstow, CA", highway: "I-15 Exit 178 / Lenwood Rd", address: "2974 Lenwood Rd", amenities: "90 truck spaces · 10 DEF · 7 showers · 4 L3 EV · 24h", pill: "24h", map: "Love's Travel Stop 2974 Lenwood Rd Barstow CA" },
   { id: "loves-386", leg: 0, brand: "Love's", name: "Love's #386", city: "Lake Havasu City, AZ", highway: "I-40 Exit 9", address: "Lake Havasu City, AZ", amenities: "84 truck spaces · travel-center fuel and food", pill: "Verify hours", pillClass: "warn", map: "Love's Travel Stop I-40 Exit 9 Lake Havasu City AZ" },
@@ -816,7 +818,7 @@ function syncControls() {
 function renderRoute() {
   const nodes = [
     { pos: "sf", label: "San Francisco", sub: "Start · CA" },
-    { pos: "flagstaff", label: "Flagstaff", sub: "~765 mi · AZ" },
+    { pos: "flagstaff", label: "Flagstaff", sub: "~760 mi · AZ" },
     { pos: "abq", label: "Albuquerque", sub: "~230 mi · NM" },
     { pos: "denver", label: "Denver", sub: "~287 mi · CO" }
   ];
