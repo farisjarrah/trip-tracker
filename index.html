@@ -192,6 +192,11 @@ p { margin: 5px 0; }
   color: var(--danger);
 }
 .alert-banner a { color: inherit; font-weight: 700; }
+.alert-details { margin-top: 6px; font-size: 0.82rem; }
+.alert-details summary { cursor: pointer; font-weight: 700; color: var(--danger); }
+.alert-item { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.alert-item p { margin: 5px 0 0; white-space: pre-line; color: var(--text); }
+.alert-meta { color: var(--muted); font-size: 0.78rem; }
 .traffic {
   margin-top: 10px;
   padding-top: 10px;
@@ -199,6 +204,18 @@ p { margin: 5px 0; }
 }
 .traffic-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .quick-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.road-live {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+.road-live > strong { display: block; margin-bottom: 4px; }
+.road-item { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.road-item.warn { color: var(--warn); }
+.road-item.danger { color: var(--danger); }
 .mini-map {
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -206,6 +223,13 @@ p { margin: 5px 0; }
   background: var(--bg);
 }
 .mini-map svg { display: block; width: 100%; height: auto; }
+.mm-bg { fill: var(--bg); }
+.mm-route-soft { fill: none; stroke: var(--border); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.mm-route { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.mm-dot { fill: var(--muted); }
+.mm-halo { fill: var(--accent); opacity: 0.22; }
+.mm-active { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.mm-label { fill: var(--text); font-size: 10px; font-weight: 700; }
 .mini-foot {
   display: flex;
   justify-content: space-between;
@@ -421,6 +445,58 @@ const CITIES = [
   { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", alertPoint: "den", dotIdx: [0, 1] }
 ];
 
+const ROUTE_LINES = [
+  {
+    leg: 0,
+    name: "Leg 1 corridor",
+    coordinates: [
+      [-122.4194, 37.7749], [-122.4702, 37.6878], [-122.4650, 37.6690],
+      [-122.4300, 37.6300], [-122.3255, 37.5630], [-122.2364, 37.4852],
+      [-122.1430, 37.4419], [-122.0839, 37.3861], [-121.8863, 37.3382],
+      [-121.6515, 37.1308], [-121.5670, 37.0030], [-121.0160, 37.1110],
+      [-120.783805, 36.862435], [-120.116582, 36.089546], [-119.65888, 35.616981],
+      [-119.424525, 35.417048], [-118.4464, 35.1325], [-117.719259, 35.00787],
+      [-117.0173, 34.8958], [-116.521216, 34.801519], [-115.21907, 34.80814],
+      [-114.61, 34.85], [-114.0530, 35.1892], [-112.93, 35.33],
+      [-112.1860, 35.2490], [-111.6513, 35.1983]
+    ]
+  },
+  {
+    leg: 1,
+    name: "Leg 2 corridor",
+    coordinates: [
+      [-111.6513, 35.1983], [-110.6966, 35.0245], [-110.486, 35.234],
+      [-108.7426, 35.5264], [-107.8748, 35.1536], [-106.6504, 35.0844]
+    ]
+  },
+  {
+    leg: 2,
+    name: "Leg 3 corridor",
+    coordinates: [
+      [-106.6504, 35.0844], [-105.9378, 35.6870], [-105.2247, 35.5978],
+      [-104.4693, 36.9446], [-104.5005, 37.1711], [-104.7800, 38.0756],
+      [-104.6091, 38.2542], [-104.8214, 38.8339], [-104.8561, 39.3722],
+      [-104.9903, 39.7392]
+    ]
+  }
+];
+
+const ROUTE_GEOJSON = {
+  type: "FeatureCollection",
+  features: [
+    ...ROUTE_LINES.map(line => ({
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: line.coordinates },
+      properties: { leg: line.leg, kind: "route", name: line.name }
+    })),
+    ...CITIES.map(c => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [c.lon, c.lat] },
+      properties: { leg: c.leg, kind: "city", id: c.id, name: c.name }
+    }))
+  ]
+};
+
 const STOPS = [
   { id: "loves-441", type: "gas", brand: "Love's", from: "santanella", seq: 10, name: "Love's #441", city: "Santa Nella, CA", highway: "I-5 Exit 407 / CA-33", address: "29025 West Plaza Dr", amenities: "85 truck · 8 DEF · 7 showers · dog park · laundry · Del Taco · 24h", pill: "24h", note: "Right at the CA-152 / I-5 junction; remodeled 2026.", map: "37.111363,-121.016625" },
   { id: "erreca", type: "rest", from: "santanella", seq: 20, name: "John \"Chuck\" Erreca Rest Area", city: "Near Firebaugh, CA", highway: "I-5 · 0.7 mi N of Fresno Co. Line", amenities: "Restrooms · picnic tables · water · parking", note: "First southbound I-5 rest area after CA-152.", map: "36.862435,-120.783805" },
@@ -498,9 +574,23 @@ const WMO = {
   95: "Thunderstorm", 96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail"
 };
 
+const ROAD_ZONES = {
+  sf: { state: "CA", districts: ["d4"], routes: ["I-280", "US-101"] },
+  santanella: { state: "CA", districts: ["d4", "d10", "d6"], routes: ["CA-152", "I-5"] },
+  buttonwillow: { state: "CA", districts: ["d6"], routes: ["I-5", "CA-58"] },
+  barstow: { state: "CA", districts: ["d6", "d8"], routes: ["CA-58", "I-40"] },
+  trinidad: { state: "CO", min: 0, max: 40 },
+  pueblo: { state: "CO", min: 75, max: 125 },
+  cosprings: { state: "CO", min: 125, max: 175 },
+  denver: { state: "CO", min: 175, max: 225 }
+};
+
+const CA_ROUTES = ["I-5", "CA-58", "I-40", "CA-152", "US-101", "I-280"];
+
 let state = loadState();
 let weatherData = {};
 let alertMap = {};
+let roadMap = {};
 
 function loadState() {
   try {
@@ -587,6 +677,43 @@ function fmt(v) {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }
 
+function shortText(v, max) {
+  const s = String(v == null ? "" : v);
+  return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+}
+
+function plainText(v) {
+  return String(v == null ? "" : v)
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function fmtIso(v) {
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return String(v || "");
+  try {
+    return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  } catch (err) {
+    return d.toISOString().slice(0, 16).replace("T", " ");
+  }
+}
+
+function routeKey(v) {
+  return String(v == null ? "" : v).toUpperCase().replace(/^SR-?/, "CA-").replace(/\s+/g, "-");
+}
+
+function districtKey(v) {
+  return "d" + String(v == null ? "" : v).replace(/^0+/, "");
+}
+
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", state.theme);
   document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Light mode" : "Dark mode";
@@ -603,46 +730,51 @@ function statusPill(stop) {
   return "";
 }
 
-function miniMap(city, legCities) {
-  const pts = legCities.map(c => ({ id: c.id, name: c.name, lat: c.lat, lon: c.lon }));
-  const lats = pts.map(p => p.lat);
-  const lons = pts.map(p => p.lon);
+function miniMap(city) {
+  const feats = ROUTE_GEOJSON.features.filter(f => f.properties.leg === city.leg);
+  const coords = [];
+  feats.forEach(f => {
+    if (f.geometry.type === "LineString") coords.push(...f.geometry.coordinates);
+    else if (f.geometry.type === "Point") coords.push(f.geometry.coordinates);
+  });
+  const lats = coords.map(c => c[1]);
+  const lons = coords.map(c => c[0]);
   const minLat = Math.min(...lats);
   const maxLat = Math.max(...lats);
   const minLon = Math.min(...lons);
   const maxLon = Math.max(...lons);
-  const midLat = (minLat + maxLat) / 2;
-  const cos = Math.max(0.5, Math.cos(midLat * Math.PI / 180));
+  const cos = Math.max(0.5, Math.cos(((minLat + maxLat) / 2) * Math.PI / 180));
   const spanLon = Math.max(0.02, (maxLon - minLon) * cos);
   const spanLat = Math.max(0.02, maxLat - minLat);
-  const scale = Math.min(184 / spanLon, 114 / spanLat);
+  const scale = Math.min(192 / spanLon, 122 / spanLat);
   const offX = (220 - spanLon * scale) / 2;
   const offY = (150 - spanLat * scale) / 2;
-  const xy = p => [
-    +(offX + (p.lon - minLon) * cos * scale).toFixed(1),
-    +(offY + (maxLat - p.lat) * scale).toFixed(1)
+  const xy = c => [
+    +(offX + (c[0] - minLon) * cos * scale).toFixed(1),
+    +(offY + (maxLat - c[1]) * scale).toFixed(1)
   ];
-  const path = pts.map(p => xy(p).join(",")).join(" ");
-  const dots = pts.map(p => {
-    const [x, y] = xy(p);
-    const active = p.id === city.id;
-    return active
-      ? `<circle cx="${x}" cy="${y}" r="10" fill="var(--accent)" opacity="0.22"></circle><circle cx="${x}" cy="${y}" r="5.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"></circle>`
-      : `<circle cx="${x}" cy="${y}" r="3" fill="var(--muted)"></circle>`;
+  const route = feats.find(f => f.geometry.type === "LineString");
+  const path = route.geometry.coordinates.map(xy).map(p => p.join(",")).join(" ");
+  const dots = feats.filter(f => f.geometry.type === "Point").map(f => {
+    const [x, y] = xy(f.geometry.coordinates);
+    return f.properties.id === city.id
+      ? `<circle class="mm-halo" cx="${x}" cy="${y}" r="10"></circle><circle class="mm-active" cx="${x}" cy="${y}" r="5.5"></circle>`
+      : `<circle class="mm-dot" cx="${x}" cy="${y}" r="3"></circle>`;
   }).join("");
-  const [cx, cy] = xy(pts.find(p => p.id === city.id));
+  const [cx, cy] = xy([city.lon, city.lat]);
   const short = city.name.split(" / ")[0].split(",")[0].replace("Colorado Springs", "Colo Spgs");
   const toRight = cx < 140;
-  const labelX = toRight ? Math.min(cx + 9, 120) : Math.max(cx - 9, 100);
-  const labelY = Math.min(Math.max(cy - 8, 16), 144);
+  const labelX = toRight ? Math.min(cx + 9, 160) : Math.max(cx - 9, 60);
+  const labelY = Math.min(Math.max(cy - 8, 14), 142);
   return `<div class="mini-map">
     <svg viewBox="0 0 220 150" role="img" aria-label="Route position for ${esc(city.name)}">
-      <rect width="220" height="150" fill="var(--bg)"></rect>
-      <polyline points="${path}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.75"></polyline>
+      <rect class="mm-bg" width="220" height="150"></rect>
+      <polyline class="mm-route-soft" points="${path}"></polyline>
+      <polyline class="mm-route" points="${path}"></polyline>
       ${dots}
-      <text x="${labelX}" y="${labelY}" text-anchor="${toRight ? "start" : "end"}" font-size="10" font-weight="700" fill="var(--text)">${esc(short)}</text>
+      <text class="mm-label" x="${labelX}" y="${labelY}" text-anchor="${toRight ? "start" : "end"}">${esc(short)}</text>
     </svg>
-    <div class="mini-foot"><span>Leg ${city.leg + 1} position</span><a href="${esc(applePlace(city.name + ", " + city.state, city.lat, city.lon))}" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></div>
+    <div class="mini-foot"><span>Leg ${city.leg + 1} corridor</span><a href="${esc(applePlace(city.name + ", " + city.state, city.lat, city.lon))}" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></div>
   </div>`;
 }
 
@@ -661,7 +793,7 @@ function renderLegBar() {
 function renderIntro() {
   const target = document.getElementById("intro");
   if (state.stage === 3) {
-    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the Southern Winter Bypass · ~1,277 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}</div></div>
+    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the Southern Winter Bypass · ~1,277 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
       <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>`;
     return;
   }
@@ -674,18 +806,27 @@ function renderIntro() {
     <div class="quick-links">${dotBtns}</div>`;
 }
 
-function renderCity(city, legCities) {
+function renderCity(city) {
   const d = weatherData[city.id];
   const dot = DOT[city.state];
   const alerts = alertMap[city.alertPoint] || [];
+  const roads = roadMap[city.id];
   const linkRoute = dot.routeUrls.filter((u, i) => city.dotIdx.includes(i));
   const weatherHtml = d
     ? `<div class="weather"><span class="temp">${fmt(d.current && d.current.temperature_2m)}°F</span><span><strong>${esc(WMO[d.current && d.current.weather_code] || "Conditions")}</strong></span></div>
        <p class="stat-line">Feels ${fmt(d.current && d.current.apparent_temperature)}°F · Wind ${fmt(d.current && d.current.wind_speed_10m)} mph ${esc(compass(d.current && d.current.wind_direction_10m))} · Gusts ${fmt(d.current && d.current.wind_gusts_10m)} mph · Hi ${fmt(d.daily && d.daily.temperature_2m_max && d.daily.temperature_2m_max[0])}° / Lo ${fmt(d.daily && d.daily.temperature_2m_min && d.daily.temperature_2m_min[0])}°</p>`
     : '<p class="stat-line">Loading live weather...</p>';
   const alertHtml = alerts.length
-    ? `<div class="alert-banner has-alert"><strong>${esc(alerts[0].event || "Active weather alert")}${alerts.length > 1 ? ` (+${alerts.length - 1} more)` : ""}</strong> · ${esc(alerts[0].areaDesc || "").slice(0, 120)}${alerts[0]["@id"] ? ` · <a href="${esc(alerts[0]["@id"])}" target="_blank" rel="noopener noreferrer">Details</a>` : ""}</div>`
+    ? `<div class="alert-banner has-alert"><strong>${esc(alerts[0].event || "Active weather alert")}${alerts.length > 1 ? ` (+${alerts.length - 1} more)` : ""}</strong> · ${esc(shortText(alerts[0].areaDesc || "", 110))}</div>
+       <details class="alert-details"><summary>Read ${alerts.length === 1 ? "alert details" : "all " + alerts.length + " alert details"}</summary>${alerts.map(a => {
+         const body = [plainText(a.description), plainText(a.instruction)].filter(Boolean).join("\n\n");
+         const meta = [a.severity, a.urgency, a.effective ? "Effective " + fmtIso(a.effective) : "", a.expires ? "Expires " + fmtIso(a.expires) : ""].filter(Boolean).join(" · ");
+         return `<div class="alert-item"><strong>${esc(a.event || "Active weather alert")}</strong>${meta ? `<div class="alert-meta">${esc(meta)}</div>` : ""}${body ? `<p>${esc(shortText(body, 1400))}</p>` : ""}</div>`;
+       }).join("")}</details>`
     : '<div class="alert-banner">No active NWS alerts at this point</div>';
+  const roadHtml = roads === undefined
+    ? '<div class="road-live"><strong>Live road conditions</strong><span class="sub">Loading live road conditions...</span></div>'
+    : `<div class="road-live"><strong>Live road conditions</strong>${roads.length ? roads.slice(0, 4).map(r => `<div class="road-item ${r.level || ""}">${esc(r.text)}</div>`).join("") : '<span class="sub">No active closures or chain controls reported on this segment.</span>'}</div>`;
   return `<article class="city-card">
     <div class="city-grid">
       <div>
@@ -694,11 +835,12 @@ function renderCity(city, legCities) {
         ${alertHtml}
         <div class="traffic">
           <div class="traffic-title">Road conditions & traffic · ${esc(dot.short)} · ${esc(dot.phone)}</div>
+          ${roadHtml}
           <div class="quick-links">${linkBtn(dot.hero, dot.short + " live map", true, true)}${linkRoute.map(u => linkBtn(u.url, u.label, false, true)).join("")}${dot.extra.map(u => linkBtn(u.url, u.label, false, true)).join("")}</div>
           <div class="btn-row">${linkBtn(appleDir(city.name + ", " + city.state), "Directions here · Apple Maps", true)}${linkBtn("https://forecast.weather.gov/MapClick.php?lat=" + city.lat + "&lon=" + city.lon, "NWS forecast", false, true)}</div>
         </div>
       </div>
-      ${miniMap(city, legCities)}
+      ${miniMap(city)}
     </div>
   </article>`;
 }
@@ -723,7 +865,7 @@ function renderJourney() {
 
   if (state.stage === 3) {
     const denver = CITIES.find(c => c.id === "denver");
-    html += renderCity(denver, legCities);
+    html += renderCity(denver);
     html += `<div class="continue">${linkBtn(appleFullRoute(), "Open full trip in Apple Maps", true)}</div>`;
     legCities.slice(0, -1).forEach(city => {
       const stops = stopsFrom(city.id);
@@ -734,7 +876,7 @@ function renderJourney() {
   }
 
   legCities.forEach((city, idx) => {
-    html += renderCity(city, legCities);
+    html += renderCity(city);
     const next = legCities[idx + 1];
     if (!next) return;
     const stops = stopsFrom(city.id);
@@ -784,9 +926,150 @@ function loadAlerts() {
   )).then(() => renderJourney());
 }
 
+function caClosureText(rec) {
+  const loc = rec.location || {};
+  const begin = loc.begin || {};
+  const end = loc.end || {};
+  const c = rec.closure || {};
+  const ts = c.closureTimestamp || {};
+  const nowMs = Date.now();
+  const start = Number(ts.closureStartEpoch || 0) * 1000;
+  const endMs = Number(ts.closureEndEpoch || 0) * 1000;
+  const indefinite = String(ts.isClosureEndIndefinite) === "true";
+  if ((start && start > nowMs) || (!indefinite && endMs && endMs < nowMs)) return null;
+  const route = routeKey(begin.beginRoute || end.endRoute);
+  if (!CA_ROUTES.includes(route)) return null;
+  const dir = loc.travelFlowDirection ? String(loc.travelFlowDirection).toLowerCase() + "bound" : "";
+  const near = begin.beginNearbyPlace || end.endNearbyPlace || begin.beginFreeFormDescription || "";
+  const lanes = c.lanesClosed && c.lanesClosed !== "Not Reported" ? c.lanesClosed : "lanes";
+  const work = c.typeOfWork && c.typeOfWork !== "Not Reported" ? c.typeOfWork : "";
+  const delay = c.estimatedDelay && c.estimatedDelay !== "Not Reported" ? " · Delay " + c.estimatedDelay : "";
+  const parts = [route, dir, c.typeOfClosure ? String(c.typeOfClosure).toLowerCase() + " closure" : "closure", "(" + lanes + ")", near, work];
+  return {
+    route,
+    districts: [districtKey(begin.beginDistrict), districtKey(end.endDistrict)].filter(Boolean),
+    mainline: c.facility === "Mainline",
+    level: c.typeOfClosure === "Road" ? "danger" : "warn",
+    text: shortText(parts.filter(Boolean).join(" · ") + delay, 220)
+  };
+}
+
+function ccText(rec) {
+  const cc = rec.cc || {};
+  const loc = cc.location || {};
+  const sd = cc.statusData || {};
+  const status = sd.status || "";
+  if (String(cc.inService) !== "true" || !status || status === "R-0") return null;
+  const route = routeKey(loc.route);
+  if (!["I-5", "CA-58", "I-40"].includes(route)) return null;
+  const parts = [route, status, plainText(loc.locationName), loc.nearbyPlace ? "(" + loc.nearbyPlace + ")" : "", plainText(sd.statusDescription)];
+  return {
+    route,
+    districts: [districtKey(loc.district)],
+    mainline: true,
+    level: "danger",
+    text: shortText(parts.filter(Boolean).join(" · "), 220)
+  };
+}
+
+function rwisText(rec) {
+  const r = rec.rwis || {};
+  const loc = r.location || {};
+  const wind = ((r.rwisData || {}).windData) || {};
+  const route = routeKey(loc.route);
+  if (String(r.inService) !== "true" || !["CA-58", "I-5"].includes(route)) return null;
+  const name = plainText(loc.locationName);
+  if (!/tehachapi/i.test(name) && !(Number(loc.elevation) > 3000)) return null;
+  const avg = Number(wind.essAvgWindSpeed);
+  const gust = Number(wind.essMaxWindGustSpeed);
+  if ((!avg || avg > 150) && (!gust || gust > 150)) return null;
+  const parts = [route, name, avg ? "wind " + avg + " mph" : "", gust ? "gusts " + gust + " mph" : ""];
+  return {
+    route,
+    districts: [districtKey(loc.district)],
+    mainline: false,
+    level: gust >= 40 ? "warn" : "",
+    text: shortText(parts.filter(Boolean).join(" · "), 180)
+  };
+}
+
+function coText(f) {
+  const p = f.properties || {};
+  const er = p.eventReport || {};
+  const loc = er.location || {};
+  if (p.route !== "I-25") return null;
+  const nowMs = Date.now();
+  const windows = er.scheduleOccurrences || [];
+  if (windows.length) {
+    const states = windows.map(w => {
+      const s = Number((w.startTime || {}).time || 0);
+      const e = Number((w.endTime || {}).time || 0);
+      if (s > nowMs) return "upcoming";
+      if (e && e < nowMs) return "ended";
+      return "now";
+    });
+    if (!states.includes("now")) return null;
+  } else {
+    const begin = Number((er.beginTime || {}).time || 0);
+    if (begin > nowMs) return null;
+  }
+  const pts = ["primaryPoint", "secondaryPoint"].map(k => Number((loc[k] || {}).linearReference)).filter(n => !Number.isNaN(n));
+  const title = plainText(p.title || p.tooltip || "");
+  const detail = plainText(((p.eventDescription || {}).descriptionFull) || p.description || "");
+  const text = shortText([title, detail].filter(Boolean).join(" · "), 200);
+  if (!text) return null;
+  return {
+    min: pts.length ? Math.min(...pts) : null,
+    max: pts.length ? Math.max(...pts) : null,
+    level: /closure/i.test(title) ? "danger" : "warn",
+    text
+  };
+}
+
+function loadRoads() {
+  const districts = ["d4", "d10", "d6", "d8"];
+  const caFiles = [
+    ...districts.map(d => "https://cwwp2.dot.ca.gov/data/" + d + "/lcs/lcsStatus" + d.toUpperCase() + ".json"),
+    "https://cwwp2.dot.ca.gov/data/d6/cc/ccStatusD06.json",
+    "https://cwwp2.dot.ca.gov/data/d6/rwis/rwisStatusD06.json"
+  ];
+  const coFile = "https://api-511x-co.carsprogram.org/events/map-features?eventClassifications=roadClosures,roadReports,roadWork,chainLaws";
+  const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([...caFiles.map(getJson), getJson(coFile)]).then(results => {
+    if (!results.some(Boolean)) {
+      CITIES.forEach(c => { roadMap[c.id] = [{ level: "warn", text: "Live road data unavailable; check DOT links below." }]; });
+      renderJourney();
+      return;
+    }
+    const caItems = [];
+    results.slice(0, caFiles.length).forEach((d, idx) => {
+      const rows = (d && d.data) || [];
+      if (idx < districts.length) rows.forEach(r => { if (r.lcs) caItems.push(caClosureText(r.lcs)); });
+      else if (idx === districts.length) rows.forEach(r => { if (r.cc) caItems.push(ccText(r.cc)); });
+      else rows.forEach(r => { if (r.rwis) caItems.push(rwisText(r.rwis)); });
+    });
+    const coItems = ((results[caFiles.length] && results[caFiles.length].features) || []).map(coText).filter(Boolean);
+    CITIES.forEach(c => {
+      const z = ROAD_ZONES[c.id];
+      if (!z) { roadMap[c.id] = []; return; }
+      const seen = new Set();
+      const match = z.state === "CA"
+        ? caItems.filter(r => r && z.routes.includes(r.route) && r.districts.some(d => z.districts.includes(d)))
+        : coItems.filter(r => (r.min === null || r.max === null) || (r.min <= z.max && r.max >= z.min));
+      roadMap[c.id] = match
+        .sort((a, b) => (b.mainline ? 1 : 0) - (a.mainline ? 1 : 0))
+        .filter(r => !seen.has(r.text) && seen.add(r.text))
+        .slice(0, 4)
+        .map(r => ({ level: r.level, text: r.text }));
+    });
+    renderJourney();
+  });
+}
+
 function refreshAll() {
   loadWeather();
   loadAlerts();
+  loadRoads();
 }
 
 function setStage(stage) {
