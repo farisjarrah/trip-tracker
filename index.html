@@ -158,6 +158,10 @@ p { margin: 5px 0; }
 .watch { margin-top: 8px; font-size: 0.88rem; }
 .watch strong { color: var(--warn); }
 .legend { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+.timeline { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font-size: 0.82rem; }
+.timeline strong { color: var(--accent); }
+.timeline span { white-space: nowrap; }
+.timeline .pace { color: var(--muted); }
 .journey { margin-top: 16px; display: grid; gap: 14px; }
 .city-card {
   padding: 16px;
@@ -306,7 +310,7 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
   <div>
     <div class="eyebrow">Winter road trip</div>
     <h1>Southern Winter Bypass</h1>
-    <p class="sub">San Francisco → Flagstaff → Albuquerque → Denver · I-80 / Donner avoided</p>
+    <p class="sub">San Francisco → Flagstaff → Albuquerque → Denver · fastest southern winter corridor</p>
   </div>
   <div class="top-actions">
     <button id="themeBtn" class="btn" type="button">Dark mode</button>
@@ -330,19 +334,19 @@ const LEGS = [
     from: "San Francisco, CA",
     to: "Flagstaff, AZ",
     miles: 760,
-    hours: "~12 hr",
+    hours: "~12 hr 30 min",
     states: ["CA", "AZ"],
     roads: "I-280 → US-101 → CA-152 → I-5 → CA-58 → I-40",
     via: "Gilroy · Santa Nella · Coalinga · Kettleman City · Buttonwillow · Tehachapi · Boron · Barstow · Needles · Kingman · Williams",
-    watch: "I-5 is the faster Central Valley corridor; avoids I-80 / Donner Summit and the I-5 Grapevine. Still crosses Tehachapi Pass on CA-58; 77 mi desert gap between Desert Oasis and Needles; John Wilkie / Fenner rest area closed.",
+    watch: "Fastest southern line: I-5 Central Valley → CA-58 over Tehachapi Pass → I-40 across the Mojave. Watch Tehachapi wind and desert gusts; 77 mi gap between Desert Oasis and Needles; John Wilkie / Fenner rest area closed.",
     dot: ["CA", "AZ"]
   },
   {
     index: 1,
     from: "Flagstaff, AZ",
     to: "Albuquerque, NM",
-    miles: 230,
-    hours: "~3 hr 30 min",
+    miles: 323,
+    hours: "~5 hr",
     states: ["AZ", "NM"],
     roads: "I-40 East",
     via: "Winslow · Holbrook · Meteor Crater · Gallup · Acoma · Grants",
@@ -353,8 +357,8 @@ const LEGS = [
     index: 2,
     from: "Albuquerque, NM",
     to: "Denver, CO",
-    miles: 287,
-    hours: "~4 hr 30 min",
+    miles: 447,
+    hours: "~6 hr 30 min",
     states: ["NM", "CO"],
     roads: "I-25 North",
     via: "Santa Fe · Las Vegas NM · Raton Pass · Trinidad · Pueblo · Colorado Springs",
@@ -372,8 +376,7 @@ const DOT = {
     routeUrls: [
       { label: "I-5", url: "https://roads.dot.ca.gov/?roadnumber=5" },
       { label: "CA-58", url: "https://roads.dot.ca.gov/?roadnumber=58" },
-      { label: "I-40", url: "https://roads.dot.ca.gov/?roadnumber=40" },
-      { label: "I-80 avoided", url: "https://roads.dot.ca.gov/?roadnumber=80" }
+      { label: "I-40", url: "https://roads.dot.ca.gov/?roadnumber=40" }
     ],
     extra: [
       { label: "Road conditions", url: "https://roads.dot.ca.gov/" },
@@ -436,29 +439,28 @@ const ALERT_POINTS = [
   { id: "abq", label: "Albuquerque, NM", lat: 35.0844, lon: -106.6504 },
   { id: "raton", label: "Raton Pass, NM/CO", lat: 36.9446, lon: -104.4693 },
   { id: "pueblo", label: "Pueblo, CO", lat: 38.2542, lon: -104.6091 },
-  { id: "den", label: "Denver, CO", lat: 39.7392, lon: -104.9903 },
-  { id: "donner", label: "I-80 Donner Summit (avoided)", lat: 39.3115, lon: -120.3274, avoided: true }
+  { id: "den", label: "Denver, CO", lat: 39.7392, lon: -104.9903 }
 ];
 
 const CITIES = [
-  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", alertPoint: "sf", dotIdx: [0, 3] },
-  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.0985, lon: -121.0180, role: "I-5 / CA-152 junction", alertPoint: "centralvalley", dotIdx: [0] },
-  { id: "buttonwillow", leg: 0, name: "Buttonwillow / Tehachapi", state: "CA", lat: 35.4170, lon: -119.4245, role: "CA-58 over Tehachapi Pass", alertPoint: "tehachapi", dotIdx: [0, 1] },
-  { id: "barstow", leg: 0, name: "Barstow / Needles", state: "CA", lat: 34.8958, lon: -117.0173, role: "Mojave to I-40", alertPoint: "barstow", dotIdx: [2] },
-  { id: "kingman", leg: 0, name: "Kingman", state: "AZ", lat: 35.1892, lon: -114.0530, role: "I-40 desert stop", alertPoint: "kingman", dotIdx: [0, 2] },
-  { id: "williams", leg: 0, name: "Williams", state: "AZ", lat: 35.2490, lon: -112.1860, role: "Last stop before Flagstaff climb", alertPoint: "flagstaff", dotIdx: [0, 1] },
-  { id: "flagstaff", leg: 1, name: "Flagstaff", state: "AZ", lat: 35.1983, lon: -111.6513, role: "Leg 1 end / Leg 2 start", alertPoint: "flagstaff", dotIdx: [0, 2] },
-  { id: "winslow", leg: 1, name: "Winslow / Holbrook", state: "AZ", lat: 35.0245, lon: -110.6966, role: "I-40 high country", alertPoint: "flagstaff", dotIdx: [0, 2] },
-  { id: "gallup", leg: 1, name: "Gallup", state: "NM", lat: 35.5264, lon: -108.7426, role: "Wind and blowing snow area", alertPoint: "gallup", dotIdx: [0, 2] },
-  { id: "grants", leg: 1, name: "Grants / Acoma", state: "NM", lat: 35.1536, lon: -107.8748, role: "West of Albuquerque", alertPoint: "gallup", dotIdx: [0, 2] },
-  { id: "abq", leg: 2, name: "Albuquerque", state: "NM", lat: 35.0844, lon: -106.6504, role: "Leg 2 end / Leg 3 start", alertPoint: "abq", dotIdx: [0, 1, 2] },
-  { id: "santafe", leg: 2, name: "Santa Fe", state: "NM", lat: 35.6870, lon: -105.9378, role: "I-25 north climb", alertPoint: "abq", dotIdx: [0, 3] },
-  { id: "lasvegasnm", leg: 2, name: "Las Vegas, NM", state: "NM", lat: 35.5978, lon: -105.2247, role: "Before Raton Pass", alertPoint: "raton", dotIdx: [0, 3] },
-  { id: "raton", leg: 2, name: "Raton Pass", state: "NM", lat: 36.9446, lon: -104.4693, role: "Summit ~7,834 ft · traction law", alertPoint: "raton", dotIdx: [0, 3] },
-  { id: "trinidad", leg: 2, name: "Trinidad", state: "CO", lat: 37.1711, lon: -104.5005, role: "First CO I-25 stop", alertPoint: "raton", dotIdx: [0, 1] },
-  { id: "pueblo", leg: 2, name: "Pueblo", state: "CO", lat: 38.2542, lon: -104.6091, role: "I-25 wind corridor", alertPoint: "pueblo", dotIdx: [0, 1] },
-  { id: "cosprings", leg: 2, name: "Colorado Springs", state: "CO", lat: 38.8339, lon: -104.8214, role: "I-25 north", alertPoint: "pueblo", dotIdx: [0, 1] },
-  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", alertPoint: "den", dotIdx: [0, 1] }
+  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, alertPoint: "sf", dotIdx: [0] },
+  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.0985, lon: -121.0180, role: "I-5 / CA-152 junction", hr: 1.75, alertPoint: "centralvalley", dotIdx: [0] },
+  { id: "buttonwillow", leg: 0, name: "Buttonwillow / Tehachapi", state: "CA", lat: 35.4170, lon: -119.4245, role: "CA-58 over Tehachapi Pass", hr: 4.25, alertPoint: "tehachapi", dotIdx: [0, 1] },
+  { id: "barstow", leg: 0, name: "Barstow / Needles", state: "CA", lat: 34.8958, lon: -117.0173, role: "Mojave to I-40", hr: 7.5, alertPoint: "barstow", dotIdx: [2] },
+  { id: "kingman", leg: 0, name: "Kingman", state: "AZ", lat: 35.1892, lon: -114.0530, role: "I-40 desert stop", hr: 8.75, alertPoint: "kingman", dotIdx: [0, 2] },
+  { id: "williams", leg: 0, name: "Williams", state: "AZ", lat: 35.2490, lon: -112.1860, role: "Last stop before Flagstaff climb", hr: 10.5, alertPoint: "flagstaff", dotIdx: [0, 1] },
+  { id: "flagstaff", leg: 1, name: "Flagstaff", state: "AZ", lat: 35.1983, lon: -111.6513, role: "Leg 1 end / Leg 2 start", hr: 12.5, alertPoint: "flagstaff", dotIdx: [0, 2] },
+  { id: "winslow", leg: 1, name: "Winslow / Holbrook", state: "AZ", lat: 35.0245, lon: -110.6966, role: "I-40 high country", hr: 13.5, alertPoint: "flagstaff", dotIdx: [0, 2] },
+  { id: "gallup", leg: 1, name: "Gallup", state: "NM", lat: 35.5264, lon: -108.7426, role: "Wind and blowing snow area", hr: 15.5, alertPoint: "gallup", dotIdx: [0, 2] },
+  { id: "grants", leg: 1, name: "Grants / Acoma", state: "NM", lat: 35.1536, lon: -107.8748, role: "West of Albuquerque", hr: 16.5, alertPoint: "gallup", dotIdx: [0, 2] },
+  { id: "abq", leg: 2, name: "Albuquerque", state: "NM", lat: 35.0844, lon: -106.6504, role: "Leg 2 end / Leg 3 start", hr: 17.5, alertPoint: "abq", dotIdx: [0, 1, 2] },
+  { id: "santafe", leg: 2, name: "Santa Fe", state: "NM", lat: 35.6870, lon: -105.9378, role: "I-25 north climb", hr: 18.5, alertPoint: "abq", dotIdx: [0, 3] },
+  { id: "lasvegasnm", leg: 2, name: "Las Vegas, NM", state: "NM", lat: 35.5978, lon: -105.2247, role: "Before Raton Pass", hr: 20, alertPoint: "raton", dotIdx: [0, 3] },
+  { id: "raton", leg: 2, name: "Raton Pass", state: "NM", lat: 36.9446, lon: -104.4693, role: "Summit ~7,834 ft · traction law", hr: 21.25, alertPoint: "raton", dotIdx: [0, 3] },
+  { id: "trinidad", leg: 2, name: "Trinidad", state: "CO", lat: 37.1711, lon: -104.5005, role: "First CO I-25 stop", hr: 21.75, alertPoint: "raton", dotIdx: [0, 1] },
+  { id: "pueblo", leg: 2, name: "Pueblo", state: "CO", lat: 38.2542, lon: -104.6091, role: "I-25 wind corridor", hr: 23.25, alertPoint: "pueblo", dotIdx: [0, 1] },
+  { id: "cosprings", leg: 2, name: "Colorado Springs", state: "CO", lat: 38.8339, lon: -104.8214, role: "I-25 north", hr: 23.75, alertPoint: "pueblo", dotIdx: [0, 1] },
+  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 24, alertPoint: "den", dotIdx: [0, 1] }
 ];
 
 const ROUTE_LINES = [
@@ -730,6 +732,13 @@ function fmt(v) {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }
 
+function fmtHr(h) {
+  const mins = Math.round(Number(h || 0) * 60);
+  const hr = Math.floor(mins / 60);
+  const rem = mins % 60;
+  return rem ? hr + "h " + rem + "m" : hr + "h";
+}
+
 function shortText(v, max) {
   const s = String(v == null ? "" : v);
   return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
@@ -881,8 +890,10 @@ function renderLegBar() {
 
 function renderIntro() {
   const target = document.getElementById("intro");
+  const timelineHtml = `<div class="timeline"><strong>Southern route timeline</strong><span>Leg 1 ~760 mi · 12h 30m</span><span>Leg 2 ~323 mi · 5h</span><span>Leg 3 ~447 mi · 6h 30m</span><span>~1,530 mi · ~24h driving</span><span class="pace">Steady pace · 2-hr dog &amp; sleep breaks</span></div>`;
   if (state.stage === 3) {
-    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the Southern Winter Bypass · ~1,277 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the Southern Winter Bypass · ~1,530 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+      ${timelineHtml}
       <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>
       <p class="legend">Preferred stops: <strong>dog-park Love's</strong> → <strong>state rest areas</strong> → <strong>Love's overnight</strong>; all in travel order and open in Apple Maps.</p>`;
     return;
@@ -891,6 +902,7 @@ function renderIntro() {
   const dotBtns = leg.dot.map(code => linkBtn(DOT[code].hero, DOT[code].short + " live map")).join("");
   target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${leg.index + 1} of 3 · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
       <div class="btn-row">${linkBtn(appleLegRoute(leg.index), "This leg · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+    ${timelineHtml}
     <div class="road">${esc(leg.roads)}</div>
     <p class="watch"><strong>Watch:</strong> ${esc(leg.watch)}</p>
     <p class="legend">Preferred stops: <strong>dog-park Love's</strong> → <strong>state rest areas</strong> → <strong>Love's overnight</strong>; all in travel order and open in Apple Maps.</p>
@@ -921,7 +933,7 @@ function renderCity(city) {
   return `<article class="city-card">
     <div class="city-grid">
       <div>
-        <div class="city-head"><div><div class="eyebrow">${city.role} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">${esc(city.state)}</span></div></div>
+        <div class="city-head"><div><div class="eyebrow">${city.role} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">~${fmtHr(city.hr)} from SF</span><span class="pill">${esc(city.state)}</span></div></div>
         ${weatherHtml}
         ${alertHtml}
         <div class="traffic">
