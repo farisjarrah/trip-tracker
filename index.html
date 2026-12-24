@@ -268,8 +268,10 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 
 <script>
 const STORAGE_KEY = "southernBypassSimple";
+const DATA_KEY = "southernBypassData";
+const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · miles";
+const APP_VERSION = "2026-12-24 · data cache";
 
 const LEG1 = {
   index: 0,
@@ -675,9 +677,64 @@ const ROAD_ZONES = {
 const CA_ROUTES = ["I-280", "US-101", "CA-152", "I-5", "CA-58", "I-15"];
 
 let state = loadState();
-let weatherData = {};
-let alertMap = {};
-let roadMap = {};
+let dataCache = loadDataCache();
+let weatherData = (dataCache.weather && dataCache.weather.data) || {};
+let alertMap = (dataCache.alerts && dataCache.alerts.data) || {};
+let roadMap = (dataCache.roads && dataCache.roads.data) || {};
+let dataErrors = { weather: false, alerts: false, roads: false };
+let manualRefreshAt = 0;
+let refreshInFlight = false;
+let statusNote = "";
+
+function loadDataCache() {
+  try {
+    const raw = localStorage.getItem(DATA_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function hasCached(kind) {
+  const entry = dataCache[kind];
+  return Boolean(entry && entry.data && Object.keys(entry.data).length);
+}
+
+function hourBucket(ms) {
+  return Math.floor(ms / 3600000);
+}
+
+function dueForAutoRefresh(kind, nowMs) {
+  const entry = dataCache[kind];
+  if (!hasCached(kind)) return true;
+  return new Date(nowMs).getMinutes() < 5 && hourBucket(entry.at || 0) !== hourBucket(nowMs);
+}
+
+function saveData(kind) {
+  const data = kind === "weather" ? weatherData : kind === "alerts" ? alertMap : roadMap;
+  if (!Object.keys(data).length) return;
+  dataCache[kind] = { data, at: Date.now() };
+  try { localStorage.setItem(DATA_KEY, JSON.stringify(dataCache)); } catch (err) {}
+  statusNote = "";
+  renderStatus();
+}
+
+function renderStatus() {
+  const el = document.getElementById("lastRefresh");
+  if (!el) return;
+  const times = ["weather", "alerts", "roads"].map(k => dataCache[k] && dataCache[k].at).filter(Boolean);
+  const latest = times.length ? Math.max(...times) : 0;
+  const failed = dataErrors.weather || dataErrors.alerts || dataErrors.roads;
+  el.textContent = (latest ? "Saved data " + fmtIso(latest) : "No saved data yet") + (failed ? " · some live feeds unreachable, keeping saved data" : "") + (statusNote ? " · " + statusNote : "");
+}
+
+function updateRefreshButtons(busy) {
+  const btn = document.getElementById("refreshBtn");
+  if (btn) {
+    btn.disabled = busy;
+    btn.textContent = busy ? "Updating…" : "Refresh live data";
+  }
+}
 
 function loadState() {
   try {
@@ -952,7 +1009,7 @@ function renderCity(city, option) {
   const weatherHtml = d
     ? `<div class="weather"><span class="temp">${fmt(d.current && d.current.temperature_2m)}°F</span><span><strong>${esc(WMO[d.current && d.current.weather_code] || "Conditions")}</strong></span></div>
        <p class="stat-line">Feels ${fmt(d.current && d.current.apparent_temperature)}°F · Wind ${fmt(d.current && d.current.wind_speed_10m)} mph ${esc(compass(d.current && d.current.wind_direction_10m))} · Gusts ${fmt(d.current && d.current.wind_gusts_10m)} mph · Hi ${fmt(d.daily && d.daily.temperature_2m_max && d.daily.temperature_2m_max[0])}° / Lo ${fmt(d.daily && d.daily.temperature_2m_min && d.daily.temperature_2m_min[0])}°</p>`
-    : '<p class="stat-line">Loading live weather...</p>';
+    : `<p class="stat-line">${dataErrors.weather ? "Live weather unavailable; check the NWS forecast link below." : "Loading live weather..."}</p>`;
   const alertHtml = alerts.length
     ? `<div class="alert-banner has-alert"><strong>${esc(alerts[0].event || "Active weather alert")}${alerts.length > 1 ? ` (+${alerts.length - 1} more)` : ""}</strong> · ${esc(shortText(alerts[0].areaDesc || "", 110))}</div>
        <details class="alert-details"><summary>Read ${alerts.length === 1 ? "alert details" : "all " + alerts.length + " alert details"}</summary>${alerts.map(a => {
@@ -960,9 +1017,11 @@ function renderCity(city, option) {
           const meta = [a.severity, a.urgency, a.effective ? "Effective " + fmtIso(a.effective) : "", a.expires ? "Expires " + fmtIso(a.expires) : ""].filter(Boolean).join(" · ");
           return `<div class="alert-item"><strong>${esc(a.event || "Active weather alert")}</strong>${meta ? `<div class="alert-meta">${esc(meta)}</div>` : ""}${body ? `<p>${esc(shortText(body, 1400))}</p>` : ""}</div>`;
         }).join("")}</details>`
-    : '<div class="alert-banner">No active NWS alerts at this point</div>';
+    : !hasCached("alerts") && dataErrors.alerts
+      ? '<div class="alert-banner">Live alerts unavailable; check the NWS forecast link below.</div>'
+      : '<div class="alert-banner">No active NWS alerts at this point</div>';
   const roadHtml = roads === undefined
-    ? '<div class="road-live"><strong>Live road conditions</strong><span class="sub">Loading live road conditions...</span></div>'
+    ? `<div class="road-live"><strong>Live road conditions</strong><span class="sub">${dataErrors.roads ? "Live road data unavailable; check DOT links below." : "Loading live road conditions..."}</span></div>`
     : `<div class="road-live"><strong>Live road conditions</strong>${roads.length ? roads.slice(0, 4).map(r => `<div class="road-item ${r.level || ""}">${esc(r.text)}</div>`).join("") : '<span class="sub">No active closures or chain controls reported on this segment.</span>'}</div>`;
   return `<article class="city-card">
     <div class="city-grid">
@@ -1048,23 +1107,37 @@ function loadWeather() {
   const lats = CITIES.map(c => c.lat).join(",");
   const lons = CITIES.map(c => c.lon).join(",");
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lats + "&longitude=" + lons + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=1";
-  fetch(url).then(r => { if (!r.ok) throw new Error("weather " + r.status); return r.json(); }).then(data => {
+  return fetch(url).then(r => { if (!r.ok) throw new Error("weather " + r.status); return r.json(); }).then(data => {
     const arr = Array.isArray(data) ? data : [data];
-    arr.forEach((d, i) => { if (CITIES[i]) weatherData[CITIES[i].id] = d; });
+    if (!arr.length || !arr[0] || !arr[0].current) throw new Error("empty weather");
+    arr.forEach((d, i) => { if (CITIES[i] && d && d.current) weatherData[CITIES[i].id] = d; });
+    dataErrors.weather = false;
+    saveData("weather");
     renderJourney();
   }).catch(() => {
-    Object.keys(CITIES).forEach(i => { weatherData[CITIES[i].id] = null; });
+    dataErrors.weather = true;
+    renderStatus();
     renderJourney();
   });
 }
 
 function loadAlerts() {
-  Promise.all(ALERT_POINTS.map(p =>
+  let okCount = 0;
+  return Promise.all(ALERT_POINTS.map(p =>
     fetch("https://api.weather.gov/alerts/active?point=" + p.lat + "," + p.lon, { headers: { Accept: "application/geo+json" } })
-      .then(r => r.ok ? r.json() : { features: [] })
-      .then(d => { alertMap[p.id] = (d.features || []).map(f => f.properties || {}).filter(a => a.event); })
-      .catch(() => { alertMap[p.id] = []; })
-  )).then(() => renderJourney());
+      .then(r => { if (!r.ok) throw new Error("alerts " + r.status); return r.json(); })
+      .then(d => { alertMap[p.id] = (d.features || []).map(f => f.properties || {}).filter(a => a.event); okCount++; })
+      .catch(() => {})
+  )).then(() => {
+    if (okCount) {
+      dataErrors.alerts = false;
+      saveData("alerts");
+    } else {
+      dataErrors.alerts = true;
+      renderStatus();
+    }
+    renderJourney();
+  });
 }
 
 function caClosureText(rec) {
@@ -1175,10 +1248,12 @@ function loadRoads() {
     "https://cwwp2.dot.ca.gov/data/d6/rwis/rwisStatusD06.json"
   ];
   const coFile = "https://api-511x-co.carsprogram.org/events/map-features?eventClassifications=roadClosures,roadReports,roadWork,chainLaws";
-  const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([...caFiles.map(getJson), getJson(coFile)]).then(results => {
-    if (!results.some(Boolean)) {
-      CITIES.forEach(c => { roadMap[c.id] = [{ level: "warn", text: "Live road data unavailable; check DOT links below." }]; });
+  const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error("road " + r.status); return r.json(); }).catch(() => null);
+  return Promise.all([...caFiles.map(getJson), getJson(coFile)]).then(results => {
+    const okCount = results.filter(Boolean).length;
+    if (!okCount) {
+      dataErrors.roads = true;
+      renderStatus();
       renderJourney();
       return;
     }
@@ -1190,32 +1265,61 @@ function loadRoads() {
       else rows.forEach(r => { if (r.rwis) caItems.push(rwisText(r.rwis)); });
     });
     const coItems = ((results[caFiles.length] && results[caFiles.length].features) || []).map(coText).filter(Boolean);
+    const nextMap = {};
     CITIES.forEach(c => {
       const z = ROAD_ZONES[c.id];
       if (!z) {
-        roadMap[c.id] = [{ level: "", text: "Check the " + DOT[c.state].short + " live link below for current conditions." }];
+        nextMap[c.id] = [{ level: "", text: "Check the " + DOT[c.state].short + " live link below for current conditions." }];
         return;
       }
       const seen = new Set();
       const match = z.state === "CA"
         ? caItems.filter(r => r && z.routes.includes(r.route) && r.districts.some(d => z.districts.includes(d)))
         : coItems.filter(r => (r.min === null || r.max === null) || (r.min <= z.max && r.max >= z.min));
-      roadMap[c.id] = match
+      nextMap[c.id] = match
         .sort((a, b) => (b.mainline ? 1 : 0) - (a.mainline ? 1 : 0))
         .filter(r => !seen.has(r.text) && seen.add(r.text))
         .slice(0, 4)
         .map(r => ({ level: r.level, text: r.text }));
     });
+    if (okCount === results.length || !Object.keys(roadMap).length) {
+      roadMap = nextMap;
+      dataErrors.roads = okCount !== results.length;
+      saveData("roads");
+    } else {
+      dataErrors.roads = true;
+      renderStatus();
+    }
     renderJourney();
   });
 }
 
-function refreshAll() {
-  const stamp = document.getElementById("lastRefresh");
-  if (stamp) stamp.textContent = "Last refreshed " + new Date().toLocaleString();
-  loadWeather();
-  loadAlerts();
-  loadRoads();
+function refreshAll(force) {
+  const nowMs = Date.now();
+  if (refreshInFlight) return;
+  if (!force && !dueForAutoRefresh("weather", nowMs) && !dueForAutoRefresh("alerts", nowMs) && !dueForAutoRefresh("roads", nowMs)) {
+    renderStatus();
+    return;
+  }
+  if (force) {
+    if (nowMs - manualRefreshAt < MIN_MANUAL_REFRESH_MS) {
+      statusNote = "wait a minute between manual refreshes";
+      renderStatus();
+      return;
+    }
+    statusNote = "";
+    manualRefreshAt = nowMs;
+  }
+  refreshInFlight = true;
+  updateRefreshButtons(true);
+  const jobs = [];
+  if (force || dueForAutoRefresh("weather", nowMs)) jobs.push(loadWeather());
+  if (force || dueForAutoRefresh("alerts", nowMs)) jobs.push(loadAlerts());
+  if (force || dueForAutoRefresh("roads", nowMs)) jobs.push(loadRoads());
+  Promise.all(jobs).then(() => {
+    refreshInFlight = false;
+    updateRefreshButtons(false);
+  });
 }
 
 async function refreshApp() {
@@ -1278,7 +1382,7 @@ function attachEvents() {
     if (btn) setStage(btn.dataset.stage);
   });
   document.getElementById("intro").addEventListener("click", e => {
-    if (e.target.closest("#refreshBtn")) refreshAll();
+    if (e.target.closest("#refreshBtn")) refreshAll(true);
   });
   document.addEventListener("click", e => {
     const a = e.target.closest("a[href^='http']");
@@ -1299,7 +1403,8 @@ function init() {
   attachEvents();
   renderAll();
   registerSW();
-  refreshAll();
+  refreshAll(false);
+  setInterval(() => refreshAll(false), 60000);
 }
 
 init();
