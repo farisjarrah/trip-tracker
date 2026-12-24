@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · Leg 1 ends in Vegas";
+const APP_VERSION = "2026-12-24 · 2B stops fixed";
 
 const LEG1 = {
   index: 0,
@@ -624,10 +624,10 @@ const STOPS = [
   { id: "beaver-rest", type: "rest", from: "cedarcity", seq: 20, name: "Beaver Rest Stop", city: "Beaver, UT", highway: "I-15 · MP 112 / Exit 112", amenities: "Restrooms · vending · parking", map: "Beaver Rest Stop I-15 Beaver UT" },
   { id: "mcd-beaver", type: "food", brand: "McDonald's", from: "cedarcity", seq: 25, name: "McDonald's", city: "Beaver, UT", highway: "I-15 Exit 112 / UT-21", address: "365 W 1400 N", amenities: "Drive-thru · ~0.13 mi from exit", note: "Right by Beaver Rest Stop on the high plateau." },
   { id: "cove-fort", type: "rest", from: "beaver", seq: 10, name: "Cove Fort Rest Stop", city: "Cove Fort, UT", highway: "I-15 · MP 135 / Exit 135", amenities: "Restrooms · pet area · vending · parking", note: "High-plateau stop (~6,000 ft) between Beaver and Fillmore.", map: "Cove Fort Rest Stop I-15 Cove Fort UT" },
-  { id: "loves-835", type: "gas", brand: "Love's", from: "beaver", seq: 20, name: "Love's #835", city: "Fillmore, UT", highway: "I-15 Exit 163", address: "915 South 1100 West", amenities: "79 truck · 8 DEF · 7 showers · 8 back-in RV · dog park · laundry · Taco John's · 24h", pill: "24h", map: "38.948548,-112.352721" },
-  { id: "bk-fillmore", type: "food", brand: "Burger King", from: "beaver", seq: 25, name: "Burger King", city: "Fillmore, UT", highway: "I-15 Exit 163 / UT-99", address: "1060 S Hwy 99", amenities: "Drive-thru · ~0.14 mi from exit", note: "Next to Love's #835." },
-  { id: "scipio-rest", type: "rest", from: "beaver", seq: 30, name: "Scipio Rest Stop", city: "Scipio, UT", highway: "I-15 · MP 188 / Exit 188", amenities: "Restrooms · vending · parking", map: "Scipio Rest Stop I-15 Scipio UT" },
-  { id: "tacobell-nephi", type: "food", brand: "Taco Bell", from: "beaver", seq: 40, name: "Taco Bell", city: "Nephi, UT", highway: "I-15 Exit 222 / Main St", address: "1542 S Main St", amenities: "Drive-thru · open until 12:00 AM", map: "39.68654790626614,-111.83792111473086" },
+  { id: "loves-835", type: "gas", brand: "Love's", from: "beaver", group: "A", seq: 20, name: "Love's #835", city: "Fillmore, UT", highway: "I-15 Exit 163", address: "915 South 1100 West", amenities: "79 truck · 8 DEF · 7 showers · 8 back-in RV · dog park · laundry · Taco John's · 24h", pill: "24h", map: "38.948548,-112.352721" },
+  { id: "bk-fillmore", type: "food", brand: "Burger King", from: "beaver", group: "A", seq: 25, name: "Burger King", city: "Fillmore, UT", highway: "I-15 Exit 163 / UT-99", address: "1060 S Hwy 99", amenities: "Drive-thru · ~0.14 mi from exit", note: "Next to Love's #835." },
+  { id: "scipio-rest", type: "rest", from: "beaver", group: "A", seq: 30, name: "Scipio Rest Stop", city: "Scipio, UT", highway: "I-15 · MP 188 / Exit 188", amenities: "Restrooms · vending · parking", map: "Scipio Rest Stop I-15 Scipio UT" },
+  { id: "tacobell-nephi", type: "food", brand: "Taco Bell", from: "beaver", group: "A", seq: 40, name: "Taco Bell", city: "Nephi, UT", highway: "I-15 Exit 222 / Main St", address: "1542 S Main St", amenities: "Drive-thru · open until 12:00 AM", map: "39.68654790626614,-111.83792111473086" },
   { id: "pilot-743", type: "gas", brand: "Pilot", from: "nephi", seq: 2, name: "Pilot Travel Center #743", city: "Nephi, UT", highway: "I-15 Exit 222 / S Main St", amenities: "Fuel · diesel · truck parking · convenience store · 24h", pill: "24h", map: "Pilot Travel Center 743 Nephi UT" },
   { id: "wendys-nephi", type: "food", brand: "Wendy's", from: "nephi", seq: 4, name: "Wendy's", city: "Nephi, UT", highway: "I-15 Exit 225 / 100 N", amenities: "Drive-thru · verify hours", pill: "Verify hours", pillClass: "warn", map: "Wendy's 100 N Nephi UT" },
   { id: "payson-ra", type: "rest", from: "nephi", seq: 10, name: "Payson Rest Area", city: "Payson, UT", highway: "I-15 NB · Exit 248 / 800 S", amenities: "Restrooms · picnic tables · parking", note: "UDOT northbound rest stop between Nephi and Spanish Fork; no overnight camping.", map: "Payson Rest Area I-15 Northbound UT" },
@@ -902,8 +902,8 @@ function applyTheme() {
   document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Light mode" : "Dark mode";
 }
 
-function stopsFrom(fromId) {
-  return STOPS.filter(s => s.from === fromId).sort((a, b) => a.seq - b.seq);
+function stopsFrom(fromId, option) {
+  return STOPS.filter(s => s.from === fromId && ((s.group || "both") === "both" || s.group === option)).sort((a, b) => a.seq - b.seq);
 }
 
 function statusPill(stop) {
@@ -1082,7 +1082,7 @@ function renderJourney() {
     html += renderCity(city, option);
     const next = legCities[idx + 1];
     if (!next) return;
-    const stops = stopsFrom(city.id);
+    const stops = stopsFrom(city.id, option);
     if (stops.length) {
       html += `<section class="stops"><div class="stops-head"><div class="eyebrow">${esc(city.name)} → ${esc(next.name)}</div><span class="sub">${stops.length} stops in travel order</span></div>${stops.map(renderStop).join("")}</section>`;
     } else {
