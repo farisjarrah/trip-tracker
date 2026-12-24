@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · 3 steps";
+const APP_VERSION = "2026-12-24 · Leg 2 ends at hotel";
 
 const LEG1 = {
   index: 0,
@@ -295,13 +295,13 @@ const OPTION_LEGS = {
       index: 1,
       label: "2",
       from: "Las Vegas, NV",
-      to: "Salt Lake City, UT",
+      to: "Four Points by Sheraton SLC Airport, UT",
       miles: 423,
       hours: "~6 hr 06 min",
       states: ["NV", "AZ", "UT"],
-      roads: "I-15 North",
-      via: "Mesquite · Virgin River Gorge · St. George · Cedar City · Beaver · Cove Fort · Fillmore · Nephi · Provo",
-      watch: "Virgin River Gorge crosswinds and heavy trucks, then the 5,500–6,000 ft plateau from Cedar City to Cove Fort where UDOT winter traction controls apply in storms. Overnight lows near 15°F can leave frost on bridges and overpasses.",
+      roads: "I-15 North → I-80 West (Exit 113)",
+      via: "Mesquite · Virgin River Gorge · St. George · Cedar City · Beaver · Cove Fort · Fillmore · Nephi · Provo · Four Points by Sheraton",
+      watch: "Virgin River Gorge crosswinds and heavy trucks, then the 5,500–6,000 ft plateau from Cedar City to Cove Fort where UDOT winter traction controls apply in storms. Overnight lows near 15°F can leave frost on bridges and overpasses. Leg 2 ends at Four Points by Sheraton SLC Airport (200 N Admiral Byrd Rd, I-80 Exit 113), west of I-15.",
       dot: ["NV", "AZ", "UT"]
     },
     {
@@ -446,7 +446,8 @@ const CITIES = [
   { id: "cedarcity", leg: 1, group: "both", name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", mi: 762, dotIdx: [0], elev: "~5,790 ft" },
   { id: "beaver", leg: 1, group: "both", name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", mi: 827, dotIdx: [0], elev: "~5,880 ft" },
   { id: "nephi", leg: 1, group: "A", name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", mi: 947, dotIdx: [0], elev: "~5,130 ft" },
-  { id: "slc", leg: 2, group: "A", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3A start · I-80 E", mi: 1010, dotIdx: [0], elev: "~4,290 ft" },
+  { id: "fourpoints-end", leg: 1, group: "A", name: "Four Points by Sheraton SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Leg 2 end · hotel · I-80 Exit 113", mi: 1018, dotIdx: [0], elev: "~4,250 ft" },
+  { id: "slc", leg: 2, group: "A", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 3A start · I-80 E", mi: 1010, dotIdx: [0], elev: "~4,290 ft" },
   { id: "fourpoints", leg: 2, group: "A", name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", mi: 1018, dotIdx: [0], elev: "~4,250 ft" },
   { id: "evanston", leg: 2, group: "A", name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", mi: 1065, dotIdx: [0], elev: "~6,760 ft" },
   { id: "rocksprings", leg: 2, group: "A", name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", mi: 1175, dotIdx: [0], elev: "~6,280 ft" },
@@ -478,7 +479,7 @@ const ROUTE_LINES = [
     leg: 1,
     option: "A",
     name: "Leg 2A corridor",
-    coordinates: [[-115.139925, 36.169712], [-115.142656, 36.177263], [-115.140105, 36.192763], [-114.995505, 36.293917], [-114.759347, 36.503217], [-114.570064, 36.663284], [-114.503647, 36.691162], [-114.307851, 36.770743], [-114.110771, 36.801089], [-113.928933, 36.891675], [-113.853002, 36.92184], [-113.78662, 36.957878], [-113.691944, 36.972428], [-113.589975, 37.046495], [-113.579231, 37.088572], [-113.562314, 37.101329], [-113.552839, 37.115495], [-113.410135, 37.184806], [-113.297819, 37.301919], [-113.235525, 37.426814], [-113.120168, 37.628654], [-113.069887, 37.661543], [-113.06192, 37.686531], [-113.051538, 37.722389], [-112.915537, 37.820358], [-112.685495, 38.076038], [-112.649442, 38.228913], [-112.644617, 38.265418], [-112.645816, 38.293515], [-112.632692, 38.436636], [-112.606803, 38.553442], [-112.588323, 38.668005], [-112.565112, 38.755644], [-112.319523, 38.996135], [-112.162387, 39.207358], [-112.076986, 39.380913], [-111.921856, 39.590591], [-111.836095, 39.692288], [-111.819416, 39.722094], [-111.835983, 39.845274], [-111.771958, 39.975802], [-111.735709, 40.052265], [-111.646935, 40.131521], [-111.664063, 40.214374], [-111.695989, 40.252198], [-111.726132, 40.319536], [-111.778712, 40.35638], [-111.83152, 40.385017], [-111.891458, 40.432102], [-111.898825, 40.562379], [-111.901576, 40.654374], [-111.909544, 40.750033], [-111.893951, 40.760581], [-111.890995, 40.7608]]
+    coordinates: [[-115.139925, 36.169712], [-115.142656, 36.177263], [-115.140105, 36.192763], [-114.995505, 36.293917], [-114.759347, 36.503217], [-114.570064, 36.663284], [-114.503647, 36.691162], [-114.307851, 36.770743], [-114.110771, 36.801089], [-113.928933, 36.891675], [-113.853002, 36.92184], [-113.78662, 36.957878], [-113.691944, 36.972428], [-113.589975, 37.046495], [-113.579231, 37.088572], [-113.562314, 37.101329], [-113.552839, 37.115495], [-113.410135, 37.184806], [-113.297819, 37.301919], [-113.235525, 37.426814], [-113.120168, 37.628654], [-113.069887, 37.661543], [-113.06192, 37.686531], [-113.051538, 37.722389], [-112.915537, 37.820358], [-112.685495, 38.076038], [-112.649442, 38.228913], [-112.644617, 38.265418], [-112.645816, 38.293515], [-112.632692, 38.436636], [-112.606803, 38.553442], [-112.588323, 38.668005], [-112.565112, 38.755644], [-112.319523, 38.996135], [-112.162387, 39.207358], [-112.076986, 39.380913], [-111.921856, 39.590591], [-111.836095, 39.692288], [-111.819416, 39.722094], [-111.835983, 39.845274], [-111.771958, 39.975802], [-111.735709, 40.052265], [-111.646935, 40.131521], [-111.664063, 40.214374], [-111.695989, 40.252198], [-111.726132, 40.319536], [-111.778712, 40.35638], [-111.83152, 40.385017], [-111.891458, 40.432102], [-111.898825, 40.562379], [-111.901576, 40.654374], [-111.909544, 40.750033], [-111.893951, 40.760581], [-111.890995, 40.7608], [-111.93995, 40.769949], [-112.022123, 40.772464]]
   },
   {
     leg: 2,
@@ -910,7 +911,7 @@ function miniMap(city, option) {
       : `<circle class="mm-dot" cx="${x}" cy="${y}" r="3"></circle>`;
   }).join("");
   const [cx, cy] = xy([city.lon, city.lat]);
-  const short = city.name.split(" / ")[0].split(",")[0].replace("Salt Lake City", "SLC");
+  const short = city.name.split(" / ")[0].split(",")[0].replace("Salt Lake City", "SLC").replace("Four Points by Sheraton SLC Airport", "Four Points");
   const toRight = cx < 140;
   const labelX = toRight ? Math.min(cx + 9, 160) : Math.max(cx - 9, 60);
   const labelY = Math.min(Math.max(cy - 8, 14), 142);
@@ -956,7 +957,7 @@ function renderLegBar() {
   const o = state.option;
   const items = [
     { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Las Vegas" },
-    { stage: 1, num: "2", title: "Las Vegas", sub: o === "A" ? "Leg 2 · to Salt Lake City" : "Leg 2 · to Cove Fort (I-70)" },
+    { stage: 1, num: "2", title: "Las Vegas", sub: o === "A" ? "Leg 2 · to Four Points by Sheraton" : "Leg 2 · to Cove Fort (I-70)" },
     { stage: 2, num: "3" + o, title: o === "A" ? "Salt Lake City → Denver" : "Cove Fort → Denver", sub: o === "A" ? "Leg 3A · I-80 / I-25 to Denver" : "Leg 3B · I-70 E to Denver" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
