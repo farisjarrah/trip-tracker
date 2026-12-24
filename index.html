@@ -360,26 +360,26 @@ const DOT = {
 };
 
 const CITIES = [
-  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, dotIdx: [0] },
-  { id: "sanjose", leg: 0, name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", hr: 0.75, dotIdx: [0, 1] },
-  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", hr: 2, dotIdx: [2, 3] },
-  { id: "buttonwillow", leg: 0, name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", hr: 4.75, dotIdx: [3, 4] },
-  { id: "tehachapi", leg: 0, name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "Summit ~3,793 ft", hr: 5.75, dotIdx: [4] },
-  { id: "barstow", leg: 0, name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5] },
-  { id: "lasvegas", leg: 1, name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0] },
-  { id: "stgeorge", leg: 1, name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0] },
-  { id: "cedarcity", leg: 1, name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [0] },
-  { id: "beaver", leg: 1, name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [0] },
-  { id: "nephi", leg: 1, name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [0] },
-  { id: "slc", leg: 2, name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3 start · I-80 E", hr: 14.6, dotIdx: [0] },
-  { id: "fourpoints", leg: 2, name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", hr: 14.9, dotIdx: [0] },
-  { id: "evanston", leg: 2, name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0] },
-  { id: "rocksprings", leg: 2, name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0] },
-  { id: "rawlins", leg: 2, name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0] },
-  { id: "laramie", leg: 2, name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", hr: 20, dotIdx: [0] },
-  { id: "cheyenne", leg: 2, name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", hr: 20.87, dotIdx: [0] },
-  { id: "fortcollins", leg: 2, name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", hr: 21.5, dotIdx: [0, 1] },
-  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 22.32, dotIdx: [0, 1] }
+  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, dotIdx: [0], elev: "~80 ft" },
+  { id: "sanjose", leg: 0, name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", hr: 0.75, dotIdx: [0, 1], elev: "~30 ft" },
+  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", hr: 2, dotIdx: [2, 3], elev: "~150 ft" },
+  { id: "buttonwillow", leg: 0, name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", hr: 4.75, dotIdx: [3, 4], elev: "~290 ft" },
+  { id: "tehachapi", leg: 0, name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "CA-58 summit", hr: 5.75, dotIdx: [4], elev: "~4,000 ft" },
+  { id: "barstow", leg: 0, name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5], elev: "~2,250 ft" },
+  { id: "lasvegas", leg: 1, name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0], elev: "~2,020 ft" },
+  { id: "stgeorge", leg: 1, name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0], elev: "~2,580 ft" },
+  { id: "cedarcity", leg: 1, name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [0], elev: "~5,790 ft" },
+  { id: "beaver", leg: 1, name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [0], elev: "~5,880 ft" },
+  { id: "nephi", leg: 1, name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [0], elev: "~5,130 ft" },
+  { id: "slc", leg: 2, name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3 start · I-80 E", hr: 14.6, dotIdx: [0], elev: "~4,290 ft" },
+  { id: "fourpoints", leg: 2, name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", hr: 14.9, dotIdx: [0], elev: "~4,250 ft" },
+  { id: "evanston", leg: 2, name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0], elev: "~6,760 ft" },
+  { id: "rocksprings", leg: 2, name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0], elev: "~6,280 ft" },
+  { id: "rawlins", leg: 2, name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0], elev: "~6,850 ft" },
+  { id: "laramie", leg: 2, name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", hr: 20, dotIdx: [0], elev: "~7,160 ft" },
+  { id: "cheyenne", leg: 2, name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", hr: 20.87, dotIdx: [0], elev: "~6,120 ft" },
+  { id: "fortcollins", leg: 2, name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", hr: 21.5, dotIdx: [0, 1], elev: "~4,930 ft" },
+  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 22.32, dotIdx: [0, 1], elev: "~5,250 ft" }
 ];
 
 const ALERT_POINTS = CITIES.map(c => ({ id: c.id, label: c.name, lat: c.lat, lon: c.lon }));
@@ -833,7 +833,7 @@ function renderCity(city) {
   return `<article class="city-card">
     <div class="city-grid">
       <div>
-        <div class="city-head"><div><div class="eyebrow">${city.role} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">~${fmtHr(city.hr)} from SF</span><span class="pill">${esc(city.state)}</span></div></div>
+        <div class="city-head"><div><div class="eyebrow">${city.role} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">~${fmtHr(city.hr)} from SF</span>${city.elev ? `<span class="pill">${esc(city.elev)}</span>` : ""}<span class="pill">${esc(city.state)}</span></div></div>
         ${weatherHtml}
         ${alertHtml}
         <div class="traffic">
