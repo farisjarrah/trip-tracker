@@ -269,7 +269,7 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 <script>
 const STORAGE_KEY = "southernBypassSimple";
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · 3A/3B";
+const APP_VERSION = "2026-12-24 · miles";
 
 const LEG1 = {
   index: 0,
@@ -437,34 +437,34 @@ const DOT = {
 };
 
 const CITIES = [
-  { id: "sf", leg: 0, group: "both", name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, dotIdx: [0], elev: "~80 ft" },
-  { id: "sanjose", leg: 0, group: "both", name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", hr: 0.75, dotIdx: [0, 1], elev: "~30 ft" },
-  { id: "santanella", leg: 0, group: "both", name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", hr: 2, dotIdx: [2, 3], elev: "~150 ft" },
-  { id: "buttonwillow", leg: 0, group: "both", name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", hr: 4.75, dotIdx: [3, 4], elev: "~290 ft" },
-  { id: "tehachapi", leg: 0, group: "both", name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "CA-58 summit", hr: 5.75, dotIdx: [4], elev: "~4,000 ft" },
-  { id: "barstow", leg: 0, group: "both", name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5], elev: "~2,250 ft" },
-  { id: "lasvegas", leg: 1, group: "both", name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0], elev: "~2,020 ft" },
-  { id: "stgeorge", leg: 1, group: "both", name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0], elev: "~2,580 ft" },
-  { id: "cedarcity", leg: 1, group: "both", name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [0], elev: "~5,790 ft" },
-  { id: "beaver", leg: 1, group: "both", name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [0], elev: "~5,880 ft" },
-  { id: "nephi", leg: 1, group: "A", name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [0], elev: "~5,130 ft" },
-  { id: "slc", leg: 2, group: "A", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3A start · I-80 E", hr: 14.6, dotIdx: [0], elev: "~4,290 ft" },
-  { id: "fourpoints", leg: 2, group: "A", name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", hr: 14.9, dotIdx: [0], elev: "~4,250 ft" },
-  { id: "evanston", leg: 2, group: "A", name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0], elev: "~6,760 ft" },
-  { id: "rocksprings", leg: 2, group: "A", name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0], elev: "~6,280 ft" },
-  { id: "rawlins", leg: 2, group: "A", name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0], elev: "~6,850 ft" },
-  { id: "laramie", leg: 2, group: "A", name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", hr: 20, dotIdx: [0], elev: "~7,160 ft" },
-  { id: "cheyenne", leg: 2, group: "A", name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", hr: 20.87, dotIdx: [0], elev: "~6,120 ft" },
-  { id: "fortcollins", leg: 2, group: "A", name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", hr: 21.5, dotIdx: [0, 1], elev: "~4,930 ft" },
-  { id: "covefortjct", leg: 1, group: "B", name: "Cove Fort / I-70 Junction", state: "UT", lat: 38.575, lon: -112.598, role: "I-15 Exit 135 → I-70 E", hr: 12.7, dotIdx: [0], elev: "~6,100 ft" },
-  { id: "salina", leg: 2, group: "B", name: "Salina", state: "UT", lat: 38.9469, lon: -111.8605, role: "I-70 / US-50 junction", hr: 13.3, dotIdx: [0], elev: "~5,280 ft" },
-  { id: "greenriver", leg: 2, group: "B", name: "Green River", state: "UT", lat: 38.9955, lon: -110.1597, role: "I-70 Colorado River crossing", hr: 14.8, dotIdx: [0], elev: "~4,080 ft" },
-  { id: "grandjunction", leg: 2, group: "B", name: "Grand Junction", state: "CO", lat: 39.0639, lon: -108.5506, role: "I-70 / Grand Valley", hr: 17, dotIdx: [0, 1], elev: "~4,600 ft" },
-  { id: "glenwood", leg: 2, group: "B", name: "Glenwood Springs", state: "CO", lat: 39.5508, lon: -107.3248, role: "I-70 Glenwood Canyon", hr: 18.3, dotIdx: [0, 1], elev: "~5,760 ft" },
-  { id: "vail", leg: 2, group: "B", name: "Vail", state: "CO", lat: 39.6403, lon: -106.3742, role: "I-70 Vail Pass approach", hr: 19.2, dotIdx: [0, 1], elev: "~8,200 ft" },
-  { id: "eisenhower", leg: 2, group: "B", name: "Eisenhower Tunnel", state: "CO", lat: 39.679, lon: -105.914, role: "Continental Divide · ~11,000 ft", hr: 19.6, dotIdx: [0, 1], elev: "~11,000 ft" },
-  { id: "idahoSprings", leg: 2, group: "B", name: "Idaho Springs", state: "CO", lat: 39.7425, lon: -105.5144, role: "I-70 Clear Creek Canyon", hr: 19.9, dotIdx: [0, 1], elev: "~7,520 ft" },
-  { id: "denver", leg: 2, group: "both", name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 22.32, hrB: 20.55, dotIdx: [0, 1], elev: "~5,250 ft" }
+  { id: "sf", leg: 0, group: "both", name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", mi: 0, dotIdx: [0], elev: "~80 ft" },
+  { id: "sanjose", leg: 0, group: "both", name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", mi: 48, dotIdx: [0, 1], elev: "~30 ft" },
+  { id: "santanella", leg: 0, group: "both", name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", mi: 115, dotIdx: [2, 3], elev: "~150 ft" },
+  { id: "buttonwillow", leg: 0, group: "both", name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", mi: 220, dotIdx: [3, 4], elev: "~290 ft" },
+  { id: "tehachapi", leg: 0, group: "both", name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "CA-58 summit", mi: 265, dotIdx: [4], elev: "~4,000 ft" },
+  { id: "barstow", leg: 0, group: "both", name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", mi: 335, dotIdx: [4, 5], elev: "~2,250 ft" },
+  { id: "lasvegas", leg: 1, group: "both", name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", mi: 587, dotIdx: [0], elev: "~2,020 ft" },
+  { id: "stgeorge", leg: 1, group: "both", name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", mi: 707, dotIdx: [0], elev: "~2,580 ft" },
+  { id: "cedarcity", leg: 1, group: "both", name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", mi: 762, dotIdx: [0], elev: "~5,790 ft" },
+  { id: "beaver", leg: 1, group: "both", name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", mi: 827, dotIdx: [0], elev: "~5,880 ft" },
+  { id: "nephi", leg: 1, group: "A", name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", mi: 947, dotIdx: [0], elev: "~5,130 ft" },
+  { id: "slc", leg: 2, group: "A", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3A start · I-80 E", mi: 1010, dotIdx: [0], elev: "~4,290 ft" },
+  { id: "fourpoints", leg: 2, group: "A", name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", mi: 1018, dotIdx: [0], elev: "~4,250 ft" },
+  { id: "evanston", leg: 2, group: "A", name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", mi: 1065, dotIdx: [0], elev: "~6,760 ft" },
+  { id: "rocksprings", leg: 2, group: "A", name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", mi: 1175, dotIdx: [0], elev: "~6,280 ft" },
+  { id: "rawlins", leg: 2, group: "A", name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", mi: 1335, dotIdx: [0], elev: "~6,850 ft" },
+  { id: "laramie", leg: 2, group: "A", name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", mi: 1455, dotIdx: [0], elev: "~7,160 ft" },
+  { id: "cheyenne", leg: 2, group: "A", name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", mi: 1505, dotIdx: [0], elev: "~6,120 ft" },
+  { id: "fortcollins", leg: 2, group: "A", name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", mi: 1540, dotIdx: [0, 1], elev: "~4,930 ft" },
+  { id: "covefortjct", leg: 1, group: "B", name: "Cove Fort / I-70 Junction", state: "UT", lat: 38.575, lon: -112.598, role: "I-15 Exit 135 → I-70 E", mi: 867, dotIdx: [0], elev: "~6,100 ft" },
+  { id: "salina", leg: 2, group: "B", name: "Salina", state: "UT", lat: 38.9469, lon: -111.8605, role: "I-70 / US-50 junction", mi: 902, dotIdx: [0], elev: "~5,280 ft" },
+  { id: "greenriver", leg: 2, group: "B", name: "Green River", state: "UT", lat: 38.9955, lon: -110.1597, role: "I-70 Colorado River crossing", mi: 962, dotIdx: [0], elev: "~4,080 ft" },
+  { id: "grandjunction", leg: 2, group: "B", name: "Grand Junction", state: "CO", lat: 39.0639, lon: -108.5506, role: "I-70 / Grand Valley", mi: 1087, dotIdx: [0, 1], elev: "~4,600 ft" },
+  { id: "glenwood", leg: 2, group: "B", name: "Glenwood Springs", state: "CO", lat: 39.5508, lon: -107.3248, role: "I-70 Glenwood Canyon", mi: 1162, dotIdx: [0, 1], elev: "~5,760 ft" },
+  { id: "vail", leg: 2, group: "B", name: "Vail", state: "CO", lat: 39.6403, lon: -106.3742, role: "I-70 Vail Pass approach", mi: 1232, dotIdx: [0, 1], elev: "~8,200 ft" },
+  { id: "eisenhower", leg: 2, group: "B", name: "Eisenhower Tunnel", state: "CO", lat: 39.679, lon: -105.914, role: "Continental Divide · ~11,000 ft", mi: 1267, dotIdx: [0, 1], elev: "~11,000 ft" },
+  { id: "idahoSprings", leg: 2, group: "B", name: "Idaho Springs", state: "CO", lat: 39.7425, lon: -105.5144, role: "I-70 Clear Creek Canyon", mi: 1302, dotIdx: [0, 1], elev: "~7,520 ft" },
+  { id: "denver", leg: 2, group: "both", name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", mi: 1566, miB: 1347, dotIdx: [0, 1], elev: "~5,250 ft" }
 ];
 
 const ALERT_POINTS = CITIES.map(c => ({ id: c.id, label: c.name, lat: c.lat, lon: c.lon }));
@@ -935,6 +935,14 @@ function renderIntro() {
     <div class="quick-links">${dotBtns}</div>`;
 }
 
+function milesFromSf(city, option) {
+  return option === "B" && city.miB != null ? city.miB : city.mi;
+}
+
+function milesToDenver(city, option) {
+  return (option === "B" ? 1347 : 1566) - milesFromSf(city, option);
+}
+
 function renderCity(city, option) {
   const d = weatherData[city.id];
   const dot = DOT[city.state];
@@ -959,7 +967,7 @@ function renderCity(city, option) {
   return `<article class="city-card">
     <div class="city-grid">
       <div>
-        <div class="city-head"><div><div class="eyebrow">${esc(city.role)} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">~${fmtHr(option === "B" && city.hrB != null ? city.hrB : city.hr)} from SF</span>${city.elev ? `<span class="pill">${esc(city.elev)}</span>` : ""}<span class="pill">${esc(city.state)}</span></div></div>
+        <div class="city-head"><div><div class="eyebrow">${esc(city.role)} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">${milesFromSf(city, option)} mi from SF</span><span class="pill">${milesToDenver(city, option)} mi to Denver</span>${city.elev ? `<span class="pill">${esc(city.elev)}</span>` : ""}<span class="pill">${esc(city.state)}</span></div></div>
         ${weatherHtml}
         ${alertHtml}
         <div class="traffic">
