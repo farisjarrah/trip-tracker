@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · Leg 2 ends at hotel";
+const APP_VERSION = "2026-12-24 · Nephi–hotel stops";
 
 const LEG1 = {
   index: 0,
@@ -610,7 +610,19 @@ const STOPS = [
   { id: "bk-fillmore", type: "food", brand: "Burger King", from: "beaver", seq: 25, name: "Burger King", city: "Fillmore, UT", highway: "I-15 Exit 163 / UT-99", address: "1060 S Hwy 99", amenities: "Drive-thru · ~0.14 mi from exit", note: "Next to Love's #835." },
   { id: "scipio-rest", type: "rest", from: "beaver", seq: 30, name: "Scipio Rest Stop", city: "Scipio, UT", highway: "I-15 · MP 188 / Exit 188", amenities: "Restrooms · vending · parking", map: "Scipio Rest Stop I-15 Scipio UT" },
   { id: "tacobell-nephi", type: "food", brand: "Taco Bell", from: "beaver", seq: 40, name: "Taco Bell", city: "Nephi, UT", highway: "I-15 Exit 222 / Main St", address: "1542 S Main St", amenities: "Drive-thru · open until 12:00 AM", map: "39.68654790626614,-111.83792111473086" },
-  { id: "loves-518", type: "gas", brand: "Love's", from: "nephi", seq: 10, name: "Love's #518", city: "Springville, UT", highway: "I-15 Exit 260", address: "358 South 2200 West", amenities: "55 truck · 8 DEF · 7 showers · Subway · 24h", pill: "24h", note: "UDOT rest areas post no overnight camping; extended stays are monitored.", map: "Love's Travel Stop 358 South 2200 West Springville UT" },
+  { id: "pilot-743", type: "gas", brand: "Pilot", from: "nephi", seq: 2, name: "Pilot Travel Center #743", city: "Nephi, UT", highway: "I-15 Exit 222 / S Main St", amenities: "Fuel · diesel · truck parking · convenience store · 24h", pill: "24h", map: "Pilot Travel Center 743 Nephi UT" },
+  { id: "wendys-nephi", type: "food", brand: "Wendy's", from: "nephi", seq: 4, name: "Wendy's", city: "Nephi, UT", highway: "I-15 Exit 225 / 100 N", amenities: "Drive-thru · verify hours", pill: "Verify hours", pillClass: "warn", map: "Wendy's 100 N Nephi UT" },
+  { id: "payson-ra", type: "rest", from: "nephi", seq: 10, name: "Payson Rest Area", city: "Payson, UT", highway: "I-15 NB · Exit 248 / 800 S", amenities: "Restrooms · picnic tables · parking", note: "UDOT northbound rest stop between Nephi and Spanish Fork; no overnight camping.", map: "Payson Rest Area I-15 Northbound UT" },
+  { id: "tacobell-spanishfork", type: "food", brand: "Taco Bell", from: "nephi", seq: 15, name: "Taco Bell", city: "Spanish Fork, UT", highway: "I-15 Exit 257A-B / Main St", amenities: "Drive-thru · verify hours", pill: "Verify hours", pillClass: "warn", map: "Taco Bell Spanish Fork UT" },
+  { id: "maverik-spanishfork", type: "gas", brand: "Maverik", from: "nephi", seq: 18, name: "Maverik", city: "Spanish Fork, UT", highway: "I-15 Exit 257A-B / US-6", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik Spanish Fork UT" },
+  { id: "crackerbarrel-springville", type: "food", brand: "Cracker Barrel", from: "nephi", seq: 20, name: "Cracker Barrel", city: "Springville, UT", highway: "I-15 Exit 260 / 400 S", amenities: "Sit-down · bakery · clean restrooms · verify hours", pill: "Verify hours", pillClass: "warn", map: "Cracker Barrel Springville UT" },
+  { id: "loves-518", type: "gas", brand: "Love's", from: "nephi", seq: 22, name: "Love's #518", city: "Springville, UT", highway: "I-15 Exit 260", address: "358 South 2200 West", amenities: "55 truck · 8 DEF · 7 showers · Subway · 24h", pill: "24h", note: "At the Exit 260 food and fuel cluster.", map: "Love's Travel Stop 358 South 2200 West Springville UT" },
+  { id: "mcd-springville", type: "food", brand: "McDonald's", from: "nephi", seq: 24, name: "McDonald's", city: "Springville, UT", highway: "I-15 Exit 260 / 400 S", amenities: "Drive-thru · verify hours", pill: "Verify hours", pillClass: "warn", map: "McDonald's Springville UT" },
+  { id: "flyingj-springville", type: "gas", brand: "Flying J", from: "nephi", seq: 26, name: "Flying J", city: "Springville, UT", highway: "I-15 Exit 261 / 1400 N", amenities: "Fuel · diesel · Denny's · truck parking · 24h", pill: "24h", map: "Flying J Springville UT" },
+  { id: "chickfila-orem", type: "food", brand: "Chick-fil-A", from: "nephi", seq: 30, name: "Chick-fil-A", city: "Orem, UT", highway: "I-15 Exit 269 / University Pkwy", amenities: "Drive-thru · closed Sundays", pill: "Verify hours", pillClass: "warn", map: "Chick-fil-A University Parkway Orem UT" },
+  { id: "maverik-lehi", type: "gas", brand: "Maverik", from: "nephi", seq: 35, name: "Maverik", city: "Lehi, UT", highway: "I-15 Exit 282 / 2100 N", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik Lehi UT" },
+  { id: "chickfila-draper", type: "food", brand: "Chick-fil-A", from: "nephi", seq: 40, name: "Chick-fil-A", city: "Draper, UT", highway: "I-15 Exit 289 / Bangerter Hwy", amenities: "Drive-thru · closed Sundays", pill: "Verify hours", pillClass: "warn", map: "Chick-fil-A Bangerter Highway Draper UT" },
+  { id: "seven11-airport", type: "gas", brand: "7-Eleven", from: "nephi", seq: 45, name: "7-Eleven Fuel", city: "Salt Lake City, UT", highway: "I-15 Exit 308 / Reno Ave", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", note: "Last I-15 services before the I-80 W turnoff to the airport hotel.", map: "7-Eleven Reno Ave Salt Lake City UT" },
 
   { id: "loves-436", type: "gas", brand: "Love's", from: "slc", seq: 10, name: "Love's #436", city: "Salt Lake City, UT", highway: "I-80 Exit 118 / Redwood Rd", address: "25 N Redwood Rd", amenities: "78 truck · 9 DEF · 7 showers · laundry · Arby's (10 AM–12 AM) · 24h", pill: "24h", note: "~4 mi east of Four Points by Sheraton SLC Airport; passed again on the eastbound return.", map: "40.769949,-111.939921" },
 
