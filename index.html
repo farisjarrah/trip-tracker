@@ -264,7 +264,7 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 <nav id="legBar" class="leg-bar" aria-label="Trip stages"></nav>
 <section id="intro" class="intro"></section>
 <main id="journey" class="journey"></main>
-<footer>All directions open in Apple Maps. Live conditions from state DOTs, Open-Meteo, and NWS; verify before departure.<br>Build <span id="appVersion"></span> · <span id="lastRefresh"></span> · Use Refresh to check for app updates and live conditions.</footer>
+<footer>All directions open in Apple Maps. Live conditions from state DOTs, Open-Meteo, and NWS; verify before departure.<br>Build <span id="appVersion"></span> · <span id="lastRefresh"></span> · Refresh updates the app; Refresh live data re-pulls weather and traffic.</footer>
 </div>
 
 <script>
@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · Barstow–Vegas stops";
+const APP_VERSION = "2026-12-24 · hourly cache";
 
 const LEG1 = {
   index: 0,
