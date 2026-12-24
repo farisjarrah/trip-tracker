@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>I-15 / I-80 Winter Runner · Road Trip</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip Tracker">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<title>SF → Denver Winter Route Tracker</title>
 <style>
 :root {
   --bg: #f5f8f7;
@@ -47,7 +55,11 @@ body {
   color: var(--text);
   line-height: 1.45;
 }
-.app { max-width: 960px; margin: 0 auto; padding: 16px 14px 48px; }
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+}
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -102,7 +114,28 @@ p { margin: 5px 0; }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
 .pill.danger { background: var(--danger-soft); color: var(--danger); }
 .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
-.leg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.option-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.option-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+.option-btn strong { display: block; font-size: 0.9rem; }
+.option-btn small { display: block; color: var(--muted); font-size: 0.76rem; }
+.option-tag { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
+.leg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
 .leg-btn {
   display: flex;
   align-items: center;
@@ -202,7 +235,7 @@ html[data-theme="dark"] .type-tag.food { background: #3f2d0e; color: #fcd34d; }
 .continue { margin-top: 4px; text-align: center; }
 footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 720px) {
-  .leg-bar { grid-template-columns: repeat(2, 1fr); }
+  .option-bar, .leg-bar { grid-template-columns: repeat(2, 1fr); }
   .city-grid { grid-template-columns: 1fr; }
   .mini-map { max-width: 260px; }
   .stop-row { align-items: flex-start; }
@@ -215,64 +248,108 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 <div class="app">
 <header class="topbar">
   <div>
-    <div class="eyebrow">Winter road trip</div>
-    <h1>I-15 / I-80 Winter Runner</h1>
-    <p class="sub">San Francisco → Las Vegas → Salt Lake City → Denver · I-280 / US-101 / CA-152 / I-5 / CA-58 / I-15 / I-80 / I-25</p>
+    <div class="eyebrow">Winter road trip · I-80 / Donner Summit avoided</div>
+    <h1>SF → Denver · Southern Winter Route</h1>
+    <p class="sub">San Francisco → Las Vegas → Cove Fort or Salt Lake City → Denver · I-280 / US-101 / CA-152 / I-5 / CA-58 / I-15, then Option A (I-80 / I-25) or Option B (I-70 E)</p>
   </div>
   <div class="top-actions">
+    <button id="updateBtn" class="btn" type="button">Refresh</button>
     <button id="themeBtn" class="btn" type="button">Dark mode</button>
     <a id="fullRouteLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Full route · Apple Maps</a>
   </div>
 </header>
 
+<div id="optionBar" class="option-bar" role="group" aria-label="Final leg route option"></div>
 <nav id="legBar" class="leg-bar" aria-label="Trip stages"></nav>
 <section id="intro" class="intro"></section>
 <main id="journey" class="journey"></main>
-<footer>All directions open in Apple Maps. Live conditions from state DOTs, Open-Meteo, and NWS; verify before departure.</footer>
+<footer>All directions open in Apple Maps. Live conditions from state DOTs, Open-Meteo, and NWS; verify before departure.<br>Build <span id="appVersion"></span> · <span id="lastRefresh"></span> · Use Refresh to check for app updates and live conditions.</footer>
 </div>
 
 <script>
 const STORAGE_KEY = "southernBypassSimple";
-const DEFAULT_STATE = { stage: 0, theme: "light" };
+const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
+const APP_VERSION = "2026-12-24 · 3A/3B";
 
-const LEGS = [
-  {
-    index: 0,
-    from: "San Francisco, CA",
-    to: "Las Vegas, NV",
-    miles: 587,
-    hours: "~8 hr 30 min",
-    states: ["CA", "NV"],
-    roads: "I-280 S → US-101 S → CA-152 E → I-5 S → CA-58 E → I-15 N",
-    via: "San Jose · Gilroy · Santa Nella · Coalinga · Kettleman City · Buttonwillow · Tehachapi · Barstow · Baker · Primm",
-    watch: "Stay on I-280 to US-101 in San Jose, then CA-152 to I-5; CA-58 east from I-5 bypasses the Grapevine (Tejon Pass) over Tehachapi Pass (~3,793 ft). Watch Tehachapi crosswinds and the 53-mi gap between Valley Wells and Mesquite.",
-    dot: ["CA", "NV"]
-  },
-  {
-    index: 1,
-    from: "Las Vegas, NV",
-    to: "Salt Lake City, UT",
-    miles: 423,
-    hours: "~6 hr 06 min",
-    states: ["NV", "AZ", "UT"],
-    roads: "I-15 North",
-    via: "Mesquite · Virgin River Gorge · St. George · Cedar City · Beaver · Cove Fort · Fillmore · Nephi · Provo",
-    watch: "Virgin River Gorge crosswinds and heavy trucks, then the 5,500–6,000 ft plateau from Cedar City to Cove Fort where UDOT winter traction controls apply in storms. Overnight lows near 15°F can leave frost on bridges and overpasses.",
-    dot: ["NV", "AZ", "UT"]
-  },
-  {
-    index: 2,
-    from: "Salt Lake City, UT",
-    to: "Denver, CO",
-    miles: 556,
-    hours: "~7 hr 55 min",
-    states: ["UT", "WY", "CO"],
-    roads: "I-80 East → I-25 South",
-    via: "Four Points SLC Airport · Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
-    watch: "Four Points by Sheraton SLC Airport (I-80 Exit 113) and Love's #436 (Exit 118) sit west of I-15, so reaching them from downtown SLC is a short westbound detour before heading east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
-    dot: ["UT", "WY", "CO"]
-  }
-];
+const LEG1 = {
+  index: 0,
+  label: "1",
+  from: "San Francisco, CA",
+  to: "Las Vegas, NV",
+  miles: 587,
+  hours: "~8 hr 30 min",
+  states: ["CA", "NV"],
+  roads: "I-280 S → US-101 S → CA-152 E → I-5 S → CA-58 E → I-15 N",
+  via: "San Jose · Gilroy · Santa Nella · Coalinga · Kettleman City · Buttonwillow · Tehachapi · Barstow · Baker · Primm",
+  watch: "Stay on I-280 to US-101 in San Jose, then CA-152 to I-5; CA-58 east from I-5 bypasses the Grapevine (Tejon Pass) and I-80 / Donner Summit over Tehachapi Pass (~3,793 ft). Watch Tehachapi crosswinds and the 53-mi gap between Valley Wells and Mesquite.",
+  dot: ["CA", "NV"]
+};
+
+const OPTION_LEGS = {
+  A: [
+    LEG1,
+    {
+      index: 1,
+      label: "2",
+      from: "Las Vegas, NV",
+      to: "Salt Lake City, UT",
+      miles: 423,
+      hours: "~6 hr 06 min",
+      states: ["NV", "AZ", "UT"],
+      roads: "I-15 North",
+      via: "Mesquite · Virgin River Gorge · St. George · Cedar City · Beaver · Cove Fort · Fillmore · Nephi · Provo",
+      watch: "Virgin River Gorge crosswinds and heavy trucks, then the 5,500–6,000 ft plateau from Cedar City to Cove Fort where UDOT winter traction controls apply in storms. Overnight lows near 15°F can leave frost on bridges and overpasses.",
+      dot: ["NV", "AZ", "UT"]
+    },
+    {
+      index: 2,
+      label: "3A",
+      from: "Salt Lake City, UT",
+      to: "Denver, CO",
+      miles: 556,
+      hours: "~7 hr 55 min",
+      states: ["UT", "WY", "CO"],
+      roads: "I-80 East → I-25 South",
+      via: "Four Points SLC Airport · Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
+      watch: "Four Points by Sheraton SLC Airport (I-80 Exit 113) and Love's #436 (Exit 118) sit west of I-15, so reaching them from downtown SLC is a short westbound detour before heading east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
+      dot: ["UT", "WY", "CO"]
+    }
+  ],
+  B: [
+    LEG1,
+    {
+      index: 1,
+      label: "2",
+      from: "Las Vegas, NV",
+      to: "Cove Fort, UT",
+      miles: 280,
+      hours: "~4 hr 10 min",
+      states: ["NV", "AZ", "UT"],
+      roads: "I-15 North",
+      via: "Mesquite · Virgin River Gorge · St. George · Cedar City · Beaver · Cove Fort (I-70 junction)",
+      watch: "Stay on I-15 N past Beaver to Cove Fort (Exit 135) and turn east onto I-70; do not continue into Salt Lake City. Virgin River Gorge crosswinds and the 5,500–6,000 ft plateau from Cedar City to Cove Fort can have UDOT winter traction controls.",
+      dot: ["NV", "AZ", "UT"]
+    },
+    {
+      index: 2,
+      label: "3B",
+      from: "Cove Fort, UT",
+      to: "Denver, CO",
+      miles: 480,
+      hours: "~7 hr 20 min",
+      states: ["UT", "CO"],
+      roads: "I-70 East (from I-15 N at Cove Fort)",
+      via: "Salina · Green River · Grand Junction · Glenwood Springs · Vail · Eisenhower Tunnel · Idaho Springs",
+      watch: "Shortest final leg, but I-70 climbs through Glenwood Canyon to Vail Pass (~10,600 ft) and the Eisenhower Memorial Tunnel (~11,000 ft), where CDOT chain controls and closures are frequent in winter storms. Check COtrip and UDOT before committing to Option B.",
+      dot: ["UT", "CO"]
+    }
+  ]
+};
+
+const DESTINATIONS = {
+  A: { label: "4A", sub: "End of the trip · via I-80 East / I-25 South · ~1,566 mi total from San Francisco." },
+  B: { label: "4B", sub: "End of the trip · via I-15 North / I-70 East · ~1,350 mi total from San Francisco." }
+};
 
 const DOT = {
   CA: {
@@ -360,26 +437,34 @@ const DOT = {
 };
 
 const CITIES = [
-  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, dotIdx: [0], elev: "~80 ft" },
-  { id: "sanjose", leg: 0, name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", hr: 0.75, dotIdx: [0, 1], elev: "~30 ft" },
-  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", hr: 2, dotIdx: [2, 3], elev: "~150 ft" },
-  { id: "buttonwillow", leg: 0, name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", hr: 4.75, dotIdx: [3, 4], elev: "~290 ft" },
-  { id: "tehachapi", leg: 0, name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "CA-58 summit", hr: 5.75, dotIdx: [4], elev: "~4,000 ft" },
-  { id: "barstow", leg: 0, name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5], elev: "~2,250 ft" },
-  { id: "lasvegas", leg: 1, name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0], elev: "~2,020 ft" },
-  { id: "stgeorge", leg: 1, name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0], elev: "~2,580 ft" },
-  { id: "cedarcity", leg: 1, name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [0], elev: "~5,790 ft" },
-  { id: "beaver", leg: 1, name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [0], elev: "~5,880 ft" },
-  { id: "nephi", leg: 1, name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [0], elev: "~5,130 ft" },
-  { id: "slc", leg: 2, name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3 start · I-80 E", hr: 14.6, dotIdx: [0], elev: "~4,290 ft" },
-  { id: "fourpoints", leg: 2, name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", hr: 14.9, dotIdx: [0], elev: "~4,250 ft" },
-  { id: "evanston", leg: 2, name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0], elev: "~6,760 ft" },
-  { id: "rocksprings", leg: 2, name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0], elev: "~6,280 ft" },
-  { id: "rawlins", leg: 2, name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0], elev: "~6,850 ft" },
-  { id: "laramie", leg: 2, name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", hr: 20, dotIdx: [0], elev: "~7,160 ft" },
-  { id: "cheyenne", leg: 2, name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", hr: 20.87, dotIdx: [0], elev: "~6,120 ft" },
-  { id: "fortcollins", leg: 2, name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", hr: 21.5, dotIdx: [0, 1], elev: "~4,930 ft" },
-  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 22.32, dotIdx: [0, 1], elev: "~5,250 ft" }
+  { id: "sf", leg: 0, group: "both", name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, dotIdx: [0], elev: "~80 ft" },
+  { id: "sanjose", leg: 0, group: "both", name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", hr: 0.75, dotIdx: [0, 1], elev: "~30 ft" },
+  { id: "santanella", leg: 0, group: "both", name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", hr: 2, dotIdx: [2, 3], elev: "~150 ft" },
+  { id: "buttonwillow", leg: 0, group: "both", name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", hr: 4.75, dotIdx: [3, 4], elev: "~290 ft" },
+  { id: "tehachapi", leg: 0, group: "both", name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "CA-58 summit", hr: 5.75, dotIdx: [4], elev: "~4,000 ft" },
+  { id: "barstow", leg: 0, group: "both", name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5], elev: "~2,250 ft" },
+  { id: "lasvegas", leg: 1, group: "both", name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0], elev: "~2,020 ft" },
+  { id: "stgeorge", leg: 1, group: "both", name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0], elev: "~2,580 ft" },
+  { id: "cedarcity", leg: 1, group: "both", name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [0], elev: "~5,790 ft" },
+  { id: "beaver", leg: 1, group: "both", name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [0], elev: "~5,880 ft" },
+  { id: "nephi", leg: 1, group: "A", name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [0], elev: "~5,130 ft" },
+  { id: "slc", leg: 2, group: "A", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3A start · I-80 E", hr: 14.6, dotIdx: [0], elev: "~4,290 ft" },
+  { id: "fourpoints", leg: 2, group: "A", name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", hr: 14.9, dotIdx: [0], elev: "~4,250 ft" },
+  { id: "evanston", leg: 2, group: "A", name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0], elev: "~6,760 ft" },
+  { id: "rocksprings", leg: 2, group: "A", name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0], elev: "~6,280 ft" },
+  { id: "rawlins", leg: 2, group: "A", name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0], elev: "~6,850 ft" },
+  { id: "laramie", leg: 2, group: "A", name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", hr: 20, dotIdx: [0], elev: "~7,160 ft" },
+  { id: "cheyenne", leg: 2, group: "A", name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", hr: 20.87, dotIdx: [0], elev: "~6,120 ft" },
+  { id: "fortcollins", leg: 2, group: "A", name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", hr: 21.5, dotIdx: [0, 1], elev: "~4,930 ft" },
+  { id: "covefortjct", leg: 1, group: "B", name: "Cove Fort / I-70 Junction", state: "UT", lat: 38.575, lon: -112.598, role: "I-15 Exit 135 → I-70 E", hr: 12.7, dotIdx: [0], elev: "~6,100 ft" },
+  { id: "salina", leg: 2, group: "B", name: "Salina", state: "UT", lat: 38.9469, lon: -111.8605, role: "I-70 / US-50 junction", hr: 13.3, dotIdx: [0], elev: "~5,280 ft" },
+  { id: "greenriver", leg: 2, group: "B", name: "Green River", state: "UT", lat: 38.9955, lon: -110.1597, role: "I-70 Colorado River crossing", hr: 14.8, dotIdx: [0], elev: "~4,080 ft" },
+  { id: "grandjunction", leg: 2, group: "B", name: "Grand Junction", state: "CO", lat: 39.0639, lon: -108.5506, role: "I-70 / Grand Valley", hr: 17, dotIdx: [0, 1], elev: "~4,600 ft" },
+  { id: "glenwood", leg: 2, group: "B", name: "Glenwood Springs", state: "CO", lat: 39.5508, lon: -107.3248, role: "I-70 Glenwood Canyon", hr: 18.3, dotIdx: [0, 1], elev: "~5,760 ft" },
+  { id: "vail", leg: 2, group: "B", name: "Vail", state: "CO", lat: 39.6403, lon: -106.3742, role: "I-70 Vail Pass approach", hr: 19.2, dotIdx: [0, 1], elev: "~8,200 ft" },
+  { id: "eisenhower", leg: 2, group: "B", name: "Eisenhower Tunnel", state: "CO", lat: 39.679, lon: -105.914, role: "Continental Divide · ~11,000 ft", hr: 19.6, dotIdx: [0, 1], elev: "~11,000 ft" },
+  { id: "idahoSprings", leg: 2, group: "B", name: "Idaho Springs", state: "CO", lat: 39.7425, lon: -105.5144, role: "I-70 Clear Creek Canyon", hr: 19.9, dotIdx: [0, 1], elev: "~7,520 ft" },
+  { id: "denver", leg: 2, group: "both", name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 22.32, hrB: 20.55, dotIdx: [0, 1], elev: "~5,250 ft" }
 ];
 
 const ALERT_POINTS = CITIES.map(c => ({ id: c.id, label: c.name, lat: c.lat, lon: c.lon }));
@@ -387,18 +472,33 @@ const ALERT_POINTS = CITIES.map(c => ({ id: c.id, label: c.name, lat: c.lat, lon
 const ROUTE_LINES = [
   {
     leg: 0,
+    option: "both",
     name: "Leg 1 corridor",
     coordinates: [[-122.419449, 37.774939], [-122.40576, 37.767967], [-122.403048, 37.752168], [-122.405523, 37.732955], [-122.388671, 37.679808], [-122.406851, 37.649815], [-122.3984, 37.615968], [-122.333401, 37.586599], [-122.252182, 37.510308], [-122.147006, 37.463934], [-122.027786, 37.39885], [-121.941478, 37.366097], [-121.931749, 37.356215], [-121.91575, 37.349999], [-121.831406, 37.31815], [-121.745576, 37.228412], [-121.662767, 37.161953], [-121.575095, 37.037613], [-121.582374, 37.010171], [-121.554145, 37.003644], [-121.503112, 36.998651], [-121.441451, 36.984775], [-121.4018, 36.96095], [-121.355434, 37.010207], [-121.271762, 37.044933], [-121.199252, 37.077542], [-121.131064, 37.104645], [-121.070397, 37.068364], [-121.01583, 37.104531], [-120.928787, 37.014069], [-120.836415, 36.926217], [-120.612385, 36.625554], [-120.307644, 36.338688], [-119.996167, 36.013198], [-119.837335, 35.859118], [-119.395692, 35.399125], [-119.400445, 35.399715], [-119.249847, 35.354336], [-119.095254, 35.36356], [-119.05624, 35.368517], [-118.95533, 35.352312], [-118.766081, 35.297791], [-118.646316, 35.263704], [-118.58944, 35.242913], [-118.541252, 35.209846], [-118.473853, 35.161828], [-118.446021, 35.1319], [-118.32491, 35.110222], [-118.244243, 35.108963], [-118.114325, 35.075407], [-117.964007, 35.015275], [-117.664174, 35.006813], [-117.54205, 34.995887], [-117.339653, 34.924653], [-117.142092, 34.915538], [-117.071514, 34.870368], [-117.022941, 34.895591], [-116.984948, 34.903043], [-116.535237, 35.009399], [-116.267615, 35.100569], [-116.028385, 35.294813], [-115.488442, 35.466209], [-115.343353, 35.760051], [-115.180596, 36.077831], [-115.160402, 36.158999], [-115.139958, 36.170427], [-115.139925, 36.169712]]
   },
   {
     leg: 1,
-    name: "Leg 2 corridor",
+    option: "A",
+    name: "Leg 2A corridor",
     coordinates: [[-115.139925, 36.169712], [-115.142656, 36.177263], [-115.140105, 36.192763], [-114.995505, 36.293917], [-114.759347, 36.503217], [-114.570064, 36.663284], [-114.503647, 36.691162], [-114.307851, 36.770743], [-114.110771, 36.801089], [-113.928933, 36.891675], [-113.853002, 36.92184], [-113.78662, 36.957878], [-113.691944, 36.972428], [-113.589975, 37.046495], [-113.579231, 37.088572], [-113.562314, 37.101329], [-113.552839, 37.115495], [-113.410135, 37.184806], [-113.297819, 37.301919], [-113.235525, 37.426814], [-113.120168, 37.628654], [-113.069887, 37.661543], [-113.06192, 37.686531], [-113.051538, 37.722389], [-112.915537, 37.820358], [-112.685495, 38.076038], [-112.649442, 38.228913], [-112.644617, 38.265418], [-112.645816, 38.293515], [-112.632692, 38.436636], [-112.606803, 38.553442], [-112.588323, 38.668005], [-112.565112, 38.755644], [-112.319523, 38.996135], [-112.162387, 39.207358], [-112.076986, 39.380913], [-111.921856, 39.590591], [-111.836095, 39.692288], [-111.819416, 39.722094], [-111.835983, 39.845274], [-111.771958, 39.975802], [-111.735709, 40.052265], [-111.646935, 40.131521], [-111.664063, 40.214374], [-111.695989, 40.252198], [-111.726132, 40.319536], [-111.778712, 40.35638], [-111.83152, 40.385017], [-111.891458, 40.432102], [-111.898825, 40.562379], [-111.901576, 40.654374], [-111.909544, 40.750033], [-111.893951, 40.760581], [-111.890995, 40.7608]]
   },
   {
     leg: 2,
-    name: "Leg 3 corridor",
+    option: "A",
+    name: "Leg 3A corridor",
     coordinates: [[-111.890995, 40.7608], [-111.93995, 40.769949], [-112.022123, 40.772464], [-111.797596, 40.710959], [-111.716023, 40.751763], [-111.479544, 40.739767], [-111.387105, 40.842237], [-111.438116, 40.971048], [-111.159323, 41.129938], [-111.068079, 41.246362], [-110.957498, 41.271226], [-110.834492, 41.267708], [-110.736493, 41.30883], [-110.554921, 41.297604], [-110.242977, 41.374892], [-109.913648, 41.543747], [-109.550992, 41.564384], [-109.442181, 41.523438], [-109.202381, 41.59689], [-108.89879, 41.69198], [-108.689735, 41.64782], [-108.288854, 41.629575], [-107.410174, 41.785103], [-107.255714, 41.787232], [-106.70174, 41.730407], [-106.512304, 41.75356], [-106.094196, 41.552504], [-105.964692, 41.444744], [-105.774469, 41.362567], [-105.639077, 41.349484], [-105.594471, 41.303198], [-105.447817, 41.254829], [-105.397165, 41.153533], [-105.202753, 41.095445], [-104.849656, 41.112634], [-104.832794, 41.1461], [-105.000642, 40.695253], [-104.990291, 39.738466]]
+  },
+  {
+    leg: 1,
+    option: "B",
+    name: "Leg 2B corridor",
+    coordinates: [[-115.139925, 36.169712], [-115.142656, 36.177263], [-115.140105, 36.192763], [-114.995505, 36.293917], [-114.759347, 36.503217], [-114.570064, 36.663284], [-114.503647, 36.691162], [-114.307851, 36.770743], [-114.110771, 36.801089], [-113.928933, 36.891675], [-113.853002, 36.92184], [-113.78662, 36.957878], [-113.691944, 36.972428], [-113.589975, 37.046495], [-113.579231, 37.088572], [-113.562314, 37.101329], [-113.552839, 37.115495], [-113.410135, 37.184806], [-113.297819, 37.301919], [-113.235525, 37.426814], [-113.120168, 37.628654], [-113.069887, 37.661543], [-113.06192, 37.686531], [-113.051538, 37.722389], [-112.915537, 37.820358], [-112.685495, 38.076038], [-112.649442, 38.228913], [-112.644617, 38.265418], [-112.645816, 38.293515], [-112.632692, 38.436636], [-112.606803, 38.553442], [-112.598, 38.575]]
+  },
+  {
+    leg: 2,
+    option: "B",
+    name: "Leg 3B corridor",
+    coordinates: [[-112.598, 38.575], [-112.38, 38.75], [-112.15, 38.88], [-111.8605, 38.9469], [-111.55, 38.94], [-111.2, 39.0], [-110.8, 39.08], [-110.1597, 38.9955], [-109.7, 39.06], [-109.2, 39.1], [-108.5506, 39.0639], [-108.2, 39.25], [-107.85, 39.43], [-107.3248, 39.5508], [-107.05, 39.57], [-106.7, 39.59], [-106.3742, 39.6403], [-106.18, 39.66], [-105.914, 39.679], [-105.72, 39.71], [-105.5144, 39.7425], [-105.25, 39.75], [-105.05, 39.74], [-104.9903, 39.7392]]
   }
 ];
 
@@ -408,12 +508,12 @@ const ROUTE_GEOJSON = {
     ...ROUTE_LINES.map(line => ({
       type: "Feature",
       geometry: { type: "LineString", coordinates: line.coordinates },
-      properties: { leg: line.leg, kind: "route", name: line.name }
+      properties: { leg: line.leg, option: line.option, kind: "route", name: line.name }
     })),
     ...CITIES.map(c => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [c.lon, c.lat] },
-      properties: { leg: c.leg, kind: "city", id: c.id, name: c.name }
+      properties: { leg: c.leg, option: c.group, kind: "city", id: c.id, name: c.name }
     }))
   ]
 };
@@ -535,7 +635,15 @@ const STOPS = [
   { id: "mcd-cheyenne", type: "food", brand: "McDonald's", from: "cheyenne", seq: 15, name: "McDonald's", city: "Cheyenne, WY", highway: "I-25 Exit 7 / College Dr", address: "4000 W College Dr", amenities: "Drive-thru · ~0.14 mi from exit", note: "Across the lot from Love's #220." },
   { id: "cheyenne-ra", type: "rest", from: "cheyenne", seq: 20, name: "Cheyenne Rest Area", city: "Cheyenne, WY", highway: "I-25 · WYDOT", amenities: "Restrooms · picnic tables · parking", map: "Cheyenne Rest Area I-25 WYDOT WY" },
   { id: "loves-668", type: "gas", brand: "Love's", from: "fortcollins", seq: 10, name: "Love's #668", city: "Berthoud, CO", highway: "I-25 Exit 250 / SH-56", address: "3800 E State Highway 56", amenities: "89 truck · 8 DEF · 7 showers · laundry · RV dump · 24h", pill: "24h", map: "40.305165,-104.984229" },
-  { id: "maverik-700", type: "gas", brand: "Maverik", from: "fortcollins", seq: 20, name: "Maverik #700", city: "Denver, CO", highway: "I-25 Exit 215", address: "5803 Broadway", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 5803 Broadway Denver CO" }
+  { id: "maverik-700", type: "gas", brand: "Maverik", from: "fortcollins", seq: 20, name: "Maverik #700", city: "Denver, CO", highway: "I-25 Exit 215", address: "5803 Broadway", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 5803 Broadway Denver CO" },
+
+  { id: "salina-ra", type: "rest", from: "salina", seq: 10, name: "Salina Rest Area", city: "Salina, UT", highway: "I-70 EB · near Salina", amenities: "Restrooms · picnic tables · parking", map: "Salina Rest Area I-70 Eastbound UT" },
+  { id: "greenriver-ra", type: "rest", from: "greenriver", seq: 10, name: "Green River Rest Area", city: "Green River, UT", highway: "I-70 EB · Green River", amenities: "Restrooms · picnic tables · pet area · parking", map: "Green River Rest Area I-70 Eastbound UT" },
+  { id: "gj-fuel", type: "gas", brand: "Fuel", from: "grandjunction", seq: 10, name: "I-70 Exit 31 travel services", city: "Grand Junction, CO", highway: "I-70 Exit 31 / Horizon Dr", amenities: "Fuel · food · verify hours", pill: "Verify hours", pillClass: "warn", note: "First major I-70 service interchange after Green River." },
+  { id: "glenwood-ra", type: "rest", from: "glenwood", seq: 10, name: "Glenwood Springs Rest Area", city: "Glenwood Springs, CO", highway: "I-70 EB · Glenwood Canyon", amenities: "Restrooms · picnic tables · parking", note: "Canyon segment; watch for rockfall and chain controls eastbound." },
+  { id: "vail-pass", type: "rest", from: "vail", seq: 10, name: "Vail Pass / East Vail", city: "Vail, CO", highway: "I-70 Exit 180 · ~10,600 ft", amenities: "Chain check area · exit services · verify", pill: "Chain control zone", pillClass: "warn", note: "CDOT traction and chain laws frequently active in winter storms." },
+  { id: "eisenhower-tunnel", type: "rest", from: "eisenhower", seq: 10, name: "Eisenhower Memorial Tunnel", city: "Continental Divide, CO", highway: "I-70 · ~11,000 ft", amenities: "No services inside tunnel · chain check ahead", pill: "Chain control zone", pillClass: "warn", note: "Highest point on I-70; closures and chain controls common in storms." },
+  { id: "idahoSprings-services", type: "food", from: "idahoSprings", seq: 10, name: "Idaho Springs exit services", city: "Idaho Springs, CO", highway: "I-70 Exit 243 / Colorado Blvd", amenities: "Food · fuel · ~35 mi west of Denver", pill: "Verify hours", pillClass: "warn" }
 ];
 
 const WMO = {
@@ -556,7 +664,12 @@ const ROAD_ZONES = {
   tehachapi: { state: "CA", districts: ["d6"], routes: ["CA-58"] },
   barstow: { state: "CA", districts: ["d6", "d8"], routes: ["CA-58", "I-15"] },
   fortcollins: { state: "CO", min: 255, max: 300 },
-  denver: { state: "CO", min: 190, max: 255 }
+  grandjunction: { state: "CO", min: 0, max: 60 },
+  glenwood: { state: "CO", min: 95, max: 140 },
+  vail: { state: "CO", min: 155, max: 195 },
+  eisenhower: { state: "CO", min: 195, max: 220 },
+  idahoSprings: { state: "CO", min: 225, max: 265 },
+  denver: { state: "CO", min: 190, max: 290 }
 };
 
 const CA_ROUTES = ["I-280", "US-101", "CA-152", "I-5", "CA-58", "I-15"];
@@ -575,6 +688,7 @@ function loadState() {
     if (![0, 1, 2, 3].includes(Number(cleaned.stage))) cleaned.stage = 0;
     else cleaned.stage = Number(cleaned.stage);
     if (cleaned.theme !== "dark" && cleaned.theme !== "light") cleaned.theme = "light";
+    if (cleaned.option !== "A" && cleaned.option !== "B") cleaned.option = "A";
     return cleaned;
   } catch (err) {
     return { ...DEFAULT_STATE };
@@ -616,13 +730,12 @@ function appleStopPlace(stop) {
   return applePlace(stop.map);
 }
 
-function legCitiesFor(legIndex) {
-  const endId = ["lasvegas", "slc", "denver"][legIndex];
-  return CITIES.filter(c => c.leg === legIndex || c.id === endId);
+function legCitiesFor(option, legIndex) {
+  return CITIES.filter(c => c.leg === legIndex && (c.group === "both" || c.group === option));
 }
 
-function appleLegRoute(legIndex) {
-  const unique = legCitiesFor(legIndex);
+function appleLegRoute(option, legIndex) {
+  const unique = legCitiesFor(option, legIndex);
   const first = unique[0];
   const last = unique[unique.length - 1];
   const mids = unique.slice(1, -1);
@@ -631,8 +744,10 @@ function appleLegRoute(legIndex) {
   return url;
 }
 
-function appleFullRoute() {
-  const stops = ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Four Points by Sheraton Salt Lake City Airport, UT", "Cheyenne, WY"];
+function appleFullRoute(option) {
+  const stops = option === "B"
+    ? ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Cove Fort, UT", "Grand Junction, CO", "Glenwood Springs, CO", "Vail, CO"]
+    : ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Four Points by Sheraton Salt Lake City Airport, UT", "Cheyenne, WY"];
   let url = "https://maps.apple.com/directions?source=" + encodeURIComponent("San Francisco, CA") + "&destination=" + encodeURIComponent("Denver, CO") + "&mode=driving";
   stops.forEach(s => { url += "&waypoint=" + encodeURIComponent(s); });
   return url;
@@ -714,13 +829,10 @@ function statusPill(stop) {
   return "";
 }
 
-function miniMap(city) {
-  const feats = ROUTE_GEOJSON.features.filter(f => f.properties.leg === city.leg);
-  const coords = [];
-  feats.forEach(f => {
-    if (f.geometry.type === "LineString") coords.push(...f.geometry.coordinates);
-    else if (f.geometry.type === "Point") coords.push(f.geometry.coordinates);
-  });
+function miniMap(city, option) {
+  const line = ROUTE_LINES.find(l => l.leg === city.leg && (l.option === option || l.option === "both"));
+  const cities = legCitiesFor(option, city.leg);
+  const coords = [...line.coordinates, ...cities.map(c => [c.lon, c.lat])];
   const lats = coords.map(c => c[1]);
   const lons = coords.map(c => c[0]);
   const minLat = Math.min(...lats);
@@ -737,11 +849,10 @@ function miniMap(city) {
     +(offX + (c[0] - minLon) * cos * scale).toFixed(1),
     +(offY + (maxLat - c[1]) * scale).toFixed(1)
   ];
-  const route = feats.find(f => f.geometry.type === "LineString");
-  const path = route.geometry.coordinates.map(xy).map(p => p.join(",")).join(" ");
-  const dots = feats.filter(f => f.geometry.type === "Point").map(f => {
-    const [x, y] = xy(f.geometry.coordinates);
-    return f.properties.id === city.id
+  const path = line.coordinates.map(xy).map(p => p.join(",")).join(" ");
+  const dots = cities.map(c => {
+    const [x, y] = xy([c.lon, c.lat]);
+    return c.id === city.id
       ? `<circle class="mm-halo" cx="${x}" cy="${y}" r="10"></circle><circle class="mm-active" cx="${x}" cy="${y}" r="5.5"></circle>`
       : `<circle class="mm-dot" cx="${x}" cy="${y}" r="3"></circle>`;
   }).join("");
@@ -774,16 +885,27 @@ function miniMap(city) {
       <text class="mm-label-halo" x="${labelX}" y="${labelY}" text-anchor="${anchor}">${esc(short)}</text>
       <text class="mm-label" x="${labelX}" y="${labelY}" text-anchor="${anchor}">${esc(short)}</text>
     </svg>
-    <div class="mini-foot"><span>Leg ${city.leg + 1} corridor</span><a href="${esc(applePlace(city.name + ", " + city.state, city.lat, city.lon))}" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></div>
+    <div class="mini-foot"><span>Leg ${city.leg + 1}${option} corridor</span><a href="${esc(applePlace(city.name + ", " + city.state, city.lat, city.lon))}" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a></div>
   </div>`;
 }
 
+function renderOptionBar() {
+  const opts = [
+    { key: "A", title: "Option 3A / 4A", sub: "SLC → I-80 E / I-25 S · ~1,566 mi · 22h 31m" },
+    { key: "B", title: "Option 3B / 4B", sub: "I-15 N → I-70 E · ~1,350 mi · ~20h" }
+  ];
+  document.getElementById("optionBar").innerHTML = opts.map(o =>
+    `<button type="button" class="option-btn ${state.option === o.key ? "active" : ""}" data-option="${o.key}"><span><strong>${esc(o.title)}</strong><small>${esc(o.sub)}</small></span><span class="option-tag">${state.option === o.key ? "SELECTED" : "CHOOSE"}</span></button>`
+  ).join("");
+}
+
 function renderLegBar() {
+  const o = state.option;
   const items = [
     { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Las Vegas" },
-    { stage: 1, num: "2", title: "Las Vegas", sub: "Leg 2 · to Salt Lake City" },
-    { stage: 2, num: "3", title: "Salt Lake City", sub: "Leg 3 · to Denver" },
-    { stage: 3, num: "4", title: "Denver", sub: "Destination" }
+    { stage: 1, num: "2", title: "Las Vegas", sub: o === "A" ? "Leg 2 · to Salt Lake City" : "Leg 2 · to Cove Fort (I-70)" },
+    { stage: 2, num: "3" + o, title: o === "A" ? "Salt Lake City" : "Cove Fort / I-70", sub: o === "A" ? "Leg 3A · I-80 / I-25 to Denver" : "Leg 3B · I-70 E to Denver" },
+    { stage: 3, num: "4" + o, title: "Denver", sub: o === "A" ? "Destination · via I-80 / I-25" : "Destination · via I-70" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
     `<button type="button" class="leg-btn ${state.stage === item.stage ? "active" : ""}" data-stage="${item.stage}"><span class="leg-num">${item.num}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.sub)}</small></span></button>`
@@ -792,24 +914,28 @@ function renderLegBar() {
 
 function renderIntro() {
   const target = document.getElementById("intro");
-  const timelineHtml = `<div class="timeline"><strong>Route timeline</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3 ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`;
+  const o = state.option;
+  const timelineHtml = o === "A"
+    ? `<div class="timeline"><strong>Route timeline · A</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3A ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`
+    : `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~280 mi · 4h 10m</span><span>Leg 3B ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`;
   if (state.stage === 3) {
-    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the trip · ~1,566 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+    const dest = DESTINATIONS[o];
+    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination · Option ${o}</div><h2>${dest.label} · Denver, CO</h2><p class="sub">${esc(dest.sub)}</p></div><div class="btn-row">${linkBtn(appleFullRoute(o), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
       ${timelineHtml}
-      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>`;
+      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3${o} stop list.</p>`;
     return;
   }
-  const leg = LEGS[state.stage];
+  const leg = OPTION_LEGS[o][state.stage];
   const dotBtns = leg.dot.map(code => linkBtn(DOT[code].hero, DOT[code].short + " live map")).join("");
-  target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${leg.index + 1} of 3 · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
-      <div class="btn-row">${linkBtn(appleLegRoute(leg.index), "This leg · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+  target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${leg.label} of 3 · Option ${o} · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
+      <div class="btn-row">${linkBtn(appleLegRoute(o, leg.index), "This leg · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
     ${timelineHtml}
     <div class="road">${esc(leg.roads)}</div>
     <p class="watch"><strong>Watch:</strong> ${esc(leg.watch)}</p>
     <div class="quick-links">${dotBtns}</div>`;
 }
 
-function renderCity(city) {
+function renderCity(city, option) {
   const d = weatherData[city.id];
   const dot = DOT[city.state];
   const alerts = alertMap[city.id] || [];
@@ -833,7 +959,7 @@ function renderCity(city) {
   return `<article class="city-card">
     <div class="city-grid">
       <div>
-        <div class="city-head"><div><div class="eyebrow">${city.role} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">~${fmtHr(city.hr)} from SF</span>${city.elev ? `<span class="pill">${esc(city.elev)}</span>` : ""}<span class="pill">${esc(city.state)}</span></div></div>
+        <div class="city-head"><div><div class="eyebrow">${esc(city.role)} · ${esc(city.state)}</div><h2 class="city-name">${esc(city.name)}</h2></div><div class="pill-row"><span class="pill">~${fmtHr(option === "B" && city.hrB != null ? city.hrB : city.hr)} from SF</span>${city.elev ? `<span class="pill">${esc(city.elev)}</span>` : ""}<span class="pill">${esc(city.state)}</span></div></div>
         ${weatherHtml}
         ${alertHtml}
         <div class="traffic">
@@ -843,7 +969,7 @@ function renderCity(city) {
           <div class="btn-row">${linkBtn(appleDir(city.name + ", " + city.state), "Directions here · Apple Maps", true)}${linkBtn("https://forecast.weather.gov/MapClick.php?lat=" + city.lat + "&lon=" + city.lon, "NWS forecast", false, true)}</div>
         </div>
       </div>
-      ${miniMap(city)}
+      ${miniMap(city, option)}
     </div>
   </article>`;
 }
@@ -862,14 +988,15 @@ function renderStop(stop) {
 
 function renderJourney() {
   const journey = document.getElementById("journey");
+  const option = state.option;
   const targetLeg = state.stage === 3 ? 2 : state.stage;
-  const legCities = legCitiesFor(targetLeg);
+  const legCities = legCitiesFor(option, targetLeg);
   let html = "";
 
   if (state.stage === 3) {
     const denver = CITIES.find(c => c.id === "denver");
-    html += renderCity(denver);
-    html += `<div class="continue">${linkBtn(appleFullRoute(), "Open full trip in Apple Maps", true)}</div>`;
+    html += renderCity(denver, option);
+    html += `<div class="continue">${linkBtn(appleFullRoute(option), "Open full trip in Apple Maps", true)}</div>`;
     legCities.slice(0, -1).forEach(city => {
       const stops = stopsFrom(city.id);
       if (stops.length) html += `<section class="stops"><div class="stops-head"><div class="eyebrow">Between ${esc(city.name)} and the next stop</div><span class="sub">${stops.length} stops in travel order</span></div>${stops.map(renderStop).join("")}</section>`;
@@ -879,7 +1006,7 @@ function renderJourney() {
   }
 
   legCities.forEach((city, idx) => {
-    html += renderCity(city);
+    html += renderCity(city, option);
     const next = legCities[idx + 1];
     if (!next) return;
     const stops = stopsFrom(city.id);
@@ -891,19 +1018,22 @@ function renderJourney() {
   });
 
   if (state.stage < 2) {
-    html += `<div class="continue"><button class="btn primary" type="button" data-stage="${state.stage + 1}">Continue to Leg ${state.stage + 2} →</button></div>`;
+    const nextLeg = OPTION_LEGS[option][state.stage + 1];
+    html += `<div class="continue"><button class="btn primary" type="button" data-stage="${state.stage + 1}">Continue to Leg ${nextLeg.label} →</button></div>`;
   } else {
-    html += `<div class="continue"><button class="btn primary" type="button" data-stage="3">Arrive in Denver →</button></div>`;
+    html += `<div class="continue"><button class="btn primary" type="button" data-stage="3">Arrive in Denver (4${option}) →</button></div>`;
   }
   journey.innerHTML = html;
 }
 
 function renderAll() {
   applyTheme();
+  renderOptionBar();
   renderLegBar();
   renderIntro();
   renderJourney();
-  document.getElementById("fullRouteLink").href = appleFullRoute();
+  document.getElementById("fullRouteLink").href = appleFullRoute(state.option);
+  document.getElementById("appVersion").textContent = APP_VERSION;
 }
 
 function loadWeather() {
@@ -1000,7 +1130,7 @@ function coText(f) {
   const p = f.properties || {};
   const er = p.eventReport || {};
   const loc = er.location || {};
-  if (p.route !== "I-25") return null;
+  if (!["I-25", "I-70"].includes(p.route)) return null;
   const nowMs = Date.now();
   const windows = er.scheduleOccurrences || [];
   if (windows.length) {
@@ -1073,9 +1203,37 @@ function loadRoads() {
 }
 
 function refreshAll() {
+  const stamp = document.getElementById("lastRefresh");
+  if (stamp) stamp.textContent = "Last refreshed " + new Date().toLocaleString();
   loadWeather();
   loadAlerts();
   loadRoads();
+}
+
+async function refreshApp() {
+  const btn = document.getElementById("updateBtn");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Refreshing…";
+  }
+  try {
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) {
+        await reg.update().catch(() => {});
+        if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+        if (reg.active) reg.active.postMessage({ type: "CLEAR_CACHE" });
+      }
+    }
+  } catch (err) {}
+  const url = new URL(window.location.href);
+  url.searchParams.set("_refresh", String(Date.now()));
+  url.hash = "";
+  window.location.replace(url.toString());
 }
 
 function setStage(stage) {
@@ -1085,7 +1243,19 @@ function setStage(stage) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function setOption(option) {
+  state.option = option === "B" ? "B" : "A";
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function attachEvents() {
+  document.getElementById("updateBtn").addEventListener("click", refreshApp);
+  document.getElementById("optionBar").addEventListener("click", e => {
+    const btn = e.target.closest("[data-option]");
+    if (btn) setOption(btn.dataset.option);
+  });
   document.getElementById("themeBtn").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
     saveState();
@@ -1110,9 +1280,17 @@ function attachEvents() {
   });
 }
 
+function registerSW() {
+  if (!("serviceWorker" in navigator)) return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
 function init() {
   attachEvents();
   renderAll();
+  registerSW();
   refreshAll();
 }
 
