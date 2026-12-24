@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · Leg 1 stops";
+const APP_VERSION = "2026-12-24 · leg names";
 
 const LEG1 = {
   index: 0,
@@ -982,8 +982,8 @@ function renderOptionBar() {
 function renderLegBar() {
   const o = state.option;
   const items = [
-    { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Las Vegas" },
-    { stage: 1, num: "2" + o, title: "Las Vegas", sub: o === "A" ? "Leg 2A · to Four Points by Sheraton" : "Leg 2B · to Cove Fort (I-70)" },
+    { stage: 0, num: "1", title: "San Francisco → Las Vegas", sub: "Leg 1 · ~587 mi" },
+    { stage: 1, num: "2" + o, title: o === "A" ? "Las Vegas → Salt Lake City" : "Las Vegas → Cove Fort / I-15 East Turnoff", sub: o === "A" ? "Leg 2A · ends at Four Points by Sheraton" : "Leg 2B · I-70 E turnoff at Cove Fort" },
     { stage: 2, num: "3" + o, title: o === "A" ? "Salt Lake City → Denver" : "Cove Fort → Denver", sub: o === "A" ? "Leg 3A · I-80 / I-25 to Denver" : "Leg 3B · I-70 E to Denver" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
