@@ -792,7 +792,7 @@ function applePlace(label, lat, lon) {
 }
 
 function appleStopDir(stop) {
-  return appleDir(stop.map);
+  return appleDir(stop.map || [stop.name, stop.address, stop.city].filter(Boolean).join(", "));
 }
 
 function appleStopPlace(stop) {
