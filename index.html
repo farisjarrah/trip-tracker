@@ -1080,7 +1080,7 @@ function renderJourney() {
     if (!next) return;
     const stops = stopsFrom(city.id);
     if (stops.length) {
-      html += `<section class="stops"><div class="stops-head"><div class="eyebrow">Heading to ${esc(next.name)}</div><span class="sub">${stops.length} stops in travel order</span></div>${stops.map(renderStop).join("")}</section>`;
+      html += `<section class="stops"><div class="stops-head"><div class="eyebrow">${esc(city.name)} → ${esc(next.name)}</div><span class="sub">${stops.length} stops in travel order</span></div>${stops.map(renderStop).join("")}</section>`;
     } else {
       html += `<section class="stops"><p class="empty-stretch">No listed stops between ${esc(city.name)} and ${esc(next.name)}.</p></section>`;
     }
