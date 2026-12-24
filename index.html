@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · Vegas approach stops";
+const APP_VERSION = "2026-12-24 · Leg 1 ends in Vegas";
 
 const LEG1 = {
   index: 0,
@@ -441,7 +441,8 @@ const CITIES = [
   { id: "buttonwillow", leg: 0, group: "both", name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", mi: 220, dotIdx: [3, 4], elev: "~290 ft" },
   { id: "tehachapi", leg: 0, group: "both", name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "CA-58 summit", mi: 265, dotIdx: [4], elev: "~4,000 ft" },
   { id: "barstow", leg: 0, group: "both", name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", mi: 335, dotIdx: [4, 5], elev: "~2,250 ft" },
-  { id: "lasvegas", leg: 1, group: "both", name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", mi: 587, dotIdx: [0], elev: "~2,020 ft" },
+  { id: "lasvegas-end", leg: 0, group: "both", name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end · Leg 2 start", mi: 587, dotIdx: [0], elev: "~2,020 ft" },
+  { id: "lasvegas", leg: 1, group: "both", name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 2A / 2B start", mi: 587, dotIdx: [0], elev: "~2,020 ft" },
   { id: "stgeorge", leg: 1, group: "both", name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", mi: 707, dotIdx: [0], elev: "~2,580 ft" },
   { id: "cedarcity", leg: 1, group: "both", name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", mi: 762, dotIdx: [0], elev: "~5,790 ft" },
   { id: "beaver", leg: 1, group: "both", name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", mi: 827, dotIdx: [0], elev: "~5,880 ft" },
