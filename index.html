@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · leg names";
+const APP_VERSION = "2026-12-24 · Vegas approach stops";
 
 const LEG1 = {
   index: 0,
@@ -605,8 +605,11 @@ const STOPS = [
   { id: "sloan-rest", type: "rest", from: "barstow", seq: 26, name: "Sloan Rest Check Station", city: "Sloan, NV", highway: "I-15 NB · ~MP 25 · between Exits 12 and 25", amenities: "Restrooms · parking", note: "NDOT northbound check station / rest stop; no fuel or food.", map: "35.9292,-115.1947" },
   { id: "crackerbarrel-bluediamond", type: "food", brand: "Cracker Barrel", from: "barstow", seq: 27, name: "Cracker Barrel", city: "Enterprise, NV", highway: "I-15 Exit 33 / Blue Diamond Rd", amenities: "Sit-down · bakery · clean restrooms · verify hours", pill: "Verify hours", pillClass: "warn", map: "Cracker Barrel Blue Diamond Road Enterprise NV" },
   { id: "in-n-out-tropicana", type: "food", brand: "In-N-Out", from: "barstow", seq: 28, name: "In-N-Out Burger", city: "Las Vegas, NV", highway: "I-15 Exit 36 / Tropicana Ave", amenities: "Drive-thru · dine-in · verify hours", pill: "Verify hours", pillClass: "warn", map: "In-N-Out 3766 W Tropicana Ave Las Vegas NV" },
-  { id: "loves-340", type: "gas", brand: "Love's", from: "barstow", seq: 29, name: "Love's #340", city: "Las Vegas, NV", highway: "I-15 Exit 64 / Apex", address: "12501 Apex Great Basin Pkwy", amenities: "153 truck · 8 DEF · 8 showers · dog park · laundry · Subway · Godfather's Pizza · 24h", pill: "24h", map: "36.381561,-114.896529" },
-  { id: "in-n-out-centennial", type: "food", brand: "In-N-Out", from: "barstow", seq: 30, name: "In-N-Out Burger #204", city: "Las Vegas, NV", highway: "I-15 Exit 92 / Centennial Center Blvd", address: "5690 Centennial Center Blvd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM", map: "36.2652,-115.25707" },
+  { id: "maverik-lakemead", type: "gas", brand: "Maverik", from: "barstow", seq: 29, name: "Maverik", city: "North Las Vegas, NV", highway: "I-15 Exit 45 / Lake Mead Blvd", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik Lake Mead Blvd North Las Vegas NV" },
+  { id: "crackerbarrel-craig", type: "food", brand: "Cracker Barrel", from: "barstow", seq: 30, name: "Cracker Barrel", city: "North Las Vegas, NV", highway: "I-15 Exit 48 / Craig Rd", amenities: "Sit-down · bakery · clean restrooms · verify hours", pill: "Verify hours", pillClass: "warn", map: "Cracker Barrel Craig Road North Las Vegas NV" },
+  { id: "petro-nlv", type: "gas", brand: "Petro", from: "barstow", seq: 31, name: "Petro Stopping Center #0331", city: "North Las Vegas, NV", highway: "I-15 Exit 54 / Speedway Blvd", amenities: "Fuel · diesel · restaurant · showers · truck parking", pill: "Verify hours", pillClass: "warn", map: "Petro Stopping Center Speedway Blvd North Las Vegas NV" },
+  { id: "loves-340", type: "gas", brand: "Love's", from: "barstow", seq: 32, name: "Love's #340", city: "Las Vegas, NV", highway: "I-15 Exit 64 / Apex", address: "12501 Apex Great Basin Pkwy", amenities: "153 truck · 8 DEF · 8 showers · dog park · laundry · Subway · Godfather's Pizza · 24h", pill: "24h", map: "36.381561,-114.896529" },
+  { id: "in-n-out-centennial", type: "food", brand: "In-N-Out", from: "barstow", seq: 33, name: "In-N-Out Burger #204", city: "Las Vegas, NV", highway: "I-15 Exit 92 / Centennial Center Blvd", address: "5690 Centennial Center Blvd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM", map: "36.2652,-115.25707" },
 
   { id: "mesquite-wc", type: "rest", from: "lasvegas", seq: 10, name: "Mesquite Welcome Center", city: "Mesquite, NV", highway: "I-15 · MP 122 · North Sandhill Blvd", amenities: "Restrooms · welcome center · Wi-Fi · parking", note: "NDOT rest areas have an 18-hour stay limit in any two-week period; dogs on leash.", map: "36.81132,-114.06375" },
   { id: "jib-mesquite", type: "food", brand: "Jack in the Box", from: "lasvegas", seq: 15, name: "Jack in the Box", city: "Mesquite, NV", highway: "I-15 Exit 120 / Sandhill Blvd", address: "320 Sandhill Rd", amenities: "Drive-thru · all-day breakfast · open until 10:00 PM" },
