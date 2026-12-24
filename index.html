@@ -192,6 +192,8 @@ p { margin: 5px 0; }
 .type-tag.loves { background: var(--danger-soft); color: var(--danger); }
 .type-tag.maverik { background: #e0f2fe; color: #0369a1; }
 html[data-theme="dark"] .type-tag.maverik { background: #0c2d42; color: #7dd3fc; }
+.type-tag.food { background: #fef3c7; color: #92400e; }
+html[data-theme="dark"] .type-tag.food { background: #3f2d0e; color: #fcd34d; }
 .stop-where { color: var(--muted); font-size: 0.84rem; }
 .stop-amen { font-size: 0.85rem; }
 .note { font-size: 0.84rem; color: var(--warn); }
@@ -262,12 +264,12 @@ const LEGS = [
     index: 2,
     from: "Salt Lake City, UT",
     to: "Denver, CO",
-    miles: 543,
-    hours: "~7 hr 43 min",
+    miles: 556,
+    hours: "~7 hr 55 min",
     states: ["UT", "WY", "CO"],
     roads: "I-80 East → I-25 South",
-    via: "Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
-    watch: "I-80 east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
+    via: "Four Points SLC Airport · Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
+    watch: "Four Points by Sheraton SLC Airport (I-80 Exit 113) and Love's #436 (Exit 118) sit west of I-15, so reaching them from downtown SLC is a short westbound detour before heading east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
     dot: ["UT", "WY", "CO"]
   }
 ];
@@ -365,11 +367,12 @@ const CITIES = [
   { id: "tehachapi", leg: 0, name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "Summit ~3,793 ft", hr: 5.75, dotIdx: [4] },
   { id: "barstow", leg: 0, name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5] },
   { id: "lasvegas", leg: 1, name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0] },
-  { id: "stgeorge", leg: 1, name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0, 1, 2] },
-  { id: "cedarcity", leg: 1, name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [2] },
-  { id: "beaver", leg: 1, name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [2] },
-  { id: "nephi", leg: 1, name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [2] },
+  { id: "stgeorge", leg: 1, name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0] },
+  { id: "cedarcity", leg: 1, name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [0] },
+  { id: "beaver", leg: 1, name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [0] },
+  { id: "nephi", leg: 1, name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [0] },
   { id: "slc", leg: 2, name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3 start · I-80 E", hr: 14.6, dotIdx: [0] },
+  { id: "fourpoints", leg: 2, name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", hr: 14.9, dotIdx: [0] },
   { id: "evanston", leg: 2, name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0] },
   { id: "rocksprings", leg: 2, name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0] },
   { id: "rawlins", leg: 2, name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0] },
@@ -395,7 +398,7 @@ const ROUTE_LINES = [
   {
     leg: 2,
     name: "Leg 3 corridor",
-    coordinates: [[-111.890995, 40.7608], [-111.888317, 40.741733], [-111.876157, 40.718168], [-111.78428, 40.715752], [-111.714979, 40.751753], [-111.614235, 40.752567], [-111.471458, 40.756817], [-111.409666, 40.808285], [-111.410808, 40.939804], [-111.41278, 40.984908], [-111.247392, 41.079067], [-111.113488, 41.196078], [-110.978127, 41.261889], [-110.957535, 41.271227], [-110.854717, 41.272447], [-110.681044, 41.298234], [-110.36312, 41.354526], [-110.131488, 41.416967], [-109.910582, 41.544163], [-109.555294, 41.564024], [-109.442181, 41.523438], [-109.254258, 41.578408], [-109.21597, 41.587358], [-109.202416, 41.596853], [-108.957938, 41.66855], [-108.812523, 41.686697], [-108.484495, 41.639737], [-107.94969, 41.688468], [-107.466356, 41.772763], [-107.255702, 41.787235], [-107.198573, 41.787847], [-106.849582, 41.741853], [-106.507938, 41.751446], [-106.34496, 41.656369], [-106.137213, 41.564896], [-105.960224, 41.443358], [-105.64171, 41.350224], [-105.594475, 41.303162], [-105.594834, 41.298508], [-105.482325, 41.271668], [-105.424411, 41.189738], [-105.272025, 41.112991], [-105.106262, 41.097114], [-104.90317, 41.116416], [-104.832794, 41.146059], [-104.839801, 41.146036], [-104.850773, 41.091501], [-104.935393, 40.915483], [-105.00037, 40.696735], [-104.991887, 40.49758], [-104.980568, 40.342652], [-104.9797, 40.165923], [-104.987495, 39.987745], [-104.988377, 39.900798], [-104.983823, 39.837707], [-104.989327, 39.789034], [-105.01096, 39.754418], [-104.994219, 39.738459], [-104.990291, 39.738466]]
+    coordinates: [[-111.890995, 40.7608], [-111.93995, 40.769949], [-112.022123, 40.772464], [-111.797596, 40.710959], [-111.716023, 40.751763], [-111.479544, 40.739767], [-111.387105, 40.842237], [-111.438116, 40.971048], [-111.159323, 41.129938], [-111.068079, 41.246362], [-110.957498, 41.271226], [-110.834492, 41.267708], [-110.736493, 41.30883], [-110.554921, 41.297604], [-110.242977, 41.374892], [-109.913648, 41.543747], [-109.550992, 41.564384], [-109.442181, 41.523438], [-109.202381, 41.59689], [-108.89879, 41.69198], [-108.689735, 41.64782], [-108.288854, 41.629575], [-107.410174, 41.785103], [-107.255714, 41.787232], [-106.70174, 41.730407], [-106.512304, 41.75356], [-106.094196, 41.552504], [-105.964692, 41.444744], [-105.774469, 41.362567], [-105.639077, 41.349484], [-105.594471, 41.303198], [-105.447817, 41.254829], [-105.397165, 41.153533], [-105.202753, 41.095445], [-104.849656, 41.112634], [-104.832794, 41.1461], [-105.000642, 40.695253], [-104.990291, 39.738466]]
   }
 ];
 
@@ -465,43 +468,71 @@ const BASEMAP_GEOJSON = {
 };
 
 const STOPS = [
+  { id: "in-n-out-gilroy", type: "food", brand: "In-N-Out", from: "sanjose", seq: 5, name: "In-N-Out Burger #100", city: "Gilroy, CA", highway: "US-101 Exit 355 / Leavesley Rd", address: "641 Leavesley Rd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM", map: "37.0238,-121.56419" },
+  { id: "jib-gilroy", type: "food", brand: "Jack in the Box", from: "sanjose", seq: 7, name: "Jack in the Box", city: "Gilroy, CA", highway: "US-101 / Gilroy Outlets", address: "5900 Travel Park Cir", amenities: "Drive-thru · all-day breakfast · open until 4:00 AM", pill: "Until 4 AM" },
+
+  { id: "in-n-out-santanella", type: "food", brand: "In-N-Out", from: "santanella", seq: 5, name: "In-N-Out Burger #267", city: "Santa Nella, CA", highway: "I-5 Exit 407 / CA-152", address: "28900 Henry Miller Rd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM (Fri–Sat 1:30 AM)", map: "37.101,-121.0146" },
   { id: "loves-441", type: "gas", brand: "Love's", from: "santanella", seq: 10, name: "Love's #441", city: "Santa Nella, CA", highway: "I-5 Exit 407 / CA-33", address: "29025 West Plaza Dr", amenities: "85 truck · 8 DEF · 7 showers · dog park · laundry · Del Taco · 24h", pill: "24h", note: "Right at the CA-152 / I-5 junction; remodeled 2026.", map: "37.111363,-121.016625" },
   { id: "erreca", type: "rest", from: "santanella", seq: 20, name: "John \"Chuck\" Erreca Rest Area", city: "Near Firebaugh, CA", highway: "I-5 · 0.7 mi N of Fresno Co. Line", amenities: "Restrooms · picnic tables · water · parking", note: "First southbound I-5 rest area after CA-152.", map: "36.862435,-120.783805" },
   { id: "coalinga-avenal", type: "rest", from: "santanella", seq: 30, name: "Coalinga – Avenal Rest Area", city: "Near Avenal, CA", highway: "I-5 · 1.2 mi N of Lassen Ave", amenities: "Restrooms · picnic tables · water · parking", note: "Mid-valley break; ~50 mi between I-5 rest areas.", map: "36.089546,-120.116582" },
+  { id: "in-n-out-kettleman", type: "food", brand: "In-N-Out", from: "santanella", seq: 35, name: "In-N-Out Burger #95", city: "Kettleman City, CA", highway: "I-5 Exit 277 / CA-41", address: "33464 Bernard Dr", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM (Fri–Sat 1:30 AM)", map: "35.98616,-119.95924" },
   { id: "loves-230", type: "gas", brand: "Love's", from: "santanella", seq: 40, name: "Love's #230", city: "Lost Hills, CA", highway: "I-5 Exit 278 / CA-46", address: "21948 Highway 46", amenities: "75 truck · 7 DEF · 7 showers · dog park · laundry · RV dump · Arby's · 24h", pill: "24h", note: "Last Love's on I-5 before CA-58.", map: "35.616981,-119.65888" },
   { id: "buttonwillow-ra", type: "rest", from: "santanella", seq: 50, name: "Buttonwillow Rest Area", city: "Buttonwillow, CA", highway: "I-5 · 2 mi N of CA-58 · Kern PM 54.1", amenities: "Restrooms · picnic tables · water · pet area · vending", note: "Last I-5 rest area before CA-58 over Tehachapi Pass.", map: "35.417048,-119.424525" },
 
+  { id: "jib-tehachapi", type: "food", brand: "Jack in the Box", from: "buttonwillow", seq: 5, name: "Jack in the Box", city: "Tehachapi, CA", highway: "CA-58 Exit 148 / Tucker Rd", address: "801 Tucker Rd", amenities: "Drive-thru · all-day breakfast · 5:00 AM–11:59 PM" },
+  { id: "mcd-tehachapi", type: "food", brand: "McDonald's", from: "buttonwillow", seq: 7, name: "McDonald's", city: "Tehachapi, CA", highway: "CA-58 Exit 148 / Tucker Rd", address: "2000 E Tehachapi Blvd", amenities: "Drive-thru · McCafé · Open 24 hours", pill: "24h", map: "35.125999,-118.408263" },
   { id: "boron-ra", type: "rest", from: "buttonwillow", seq: 10, name: "Boron Rest Area", city: "Boron, CA", highway: "CA-58 Exit 199 · 3.9 mi W of Boron", amenities: "Restrooms · picnic tables · water · truck parking", note: "Key stop on CA-58 before Mojave and Barstow.", map: "35.00787,-117.719259" },
   { id: "loves-755", type: "gas", brand: "Love's", from: "buttonwillow", seq: 20, name: "Love's #755", city: "Boron, CA", highway: "CA-58 Exit 199 / Boron Ave", address: "27201 Boron Frontage Rd N", amenities: "85 truck · 8 DEF · 8 showers · 6 L3 EV · dog park · laundry · Carl's Jr. · 24h", pill: "24h", map: "Love's Travel Stop 27201 Boron Frontage Rd N Boron CA" },
 
+  { id: "jib-barstow", type: "food", brand: "Jack in the Box", from: "barstow", seq: 2, name: "Jack in the Box", city: "Barstow, CA", highway: "I-15 Exit 178 / Lenwood Rd", address: "421 Montara Rd", amenities: "Drive-thru · all-day breakfast · open until 4:00 AM", pill: "Until 4 AM" },
+  { id: "in-n-out-barstow", type: "food", brand: "In-N-Out", from: "barstow", seq: 4, name: "In-N-Out Burger #56", city: "Barstow, CA", highway: "I-15 Exit 178 / Lenwood Rd", address: "2821 Lenwood Rd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM", map: "34.85006,-117.08238" },
+  { id: "jib-yermo", type: "food", brand: "Jack in the Box", from: "barstow", seq: 6, name: "Jack in the Box", city: "Yermo, CA", highway: "I-15 Exit 202 / Ghost Town Rd", address: "35745 Ghost Town Rd", amenities: "Drive-thru · all-day breakfast · open until 12:00 AM" },
   { id: "loves-374", type: "gas", brand: "Love's", from: "tehachapi", seq: 10, name: "Love's #374", city: "Barstow, CA", highway: "I-15 Exit 178 / Lenwood Rd", address: "2974 Lenwood Rd", amenities: "90 truck · 10 DEF · 7 showers · 4 L3 EV · 24h", pill: "24h", map: "Love's Travel Stop 2974 Lenwood Rd Barstow CA" },
   { id: "clyde-kane", type: "rest", from: "barstow", seq: 10, name: "Clyde V. Kane Rest Area", city: "Near Newberry Springs, CA", highway: "I-15 NB · MP 217 · 30 mi E of Barstow", amenities: "Restrooms · picnic tables · water · parking", note: "Caltrans I-15 pair; 53 mi to Valley Wells.", map: "Clyde V. Kane Rest Area I-15 Northbound Newberry Springs CA" },
+  { id: "jib-baker", type: "food", brand: "Jack in the Box", from: "barstow", seq: 15, name: "Jack in the Box", city: "Baker, CA", highway: "I-15 Exit 246 / Baker Blvd", address: "72358 Baker Blvd", amenities: "Drive-thru · all-day breakfast · 5:00 AM–10:00 PM", note: "Between Clyde V. Kane and Valley Wells rest areas.", map: "35.2695623,-116.0696232" },
   { id: "valley-wells", type: "rest", from: "barstow", seq: 20, name: "Valley Wells Rest Area", city: "Near Baker, CA", highway: "I-15 NB · MP 270 · 26 mi W of NV line", amenities: "Restrooms · picnic tables · water · parking", note: "53 mi to the next I-15 rest area in Mesquite; carry water.", map: "Valley Wells Rest Area I-15 Northbound Baker CA" },
+  { id: "mcd-primm", type: "food", brand: "McDonald's", from: "barstow", seq: 24, name: "McDonald's", city: "Primm, NV", highway: "I-15 Exit 1 / Primm Valley", address: "31900 S Las Vegas Blvd", amenities: "Drive-thru · 5:00 AM–4:00 AM", map: "35.61477,-115.38462" },
+  { id: "in-n-out-centennial", type: "food", brand: "In-N-Out", from: "barstow", seq: 28, name: "In-N-Out Burger #204", city: "Las Vegas, NV", highway: "I-15 Exit 92 / Centennial Center Blvd", address: "5690 Centennial Center Blvd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM", map: "36.2652,-115.25707" },
   { id: "loves-340", type: "gas", brand: "Love's", from: "barstow", seq: 30, name: "Love's #340", city: "Las Vegas, NV", highway: "I-15 Exit 64 / Apex", address: "12501 Apex Great Basin Pkwy", amenities: "153 truck · 8 DEF · 8 showers · dog park · laundry · Subway · Godfather's Pizza · 24h", pill: "24h", map: "36.381561,-114.896529" },
 
   { id: "mesquite-wc", type: "rest", from: "lasvegas", seq: 10, name: "Mesquite Welcome Center", city: "Mesquite, NV", highway: "I-15 · MP 122 · North Sandhill Blvd", amenities: "Restrooms · welcome center · Wi-Fi · parking", note: "NDOT rest areas have an 18-hour stay limit in any two-week period; dogs on leash.", map: "36.81132,-114.06375" },
+  { id: "jib-mesquite", type: "food", brand: "Jack in the Box", from: "lasvegas", seq: 15, name: "Jack in the Box", city: "Mesquite, NV", highway: "I-15 Exit 120 / Sandhill Blvd", address: "320 Sandhill Rd", amenities: "Drive-thru · all-day breakfast · open until 10:00 PM" },
+  { id: "mcd-mesquite", type: "food", brand: "McDonald's", from: "lasvegas", seq: 17, name: "McDonald's", city: "Mesquite, NV", highway: "I-15 Exit 120 / Pioneer Blvd", address: "190 E Pioneer Blvd", amenities: "Drive-thru · Open 24 hours", pill: "24h", map: "36.815205,-114.064869" },
+  { id: "in-n-out-stgeorge", type: "food", brand: "In-N-Out", from: "lasvegas", seq: 20, name: "In-N-Out Burger", city: "St. George, UT", highway: "I-15 Exit 6 / S Pioneer Rd", address: "4643 S Pioneer Rd", amenities: "Drive-thru · dine-in · 10:30 AM–1:00 AM", map: "37.03156,-113.60639" },
+  { id: "jib-stgeorge", type: "food", brand: "Jack in the Box", from: "lasvegas", seq: 21, name: "Jack in the Box", city: "St. George, UT", highway: "I-15 Exit 6 / Bluff St", address: "1596 S Convention Center Dr", amenities: "Drive-thru · all-day breakfast · 6:00 AM–10:00 PM", map: "37.0810643,-113.5826012" },
   { id: "kanarraville-ra", type: "rest", from: "stgeorge", seq: 10, name: "Kanarraville Rest Area", city: "Kanarraville, UT", highway: "I-15 NB · MP 45", amenities: "Restrooms · pet area · vending · parking", note: "Northbound I-15 rest area between St. George and Cedar City.", map: "Kanarraville Rest Area I-15 Northbound UT" },
+  { id: "jib-cedarcity", type: "food", brand: "Jack in the Box", from: "stgeorge", seq: 15, name: "Jack in the Box", city: "Cedar City, UT", highway: "I-15 Exit 59 / UT-56", address: "1313 S Providence Center Dr", amenities: "Drive-thru · all-day breakfast · 6:00 AM–10:00 PM" },
   { id: "loves-335", type: "gas", brand: "Love's", from: "stgeorge", seq: 20, name: "Love's #335", city: "Cedar City, UT", highway: "I-15 Exit 62", address: "2645 N Canyon Ranch Dr", amenities: "48 truck · 8 DEF · 5 showers · dog park · RV dump · Subway · Carl's Jr. · 24h", pill: "24h", map: "37.725785,-113.051367" },
   { id: "lunt-park", type: "rest", from: "cedarcity", seq: 10, name: "Lunt Park Rest Area", city: "Paragonah, UT", highway: "I-15 NB · MP 88", amenities: "Restrooms · pet area · vending · parking", map: "Lunt Park Rest Area I-15 Northbound Paragonah UT" },
   { id: "beaver-rest", type: "rest", from: "cedarcity", seq: 20, name: "Beaver Rest Stop", city: "Beaver, UT", highway: "I-15 · MP 112 / Exit 112", amenities: "Restrooms · vending · parking", map: "Beaver Rest Stop I-15 Beaver UT" },
+  { id: "mcd-beaver", type: "food", brand: "McDonald's", from: "cedarcity", seq: 25, name: "McDonald's", city: "Beaver, UT", highway: "I-15 Exit 112 / UT-21", address: "365 W 1400 N", amenities: "Drive-thru · ~0.13 mi from exit", note: "Right by Beaver Rest Stop on the high plateau." },
   { id: "cove-fort", type: "rest", from: "beaver", seq: 10, name: "Cove Fort Rest Stop", city: "Cove Fort, UT", highway: "I-15 · MP 135 / Exit 135", amenities: "Restrooms · pet area · vending · parking", note: "High-plateau stop (~6,000 ft) between Beaver and Fillmore.", map: "Cove Fort Rest Stop I-15 Cove Fort UT" },
   { id: "loves-835", type: "gas", brand: "Love's", from: "beaver", seq: 20, name: "Love's #835", city: "Fillmore, UT", highway: "I-15 Exit 163", address: "915 South 1100 West", amenities: "79 truck · 8 DEF · 7 showers · 8 back-in RV · dog park · laundry · Taco John's · 24h", pill: "24h", map: "38.948548,-112.352721" },
+  { id: "bk-fillmore", type: "food", brand: "Burger King", from: "beaver", seq: 25, name: "Burger King", city: "Fillmore, UT", highway: "I-15 Exit 163 / UT-99", address: "1060 S Hwy 99", amenities: "Drive-thru · ~0.14 mi from exit", note: "Next to Love's #835." },
   { id: "scipio-rest", type: "rest", from: "beaver", seq: 30, name: "Scipio Rest Stop", city: "Scipio, UT", highway: "I-15 · MP 188 / Exit 188", amenities: "Restrooms · vending · parking", map: "Scipio Rest Stop I-15 Scipio UT" },
+  { id: "tacobell-nephi", type: "food", brand: "Taco Bell", from: "beaver", seq: 40, name: "Taco Bell", city: "Nephi, UT", highway: "I-15 Exit 222 / Main St", address: "1542 S Main St", amenities: "Drive-thru · open until 12:00 AM", map: "39.68654790626614,-111.83792111473086" },
   { id: "loves-518", type: "gas", brand: "Love's", from: "nephi", seq: 10, name: "Love's #518", city: "Springville, UT", highway: "I-15 Exit 260", address: "358 South 2200 West", amenities: "55 truck · 8 DEF · 7 showers · Subway · 24h", pill: "24h", note: "UDOT rest areas post no overnight camping; extended stays are monitored.", map: "Love's Travel Stop 358 South 2200 West Springville UT" },
 
-  { id: "echo-canyon-ra", type: "rest", from: "slc", seq: 10, name: "Echo Canyon Rest Area", city: "Echo, UT", highway: "I-80 EB · MP 170", amenities: "Restrooms · picnic tables · parking", note: "First eastbound I-80 rest area out of Salt Lake City.", map: "Echo Canyon Rest Area I-80 Eastbound Echo UT" },
+  { id: "loves-436", type: "gas", brand: "Love's", from: "slc", seq: 10, name: "Love's #436", city: "Salt Lake City, UT", highway: "I-80 Exit 118 / Redwood Rd", address: "25 N Redwood Rd", amenities: "78 truck · 9 DEF · 7 showers · laundry · Arby's (10 AM–12 AM) · 24h", pill: "24h", note: "~4 mi east of Four Points by Sheraton SLC Airport; passed again on the eastbound return.", map: "40.769949,-111.939921" },
+
+  { id: "echo-canyon-ra", type: "rest", from: "fourpoints", seq: 10, name: "Echo Canyon Rest Area", city: "Echo, UT", highway: "I-80 EB · MP 170", amenities: "Restrooms · picnic tables · parking", note: "First eastbound I-80 rest area after the SLC airport detour.", map: "Echo Canyon Rest Area I-80 Eastbound Echo UT" },
   { id: "bear-river-ic", type: "rest", from: "evanston", seq: 10, name: "Bear River Information Center", city: "1 mi E of Evanston, WY", highway: "I-80 EB · MP 6", amenities: "Restrooms · information center · parking", note: "First Wyoming I-80 stop; 35 mi to Lyman.", map: "Bear River Information Center I-80 MP 6 Evanston WY" },
   { id: "pilot-141", type: "gas", brand: "Pilot", from: "evanston", seq: 20, name: "Pilot Travel Center #141", city: "Evanston, WY", highway: "I-80 Exit 6", address: "289 Bear River Drive", amenities: "Fuel · laundry · overnight parking · RV dump · scales · pet friendly", pill: "24h", map: "Pilot Travel Center 289 Bear River Drive Evanston WY" },
   { id: "lyman-ra", type: "rest", from: "evanston", seq: 30, name: "Lyman Rest Area", city: "36 mi E of Evanston, WY", highway: "I-80 · MP 41", amenities: "Restrooms · picnic tables · parking", map: "Lyman Rest Area I-80 MP 41 WY" },
+  { id: "mcd-rocksprings", type: "food", brand: "McDonald's", from: "rocksprings", seq: 5, name: "McDonald's", city: "Rock Springs, WY", highway: "I-80 Exit 104 / Elk St", address: "1607 Elk St", amenities: "Drive-thru · ~0.15 mi from exit" },
   { id: "flyingj-764", type: "gas", brand: "Flying J", from: "rocksprings", seq: 10, name: "Flying J #764", city: "Rock Springs, WY", highway: "I-80 Exit 104", address: "650 Stagecoach Blvd", amenities: "Fuel · laundry · overnight parking · RV dump · scales · pet friendly", pill: "24h", map: "Flying J Travel Center 650 Stagecoach Blvd Rock Springs WY" },
   { id: "bitter-creek-ra", type: "rest", from: "rocksprings", seq: 20, name: "Bitter Creek Rest Area", city: "41 mi E of Rock Springs, WY", highway: "I-80 EB · MP 144", amenities: "Restrooms · picnic tables · parking", map: "Bitter Creek Rest Area I-80 MP 144 Eastbound WY" },
   { id: "loves-310", type: "gas", brand: "Love's", from: "rocksprings", seq: 30, name: "Love's #310", city: "Wamsutter, WY", highway: "I-80 Exit 173", address: "314 Kelly Rd", amenities: "Fuel · laundry · overnight parking · RV dump · scales · tire care", pill: "24h", map: "Love's Travel Stop 314 Kelly Rd Wamsutter WY" },
+  { id: "subway-wamsutter", type: "food", brand: "Subway", from: "rocksprings", seq: 35, name: "Subway", city: "Wamsutter, WY", highway: "I-80 Exit 173 / Kelly Rd", address: "314 Kelly Rd", amenities: "Subs · salads · ~0.10 mi from exit", note: "At Love's #310." },
   { id: "flyingj-763", type: "gas", brand: "Flying J", from: "rocksprings", seq: 40, name: "Flying J #763", city: "Rawlins, WY", highway: "I-80 Exit 209 / Johnson Rd", amenities: "Fuel · laundry · overnight parking · RV dump · scales · pet friendly", pill: "24h", map: "Flying J Travel Center Johnson Rd Rawlins WY" },
+  { id: "tacobell-rawlins", type: "food", brand: "Taco Bell", from: "rawlins", seq: 5, name: "Taco Bell", city: "Rawlins, WY", highway: "I-80 Exit 215 / Plaza St", address: "2421 Plaza St", amenities: "Drive-thru · open until 1:00 AM", map: "41.79311092308063,-107.20986762646135" },
   { id: "ft-steele-ra", type: "rest", from: "rawlins", seq: 10, name: "Fort Steele Rest Area", city: "13 mi E of Rawlins, WY", highway: "I-80 · MP 228", amenities: "Restrooms · picnic tables · parking", map: "Fort Steele Rest Area I-80 MP 228 WY" },
   { id: "wagonhound-ra", type: "rest", from: "rawlins", seq: 20, name: "Wagonhound Rest Area", city: "50 mi W of Laramie, WY", highway: "I-80", amenities: "Restrooms · picnic tables · parking", map: "Wagonhound Rest Area I-80 WY" },
   { id: "loves-723", type: "gas", brand: "Love's", from: "laramie", seq: 10, name: "Love's #723", city: "Laramie, WY", highway: "I-80 Exit 310 / W Curtis St", address: "1770 McCue St", amenities: "82 truck · 9 DEF · 7 showers · dog park · laundry · RV dump · Carl's Jr. · 24h", pill: "24h", map: "41.329021,-105.610322" },
+  { id: "mcd-laramie", type: "food", brand: "McDonald's", from: "laramie", seq: 15, name: "McDonald's", city: "Laramie, WY", highway: "I-80 Exit 311 / Snowy Range Rd", address: "1666 Snowy Range Rd", amenities: "Drive-thru · ~0.22 mi from exit" },
   { id: "summit-ra", type: "rest", from: "laramie", seq: 20, name: "Summit Rest Area", city: "9 mi E of Laramie, WY", highway: "I-80", amenities: "Restrooms · picnic tables · parking", map: "Summit Rest Area I-80 9 miles east of Laramie WY" },
   { id: "loves-220", type: "gas", brand: "Love's", from: "cheyenne", seq: 10, name: "Love's #220", city: "Cheyenne, WY", highway: "I-25 Exit 7 / I-80 junction", address: "3305 W College Dr", amenities: "40 truck · 7 DEF · 5 showers · dog park · laundry · RV dump · Wendy's · 24h", pill: "24h", note: "Right where I-80 east turns onto I-25 south for Denver.", map: "41.098166,-104.848606" },
+  { id: "mcd-cheyenne", type: "food", brand: "McDonald's", from: "cheyenne", seq: 15, name: "McDonald's", city: "Cheyenne, WY", highway: "I-25 Exit 7 / College Dr", address: "4000 W College Dr", amenities: "Drive-thru · ~0.14 mi from exit", note: "Across the lot from Love's #220." },
   { id: "cheyenne-ra", type: "rest", from: "cheyenne", seq: 20, name: "Cheyenne Rest Area", city: "Cheyenne, WY", highway: "I-25 · WYDOT", amenities: "Restrooms · picnic tables · parking", map: "Cheyenne Rest Area I-25 WYDOT WY" },
   { id: "loves-668", type: "gas", brand: "Love's", from: "fortcollins", seq: 10, name: "Love's #668", city: "Berthoud, CO", highway: "I-25 Exit 250 / SH-56", address: "3800 E State Highway 56", amenities: "89 truck · 8 DEF · 7 showers · laundry · RV dump · 24h", pill: "24h", map: "40.305165,-104.984229" },
   { id: "maverik-700", type: "gas", brand: "Maverik", from: "fortcollins", seq: 20, name: "Maverik #700", city: "Denver, CO", highway: "I-25 Exit 215", address: "5803 Broadway", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 5803 Broadway Denver CO" }
@@ -601,7 +632,7 @@ function appleLegRoute(legIndex) {
 }
 
 function appleFullRoute() {
-  const stops = ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Cheyenne, WY"];
+  const stops = ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Four Points by Sheraton Salt Lake City Airport, UT", "Cheyenne, WY"];
   let url = "https://maps.apple.com/directions?source=" + encodeURIComponent("San Francisco, CA") + "&destination=" + encodeURIComponent("Denver, CO") + "&mode=driving";
   stops.forEach(s => { url += "&waypoint=" + encodeURIComponent(s); });
   return url;
@@ -761,9 +792,9 @@ function renderLegBar() {
 
 function renderIntro() {
   const target = document.getElementById("intro");
-  const timelineHtml = `<div class="timeline"><strong>Route timeline</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3 ~543 mi · 7h 43m</span><span>~1,553 mi · 22h 19m Apple Maps</span></div>`;
+  const timelineHtml = `<div class="timeline"><strong>Route timeline</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3 ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`;
   if (state.stage === 3) {
-    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the trip · ~1,553 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the trip · ~1,566 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
       ${timelineHtml}
       <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>`;
     return;
@@ -818,8 +849,8 @@ function renderCity(city) {
 }
 
 function renderStop(stop) {
-  const tagClass = stop.type === "rest" ? "rest" : (stop.brand === "Love's" ? "loves" : "maverik");
-  const tagText = stop.type === "rest" ? "REST" : esc(stop.brand);
+  const tagClass = stop.type === "rest" ? "rest" : (stop.type === "food" ? "food" : (stop.brand === "Love's" ? "loves" : "maverik"));
+  const tagText = stop.type === "rest" ? "REST" : esc(stop.brand || "FOOD");
   const where = stop.address ? `${esc(stop.highway)} · ${esc(stop.address)}` : esc(stop.highway);
   return `<div class="stop-row"><div class="stop-main">
       <div class="stop-line"><span class="type-tag ${tagClass}">${tagText}</span><h3>${esc(stop.name)}</h3>${statusPill(stop)}</div>
