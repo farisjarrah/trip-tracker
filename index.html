@@ -966,8 +966,8 @@ function miniMap(city, option) {
 
 function renderOptionBar() {
   const opts = [
-    { key: "A", title: "3A · via Salt Lake City", sub: "I-80 E / I-25 S · ~1,566 mi · 22h 31m" },
-    { key: "B", title: "3B · via I-70 East", sub: "I-15 N → Cove Fort → I-70 E · ~1,350 mi · ~20h" }
+    { key: "A", title: "Option A · via Salt Lake City", sub: "I-80 E / I-25 S · ~1,566 mi · 22h 31m" },
+    { key: "B", title: "Option B · via I-70 East", sub: "I-15 N → Cove Fort → I-70 E · ~1,350 mi · ~20h" }
   ];
   document.getElementById("optionBar").innerHTML = opts.map(o =>
     `<button type="button" class="option-btn ${state.option === o.key ? "active" : ""}" data-option="${o.key}"><span><strong>${esc(o.title)}</strong><small>${esc(o.sub)}</small></span><span class="option-tag">${state.option === o.key ? "SELECTED" : "CHOOSE"}</span></button>`
@@ -978,7 +978,7 @@ function renderLegBar() {
   const o = state.option;
   const items = [
     { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Las Vegas" },
-    { stage: 1, num: "2", title: "Las Vegas", sub: o === "A" ? "Leg 2 · to Four Points by Sheraton" : "Leg 2 · to Cove Fort (I-70)" },
+    { stage: 1, num: "2" + o, title: "Las Vegas", sub: o === "A" ? "Leg 2A · to Four Points by Sheraton" : "Leg 2B · to Cove Fort (I-70)" },
     { stage: 2, num: "3" + o, title: o === "A" ? "Salt Lake City → Denver" : "Cove Fort → Denver", sub: o === "A" ? "Leg 3A · I-80 / I-25 to Denver" : "Leg 3B · I-70 E to Denver" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
