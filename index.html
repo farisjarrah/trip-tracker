@@ -135,7 +135,7 @@ p { margin: 5px 0; }
 .option-btn strong { display: block; font-size: 0.9rem; }
 .option-btn small { display: block; color: var(--muted); font-size: 0.76rem; }
 .option-tag { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
-.leg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.leg-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .leg-btn {
   display: flex;
   align-items: center;
@@ -235,7 +235,8 @@ html[data-theme="dark"] .type-tag.food { background: #3f2d0e; color: #fcd34d; }
 .continue { margin-top: 4px; text-align: center; }
 footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 720px) {
-  .option-bar, .leg-bar { grid-template-columns: repeat(2, 1fr); }
+  .option-bar { grid-template-columns: repeat(2, 1fr); }
+  .leg-bar { grid-template-columns: 1fr; }
   .city-grid { grid-template-columns: 1fr; }
   .mini-map { max-width: 260px; }
   .stop-row { align-items: flex-start; }
@@ -271,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · data cache";
+const APP_VERSION = "2026-12-24 · 3 steps";
 
 const LEG1 = {
   index: 0,
@@ -346,11 +347,6 @@ const OPTION_LEGS = {
       dot: ["UT", "CO"]
     }
   ]
-};
-
-const DESTINATIONS = {
-  A: { label: "4A", sub: "End of the trip · via I-80 East / I-25 South · ~1,566 mi total from San Francisco." },
-  B: { label: "4B", sub: "End of the trip · via I-15 North / I-70 East · ~1,350 mi total from San Francisco." }
 };
 
 const DOT = {
@@ -742,7 +738,7 @@ function loadState() {
     if (!raw) return { ...DEFAULT_STATE };
     const parsed = JSON.parse(raw);
     const cleaned = { ...DEFAULT_STATE, ...parsed };
-    if (![0, 1, 2, 3].includes(Number(cleaned.stage))) cleaned.stage = 0;
+    if (![0, 1, 2].includes(Number(cleaned.stage))) cleaned.stage = 0;
     else cleaned.stage = Number(cleaned.stage);
     if (cleaned.theme !== "dark" && cleaned.theme !== "light") cleaned.theme = "light";
     if (cleaned.option !== "A" && cleaned.option !== "B") cleaned.option = "A";
@@ -948,8 +944,8 @@ function miniMap(city, option) {
 
 function renderOptionBar() {
   const opts = [
-    { key: "A", title: "Option 3A / 4A", sub: "SLC → I-80 E / I-25 S · ~1,566 mi · 22h 31m" },
-    { key: "B", title: "Option 3B / 4B", sub: "I-15 N → I-70 E · ~1,350 mi · ~20h" }
+    { key: "A", title: "3A · via Salt Lake City", sub: "I-80 E / I-25 S · ~1,566 mi · 22h 31m" },
+    { key: "B", title: "3B · via I-70 East", sub: "I-15 N → Cove Fort → I-70 E · ~1,350 mi · ~20h" }
   ];
   document.getElementById("optionBar").innerHTML = opts.map(o =>
     `<button type="button" class="option-btn ${state.option === o.key ? "active" : ""}" data-option="${o.key}"><span><strong>${esc(o.title)}</strong><small>${esc(o.sub)}</small></span><span class="option-tag">${state.option === o.key ? "SELECTED" : "CHOOSE"}</span></button>`
@@ -961,8 +957,7 @@ function renderLegBar() {
   const items = [
     { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Las Vegas" },
     { stage: 1, num: "2", title: "Las Vegas", sub: o === "A" ? "Leg 2 · to Salt Lake City" : "Leg 2 · to Cove Fort (I-70)" },
-    { stage: 2, num: "3" + o, title: o === "A" ? "Salt Lake City" : "Cove Fort / I-70", sub: o === "A" ? "Leg 3A · I-80 / I-25 to Denver" : "Leg 3B · I-70 E to Denver" },
-    { stage: 3, num: "4" + o, title: "Denver", sub: o === "A" ? "Destination · via I-80 / I-25" : "Destination · via I-70" }
+    { stage: 2, num: "3" + o, title: o === "A" ? "Salt Lake City → Denver" : "Cove Fort → Denver", sub: o === "A" ? "Leg 3A · I-80 / I-25 to Denver" : "Leg 3B · I-70 E to Denver" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
     `<button type="button" class="leg-btn ${state.stage === item.stage ? "active" : ""}" data-stage="${item.stage}"><span class="leg-num">${item.num}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.sub)}</small></span></button>`
@@ -975,13 +970,6 @@ function renderIntro() {
   const timelineHtml = o === "A"
     ? `<div class="timeline"><strong>Route timeline · A</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3A ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`
     : `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~280 mi · 4h 10m</span><span>Leg 3B ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`;
-  if (state.stage === 3) {
-    const dest = DESTINATIONS[o];
-    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination · Option ${o}</div><h2>${dest.label} · Denver, CO</h2><p class="sub">${esc(dest.sub)}</p></div><div class="btn-row">${linkBtn(appleFullRoute(o), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
-      ${timelineHtml}
-      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3${o} stop list.</p>`;
-    return;
-  }
   const leg = OPTION_LEGS[o][state.stage];
   const dotBtns = leg.dot.map(code => linkBtn(DOT[code].hero, DOT[code].short + " live map")).join("");
   target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${leg.label} of 3 · Option ${o} · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
@@ -1056,21 +1044,8 @@ function renderStop(stop) {
 function renderJourney() {
   const journey = document.getElementById("journey");
   const option = state.option;
-  const targetLeg = state.stage === 3 ? 2 : state.stage;
-  const legCities = legCitiesFor(option, targetLeg);
+  const legCities = legCitiesFor(option, state.stage);
   let html = "";
-
-  if (state.stage === 3) {
-    const denver = CITIES.find(c => c.id === "denver");
-    html += renderCity(denver, option);
-    html += `<div class="continue">${linkBtn(appleFullRoute(option), "Open full trip in Apple Maps", true)}</div>`;
-    legCities.slice(0, -1).forEach(city => {
-      const stops = stopsFrom(city.id);
-      if (stops.length) html += `<section class="stops"><div class="stops-head"><div class="eyebrow">Between ${esc(city.name)} and the next stop</div><span class="sub">${stops.length} stops in travel order</span></div>${stops.map(renderStop).join("")}</section>`;
-    });
-    journey.innerHTML = html;
-    return;
-  }
 
   legCities.forEach((city, idx) => {
     html += renderCity(city, option);
@@ -1088,7 +1063,7 @@ function renderJourney() {
     const nextLeg = OPTION_LEGS[option][state.stage + 1];
     html += `<div class="continue"><button class="btn primary" type="button" data-stage="${state.stage + 1}">Continue to Leg ${nextLeg.label} →</button></div>`;
   } else {
-    html += `<div class="continue"><button class="btn primary" type="button" data-stage="3">Arrive in Denver (4${option}) →</button></div>`;
+    html += `<div class="continue">${linkBtn(appleFullRoute(option), "Trip complete · Open full route in Apple Maps", true)}</div>`;
   }
   journey.innerHTML = html;
 }
