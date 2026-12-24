@@ -1399,8 +1399,9 @@ function registerSW() {
 function init() {
   attachEvents();
   renderAll();
+  renderStatus();
   registerSW();
-  refreshAll(false);
+  if (!new URLSearchParams(window.location.search).has("_refresh")) refreshAll(false);
   setInterval(() => refreshAll(false), 60000);
 }
 
