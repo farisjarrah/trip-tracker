@@ -293,7 +293,7 @@ const OPTION_LEGS = {
     LEG1,
     {
       index: 1,
-      label: "2",
+      label: "2A",
       from: "Las Vegas, NV",
       to: "Four Points by Sheraton SLC Airport, UT",
       miles: 423,
@@ -322,7 +322,7 @@ const OPTION_LEGS = {
     LEG1,
     {
       index: 1,
-      label: "2",
+      label: "2B",
       from: "Las Vegas, NV",
       to: "Cove Fort, UT",
       miles: 280,
@@ -990,8 +990,8 @@ function renderIntro() {
   const target = document.getElementById("intro");
   const o = state.option;
   const timelineHtml = o === "A"
-    ? `<div class="timeline"><strong>Route timeline · A</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3A ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`
-    : `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~280 mi · 4h 10m</span><span>Leg 3B ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`;
+    ? `<div class="timeline"><strong>Route timeline · A</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2A ~423 mi · 6h 06m</span><span>Leg 3A ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`
+    : `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2B ~280 mi · 4h 10m</span><span>Leg 3B ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`;
   const leg = OPTION_LEGS[o][state.stage];
   const dotBtns = leg.dot.map(code => linkBtn(DOT[code].hero, DOT[code].short + " live map")).join("");
   target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${leg.label} of 3 · Option ${o} · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
