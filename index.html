@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Southern Winter Bypass · Road Trip</title>
+<title>I-15 / I-80 Winter Runner · Road Trip</title>
 <style>
 :root {
   --bg: #f5f8f7;
@@ -102,12 +102,7 @@ p { margin: 5px 0; }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
 .pill.danger { background: var(--danger-soft); color: var(--danger); }
 .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
-.leg-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 12px;
-}
+.leg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
 .leg-btn {
   display: flex;
   align-items: center;
@@ -138,95 +133,39 @@ p { margin: 5px 0; }
 }
 .leg-btn strong { display: block; font-size: 0.9rem; }
 .leg-btn small { display: block; color: var(--muted); font-size: 0.76rem; }
-.intro {
-  margin-top: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
+.intro { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .intro-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.road {
-  margin-top: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: var(--bg);
-  font-weight: 700;
-  font-size: 0.92rem;
-}
+.road { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--bg); font-weight: 700; font-size: 0.92rem; }
 .watch { margin-top: 8px; font-size: 0.88rem; }
 .watch strong { color: var(--warn); }
-.legend { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
 .timeline { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); font-size: 0.82rem; }
 .timeline strong { color: var(--accent); }
 .timeline span { white-space: nowrap; }
-.timeline .pace { color: var(--muted); }
 .journey { margin-top: 16px; display: grid; gap: 14px; }
-.city-card {
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
+.city-card { padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .city-grid { display: grid; grid-template-columns: 1fr 220px; gap: 14px; align-items: start; }
 .city-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 .city-name { font-size: 1.2rem; margin: 0; }
-.weather {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
+.weather { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 .temp { font-size: 1.75rem; font-weight: 800; }
 .stat-line { font-size: 0.85rem; color: var(--muted); }
-.alert-banner {
-  margin-top: 10px;
-  padding: 9px 11px;
-  border-radius: 10px;
-  font-size: 0.86rem;
-  border-left: 4px solid var(--ok);
-  background: var(--ok-soft);
-  color: var(--ok);
-}
-.alert-banner.has-alert {
-  border-left-color: var(--danger);
-  background: var(--danger-soft);
-  color: var(--danger);
-}
+.alert-banner { margin-top: 10px; padding: 9px 11px; border-radius: 10px; font-size: 0.86rem; border-left: 4px solid var(--ok); background: var(--ok-soft); color: var(--ok); }
+.alert-banner.has-alert { border-left-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
 .alert-banner a { color: inherit; font-weight: 700; }
 .alert-details { margin-top: 6px; font-size: 0.82rem; }
 .alert-details summary { cursor: pointer; font-weight: 700; color: var(--danger); }
 .alert-item { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .alert-item p { margin: 5px 0 0; white-space: pre-line; color: var(--text); }
 .alert-meta { color: var(--muted); font-size: 0.78rem; }
-.traffic {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
+.traffic { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 .traffic-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .quick-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.road-live {
-  margin-top: 10px;
-  padding: 9px 11px;
-  border-radius: 10px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  font-size: 0.83rem;
-}
+.road-live { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 0.83rem; }
 .road-live > strong { display: block; margin-bottom: 4px; }
 .road-item { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
 .road-item.warn { color: var(--warn); }
 .road-item.danger { color: var(--danger); }
-.mini-map {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--card);
-}
+.mini-map { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
 .mini-map svg { display: block; width: 100%; height: auto; }
 .mm-bg { fill: var(--card); }
 .mm-water { fill: var(--accent-soft); }
@@ -240,46 +179,12 @@ p { margin: 5px 0; }
 .mm-active { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
 .mm-label-halo { fill: none; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
 .mm-label { fill: var(--text); font-size: 10px; font-weight: 700; }
-.mini-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  padding: 7px 9px;
-  font-size: 0.76rem;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
+.mini-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 9px; font-size: 0.76rem; color: var(--muted); border-top: 1px solid var(--border); }
 .mini-foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
-.stops {
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
+.stops { padding: 12px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .stops-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .stops-head .eyebrow { color: var(--muted); }
-.stop-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 10px 0;
-  border-top: 1px solid var(--border);
-}
-.stop-row.preferred {
-  padding: 10px;
-  margin-top: 6px;
-  border-radius: 10px;
-  border-top-color: transparent;
-  background: var(--accent-soft);
-}
-.stop-row.preferred.dog { border-left: 4px solid var(--accent); }
-.stop-row.preferred.rest { border-left: 4px solid var(--ok); }
-.stop-row.preferred.loves { border-left: 4px solid var(--warn); }
+.stop-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--border); }
 .stop-main { flex: 1 1 260px; min-width: 0; }
 .stop-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .type-tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 6px; }
@@ -309,8 +214,8 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 <header class="topbar">
   <div>
     <div class="eyebrow">Winter road trip</div>
-    <h1>Southern Winter Bypass</h1>
-    <p class="sub">San Francisco → Flagstaff → Albuquerque → Denver · fastest southern winter corridor</p>
+    <h1>I-15 / I-80 Winter Runner</h1>
+    <p class="sub">San Francisco → Las Vegas → Salt Lake City → Denver · I-280 / US-101 / CA-152 / I-5 / CA-58 / I-15 / I-80 / I-25</p>
   </div>
   <div class="top-actions">
     <button id="themeBtn" class="btn" type="button">Dark mode</button>
@@ -332,38 +237,38 @@ const LEGS = [
   {
     index: 0,
     from: "San Francisco, CA",
-    to: "Flagstaff, AZ",
-    miles: 760,
-    hours: "~12 hr 30 min",
-    states: ["CA", "AZ"],
-    roads: "I-280 → US-101 → CA-152 → I-5 → CA-58 → I-40",
-    via: "Gilroy · Santa Nella · Coalinga · Kettleman City · Buttonwillow · Tehachapi · Boron · Barstow · Needles · Kingman · Williams",
-    watch: "Fastest southern line: I-5 Central Valley → CA-58 over Tehachapi Pass → I-40 across the Mojave. Watch Tehachapi wind and desert gusts; 77 mi gap between Desert Oasis and Needles; John Wilkie / Fenner rest area closed.",
-    dot: ["CA", "AZ"]
+    to: "Las Vegas, NV",
+    miles: 587,
+    hours: "~8 hr 30 min",
+    states: ["CA", "NV"],
+    roads: "I-280 S → US-101 S → CA-152 E → I-5 S → CA-58 E → I-15 N",
+    via: "San Jose · Gilroy · Santa Nella · Coalinga · Kettleman City · Buttonwillow · Tehachapi · Barstow · Baker · Primm",
+    watch: "Stay on I-280 to US-101 in San Jose, then CA-152 to I-5; CA-58 east from I-5 bypasses the Grapevine (Tejon Pass) over Tehachapi Pass (~3,793 ft). Watch Tehachapi crosswinds and the 53-mi gap between Valley Wells and Mesquite.",
+    dot: ["CA", "NV"]
   },
   {
     index: 1,
-    from: "Flagstaff, AZ",
-    to: "Albuquerque, NM",
-    miles: 323,
-    hours: "~5 hr",
-    states: ["AZ", "NM"],
-    roads: "I-40 East",
-    via: "Winslow · Holbrook · Meteor Crater · Gallup · Acoma · Grants",
-    watch: "Snow and ice above 6,500 ft; Gallup wind and blowing snow; winter storms over north-central AZ and west NM.",
-    dot: ["AZ", "NM"]
+    from: "Las Vegas, NV",
+    to: "Salt Lake City, UT",
+    miles: 423,
+    hours: "~6 hr 06 min",
+    states: ["NV", "AZ", "UT"],
+    roads: "I-15 North",
+    via: "Mesquite · Virgin River Gorge · St. George · Cedar City · Beaver · Cove Fort · Fillmore · Nephi · Provo",
+    watch: "Virgin River Gorge crosswinds and heavy trucks, then the 5,500–6,000 ft plateau from Cedar City to Cove Fort where UDOT winter traction controls apply in storms. Overnight lows near 15°F can leave frost on bridges and overpasses.",
+    dot: ["NV", "AZ", "UT"]
   },
   {
     index: 2,
-    from: "Albuquerque, NM",
+    from: "Salt Lake City, UT",
     to: "Denver, CO",
-    miles: 447,
-    hours: "~6 hr 30 min",
-    states: ["NM", "CO"],
-    roads: "I-25 North",
-    via: "Santa Fe · Las Vegas NM · Raton Pass · Trinidad · Pueblo · Colorado Springs",
-    watch: "Raton Pass (~7,834 ft) closures and traction law; Pueblo and Colorado Springs crosswinds; CDOT chain and traction law northbound.",
-    dot: ["NM", "CO"]
+    miles: 543,
+    hours: "~7 hr 43 min",
+    states: ["UT", "WY", "CO"],
+    roads: "I-80 East → I-25 South",
+    via: "Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
+    watch: "I-80 east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
+    dot: ["UT", "WY", "CO"]
   }
 ];
 
@@ -374,13 +279,28 @@ const DOT = {
     hero: "https://quickmap.dot.ca.gov/",
     phone: "1-800-427-7623",
     routeUrls: [
+      { label: "I-280", url: "https://roads.dot.ca.gov/?roadnumber=280" },
+      { label: "US-101", url: "https://roads.dot.ca.gov/?roadnumber=101" },
+      { label: "CA-152", url: "https://roads.dot.ca.gov/?roadnumber=152" },
       { label: "I-5", url: "https://roads.dot.ca.gov/?roadnumber=5" },
       { label: "CA-58", url: "https://roads.dot.ca.gov/?roadnumber=58" },
-      { label: "I-40", url: "https://roads.dot.ca.gov/?roadnumber=40" }
+      { label: "I-15", url: "https://roads.dot.ca.gov/?roadnumber=15" }
     ],
     extra: [
       { label: "Road conditions", url: "https://roads.dot.ca.gov/" },
       { label: "CHP incidents", url: "https://cad.chp.ca.gov/" }
+    ]
+  },
+  NV: {
+    name: "Nevada · NDOT / NVRoads",
+    short: "NVRoads",
+    hero: "https://www.nvroads.com/",
+    phone: "511",
+    routeUrls: [
+      { label: "Live conditions", url: "https://www.nvroads.com/" }
+    ],
+    extra: [
+      { label: "Rest areas", url: "https://www.dot.nv.gov/travel-info/rest-areas-welcome-centers" }
     ]
   },
   AZ: {
@@ -397,19 +317,28 @@ const DOT = {
       { label: "Rest areas", url: "https://azdot.gov/business/highway-maintenance/rest-areas/rest-area-locations" }
     ]
   },
-  NM: {
-    name: "New Mexico · NMDOT / NMRoads",
-    short: "NMRoads",
-    hero: "https://nmroads.com/",
+  UT: {
+    name: "Utah · UDOT",
+    short: "UDOT",
+    hero: "https://udottraffic.utah.gov/",
     phone: "511",
     routeUrls: [
-      { label: "Conditions map", url: "https://nmroads.com/mapindex.html" },
-      { label: "Conditions RSS", url: "https://rss.nmroads.com/" },
-      { label: "I-40 feed", url: "https://twitter.com/i40nmroads" },
-      { label: "I-25 feed", url: "https://twitter.com/i25nmroads" }
+      { label: "Road & weather alerts", url: "https://udottraffic.utah.gov/roadweatheralert" }
     ],
     extra: [
-      { label: "Rest areas", url: "https://www.dot.nm.gov/travel-information/rest-areas" }
+      { label: "Rest areas", url: "http://udot.utah.gov/connect/public/rest-areas" }
+    ]
+  },
+  WY: {
+    name: "Wyoming · WYDOT",
+    short: "WYDOT",
+    hero: "https://wyoroad.info/",
+    phone: "511",
+    routeUrls: [
+      { label: "Road conditions", url: "https://wyoroad.info/highway/text_road.html" }
+    ],
+    extra: [
+      { label: "Rest areas", url: "https://www.dot.state.wy.us/restareas" }
     ]
   },
   CO: {
@@ -428,74 +357,45 @@ const DOT = {
   }
 };
 
-const ALERT_POINTS = [
-  { id: "sf", label: "San Francisco, CA", lat: 37.7749, lon: -122.4194 },
-  { id: "centralvalley", label: "I-5 Central Valley, CA", lat: 37.0985, lon: -121.0180 },
-  { id: "tehachapi", label: "Tehachapi Pass, CA", lat: 35.1325, lon: -118.4464 },
-  { id: "barstow", label: "Barstow / Needles, CA", lat: 34.8958, lon: -117.0173 },
-  { id: "kingman", label: "Kingman, AZ", lat: 35.1892, lon: -114.0530 },
-  { id: "flagstaff", label: "Flagstaff, AZ", lat: 35.1983, lon: -111.6513 },
-  { id: "gallup", label: "Gallup, NM", lat: 35.5264, lon: -108.7426 },
-  { id: "abq", label: "Albuquerque, NM", lat: 35.0844, lon: -106.6504 },
-  { id: "raton", label: "Raton Pass, NM/CO", lat: 36.9446, lon: -104.4693 },
-  { id: "pueblo", label: "Pueblo, CO", lat: 38.2542, lon: -104.6091 },
-  { id: "den", label: "Denver, CO", lat: 39.7392, lon: -104.9903 }
+const CITIES = [
+  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, dotIdx: [0] },
+  { id: "sanjose", leg: 0, name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", hr: 0.75, dotIdx: [0, 1] },
+  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", hr: 2, dotIdx: [2, 3] },
+  { id: "buttonwillow", leg: 0, name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", hr: 4.75, dotIdx: [3, 4] },
+  { id: "tehachapi", leg: 0, name: "Tehachapi Pass", state: "CA", lat: 35.1319, lon: -118.4460, role: "Summit ~3,793 ft", hr: 5.75, dotIdx: [4] },
+  { id: "barstow", leg: 0, name: "Barstow", state: "CA", lat: 34.8956, lon: -117.0229, role: "CA-58 / I-15 N junction", hr: 7.25, dotIdx: [4, 5] },
+  { id: "lasvegas", leg: 1, name: "Las Vegas", state: "NV", lat: 36.1697, lon: -115.1399, role: "Leg 1 end / Leg 2 start", hr: 8.5, dotIdx: [0] },
+  { id: "stgeorge", leg: 1, name: "St. George", state: "UT", lat: 37.0886, lon: -113.5792, role: "Virgin River Gorge exit", hr: 10.25, dotIdx: [0, 1, 2] },
+  { id: "cedarcity", leg: 1, name: "Cedar City", state: "UT", lat: 37.6865, lon: -113.0619, role: "Plateau climb ~5,500 ft", hr: 11.25, dotIdx: [2] },
+  { id: "beaver", leg: 1, name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", hr: 12.25, dotIdx: [2] },
+  { id: "nephi", leg: 1, name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", hr: 13.75, dotIdx: [2] },
+  { id: "slc", leg: 2, name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2 end / Leg 3 start · I-80 E", hr: 14.6, dotIdx: [0] },
+  { id: "evanston", leg: 2, name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", hr: 15.75, dotIdx: [0] },
+  { id: "rocksprings", leg: 2, name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", hr: 17.25, dotIdx: [0] },
+  { id: "rawlins", leg: 2, name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", hr: 18.5, dotIdx: [0] },
+  { id: "laramie", leg: 2, name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", hr: 20, dotIdx: [0] },
+  { id: "cheyenne", leg: 2, name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", hr: 20.87, dotIdx: [0] },
+  { id: "fortcollins", leg: 2, name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", hr: 21.5, dotIdx: [0, 1] },
+  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 22.32, dotIdx: [0, 1] }
 ];
 
-const CITIES = [
-  { id: "sf", leg: 0, name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", hr: 0, alertPoint: "sf", dotIdx: [0] },
-  { id: "santanella", leg: 0, name: "Santa Nella / Firebaugh", state: "CA", lat: 37.0985, lon: -121.0180, role: "I-5 / CA-152 junction", hr: 1.75, alertPoint: "centralvalley", dotIdx: [0] },
-  { id: "buttonwillow", leg: 0, name: "Buttonwillow / Tehachapi", state: "CA", lat: 35.4170, lon: -119.4245, role: "CA-58 over Tehachapi Pass", hr: 4.25, alertPoint: "tehachapi", dotIdx: [0, 1] },
-  { id: "barstow", leg: 0, name: "Barstow / Needles", state: "CA", lat: 34.8958, lon: -117.0173, role: "Mojave to I-40", hr: 7.5, alertPoint: "barstow", dotIdx: [2] },
-  { id: "kingman", leg: 0, name: "Kingman", state: "AZ", lat: 35.1892, lon: -114.0530, role: "I-40 desert stop", hr: 8.75, alertPoint: "kingman", dotIdx: [0, 2] },
-  { id: "williams", leg: 0, name: "Williams", state: "AZ", lat: 35.2490, lon: -112.1860, role: "Last stop before Flagstaff climb", hr: 10.5, alertPoint: "flagstaff", dotIdx: [0, 1] },
-  { id: "flagstaff", leg: 1, name: "Flagstaff", state: "AZ", lat: 35.1983, lon: -111.6513, role: "Leg 1 end / Leg 2 start", hr: 12.5, alertPoint: "flagstaff", dotIdx: [0, 2] },
-  { id: "winslow", leg: 1, name: "Winslow / Holbrook", state: "AZ", lat: 35.0245, lon: -110.6966, role: "I-40 high country", hr: 13.5, alertPoint: "flagstaff", dotIdx: [0, 2] },
-  { id: "gallup", leg: 1, name: "Gallup", state: "NM", lat: 35.5264, lon: -108.7426, role: "Wind and blowing snow area", hr: 15.5, alertPoint: "gallup", dotIdx: [0, 2] },
-  { id: "grants", leg: 1, name: "Grants / Acoma", state: "NM", lat: 35.1536, lon: -107.8748, role: "West of Albuquerque", hr: 16.5, alertPoint: "gallup", dotIdx: [0, 2] },
-  { id: "abq", leg: 2, name: "Albuquerque", state: "NM", lat: 35.0844, lon: -106.6504, role: "Leg 2 end / Leg 3 start", hr: 17.5, alertPoint: "abq", dotIdx: [0, 1, 2] },
-  { id: "santafe", leg: 2, name: "Santa Fe", state: "NM", lat: 35.6870, lon: -105.9378, role: "I-25 north climb", hr: 18.5, alertPoint: "abq", dotIdx: [0, 3] },
-  { id: "lasvegasnm", leg: 2, name: "Las Vegas, NM", state: "NM", lat: 35.5978, lon: -105.2247, role: "Before Raton Pass", hr: 20, alertPoint: "raton", dotIdx: [0, 3] },
-  { id: "raton", leg: 2, name: "Raton Pass", state: "NM", lat: 36.9446, lon: -104.4693, role: "Summit ~7,834 ft · traction law", hr: 21.25, alertPoint: "raton", dotIdx: [0, 3] },
-  { id: "trinidad", leg: 2, name: "Trinidad", state: "CO", lat: 37.1711, lon: -104.5005, role: "First CO I-25 stop", hr: 21.75, alertPoint: "raton", dotIdx: [0, 1] },
-  { id: "pueblo", leg: 2, name: "Pueblo", state: "CO", lat: 38.2542, lon: -104.6091, role: "I-25 wind corridor", hr: 23.25, alertPoint: "pueblo", dotIdx: [0, 1] },
-  { id: "cosprings", leg: 2, name: "Colorado Springs", state: "CO", lat: 38.8339, lon: -104.8214, role: "I-25 north", hr: 23.75, alertPoint: "pueblo", dotIdx: [0, 1] },
-  { id: "denver", leg: 2, name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", hr: 24, alertPoint: "den", dotIdx: [0, 1] }
-];
+const ALERT_POINTS = CITIES.map(c => ({ id: c.id, label: c.name, lat: c.lat, lon: c.lon }));
 
 const ROUTE_LINES = [
   {
     leg: 0,
     name: "Leg 1 corridor",
-    coordinates: [
-      [-122.4194, 37.7749], [-122.4702, 37.6878], [-122.4650, 37.6690],
-      [-122.4300, 37.6300], [-122.3255, 37.5630], [-122.2364, 37.4852],
-      [-122.1430, 37.4419], [-122.0839, 37.3861], [-121.8863, 37.3382],
-      [-121.6515, 37.1308], [-121.5670, 37.0030], [-121.0160, 37.1110],
-      [-120.783805, 36.862435], [-120.116582, 36.089546], [-119.65888, 35.616981],
-      [-119.424525, 35.417048], [-118.4464, 35.1325], [-117.719259, 35.00787],
-      [-117.0173, 34.8958], [-116.521216, 34.801519], [-115.21907, 34.80814],
-      [-114.61, 34.85], [-114.0530, 35.1892], [-112.93, 35.33],
-      [-112.1860, 35.2490], [-111.6513, 35.1983]
-    ]
+    coordinates: [[-122.419449, 37.774939], [-122.40576, 37.767967], [-122.403048, 37.752168], [-122.405523, 37.732955], [-122.388671, 37.679808], [-122.406851, 37.649815], [-122.3984, 37.615968], [-122.333401, 37.586599], [-122.252182, 37.510308], [-122.147006, 37.463934], [-122.027786, 37.39885], [-121.941478, 37.366097], [-121.931749, 37.356215], [-121.91575, 37.349999], [-121.831406, 37.31815], [-121.745576, 37.228412], [-121.662767, 37.161953], [-121.575095, 37.037613], [-121.582374, 37.010171], [-121.554145, 37.003644], [-121.503112, 36.998651], [-121.441451, 36.984775], [-121.4018, 36.96095], [-121.355434, 37.010207], [-121.271762, 37.044933], [-121.199252, 37.077542], [-121.131064, 37.104645], [-121.070397, 37.068364], [-121.01583, 37.104531], [-120.928787, 37.014069], [-120.836415, 36.926217], [-120.612385, 36.625554], [-120.307644, 36.338688], [-119.996167, 36.013198], [-119.837335, 35.859118], [-119.395692, 35.399125], [-119.400445, 35.399715], [-119.249847, 35.354336], [-119.095254, 35.36356], [-119.05624, 35.368517], [-118.95533, 35.352312], [-118.766081, 35.297791], [-118.646316, 35.263704], [-118.58944, 35.242913], [-118.541252, 35.209846], [-118.473853, 35.161828], [-118.446021, 35.1319], [-118.32491, 35.110222], [-118.244243, 35.108963], [-118.114325, 35.075407], [-117.964007, 35.015275], [-117.664174, 35.006813], [-117.54205, 34.995887], [-117.339653, 34.924653], [-117.142092, 34.915538], [-117.071514, 34.870368], [-117.022941, 34.895591], [-116.984948, 34.903043], [-116.535237, 35.009399], [-116.267615, 35.100569], [-116.028385, 35.294813], [-115.488442, 35.466209], [-115.343353, 35.760051], [-115.180596, 36.077831], [-115.160402, 36.158999], [-115.139958, 36.170427], [-115.139925, 36.169712]]
   },
   {
     leg: 1,
     name: "Leg 2 corridor",
-    coordinates: [
-      [-111.6513, 35.1983], [-110.6966, 35.0245], [-110.486, 35.234],
-      [-108.7426, 35.5264], [-107.8748, 35.1536], [-106.6504, 35.0844]
-    ]
+    coordinates: [[-115.139925, 36.169712], [-115.142656, 36.177263], [-115.140105, 36.192763], [-114.995505, 36.293917], [-114.759347, 36.503217], [-114.570064, 36.663284], [-114.503647, 36.691162], [-114.307851, 36.770743], [-114.110771, 36.801089], [-113.928933, 36.891675], [-113.853002, 36.92184], [-113.78662, 36.957878], [-113.691944, 36.972428], [-113.589975, 37.046495], [-113.579231, 37.088572], [-113.562314, 37.101329], [-113.552839, 37.115495], [-113.410135, 37.184806], [-113.297819, 37.301919], [-113.235525, 37.426814], [-113.120168, 37.628654], [-113.069887, 37.661543], [-113.06192, 37.686531], [-113.051538, 37.722389], [-112.915537, 37.820358], [-112.685495, 38.076038], [-112.649442, 38.228913], [-112.644617, 38.265418], [-112.645816, 38.293515], [-112.632692, 38.436636], [-112.606803, 38.553442], [-112.588323, 38.668005], [-112.565112, 38.755644], [-112.319523, 38.996135], [-112.162387, 39.207358], [-112.076986, 39.380913], [-111.921856, 39.590591], [-111.836095, 39.692288], [-111.819416, 39.722094], [-111.835983, 39.845274], [-111.771958, 39.975802], [-111.735709, 40.052265], [-111.646935, 40.131521], [-111.664063, 40.214374], [-111.695989, 40.252198], [-111.726132, 40.319536], [-111.778712, 40.35638], [-111.83152, 40.385017], [-111.891458, 40.432102], [-111.898825, 40.562379], [-111.901576, 40.654374], [-111.909544, 40.750033], [-111.893951, 40.760581], [-111.890995, 40.7608]]
   },
   {
     leg: 2,
     name: "Leg 3 corridor",
-    coordinates: [
-      [-106.6504, 35.0844], [-105.9378, 35.6870], [-105.2247, 35.5978],
-      [-104.4693, 36.9446], [-104.5005, 37.1711], [-104.7800, 38.0756],
-      [-104.6091, 38.2542], [-104.8214, 38.8339], [-104.8561, 39.3722],
-      [-104.9903, 39.7392]
-    ]
+    coordinates: [[-111.890995, 40.7608], [-111.888317, 40.741733], [-111.876157, 40.718168], [-111.78428, 40.715752], [-111.714979, 40.751753], [-111.614235, 40.752567], [-111.471458, 40.756817], [-111.409666, 40.808285], [-111.410808, 40.939804], [-111.41278, 40.984908], [-111.247392, 41.079067], [-111.113488, 41.196078], [-110.978127, 41.261889], [-110.957535, 41.271227], [-110.854717, 41.272447], [-110.681044, 41.298234], [-110.36312, 41.354526], [-110.131488, 41.416967], [-109.910582, 41.544163], [-109.555294, 41.564024], [-109.442181, 41.523438], [-109.254258, 41.578408], [-109.21597, 41.587358], [-109.202416, 41.596853], [-108.957938, 41.66855], [-108.812523, 41.686697], [-108.484495, 41.639737], [-107.94969, 41.688468], [-107.466356, 41.772763], [-107.255702, 41.787235], [-107.198573, 41.787847], [-106.849582, 41.741853], [-106.507938, 41.751446], [-106.34496, 41.656369], [-106.137213, 41.564896], [-105.960224, 41.443358], [-105.64171, 41.350224], [-105.594475, 41.303162], [-105.594834, 41.298508], [-105.482325, 41.271668], [-105.424411, 41.189738], [-105.272025, 41.112991], [-105.106262, 41.097114], [-104.90317, 41.116416], [-104.832794, 41.146059], [-104.839801, 41.146036], [-104.850773, 41.091501], [-104.935393, 40.915483], [-105.00037, 40.696735], [-104.991887, 40.49758], [-104.980568, 40.342652], [-104.9797, 40.165923], [-104.987495, 39.987745], [-104.988377, 39.900798], [-104.983823, 39.837707], [-104.989327, 39.789034], [-105.01096, 39.754418], [-104.994219, 39.738459], [-104.990291, 39.738466]]
   }
 ];
 
@@ -529,6 +429,13 @@ const BASEMAP_GEOJSON = {
     },
     {
       type: "Feature",
+      geometry: { type: "Polygon", coordinates: [[
+        [-112.7, 41.45], [-112.2, 41.4], [-112.0, 41.1], [-112.3, 40.8], [-112.7, 41.0], [-112.7, 41.45]
+      ]] },
+      properties: { kind: "water" }
+    },
+    {
+      type: "Feature",
       geometry: { type: "LineString", coordinates: [
         [-124.4, 42], [-124.2, 40.4], [-123.8, 39.4], [-123.0, 38.0],
         [-122.5, 37.8], [-122.5, 37.0], [-121.9, 36.6], [-121.0, 35.7],
@@ -540,14 +447,19 @@ const BASEMAP_GEOJSON = {
       type: "Feature",
       geometry: { type: "MultiLineString", coordinates: [
         [[-120.0, 42.0], [-120.0, 39.0], [-114.63, 35.0], [-114.73, 34.0], [-114.63, 32.72]],
-        [[-109.05, 31.33], [-109.05, 37.0], [-103.0, 37.0]],
+        [[-114.04, 42.0], [-114.04, 37.0], [-109.05, 37.0]],
+        [[-111.05, 42.0], [-111.05, 41.0], [-109.05, 41.0], [-109.05, 37.0]],
+        [[-109.05, 41.0], [-104.05, 41.0]],
+        [[-109.05, 37.0], [-103.0, 37.0]],
         [[-103.0, 37.0], [-103.0, 41.0]]
       ] },
       properties: { kind: "border" }
     },
     { type: "Feature", geometry: { type: "Point", coordinates: [-119.5, 36.5] }, properties: { kind: "state", label: "CA" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-116.8, 39.3] }, properties: { kind: "state", label: "NV" } },
     { type: "Feature", geometry: { type: "Point", coordinates: [-112.5, 34.2] }, properties: { kind: "state", label: "AZ" } },
-    { type: "Feature", geometry: { type: "Point", coordinates: [-107.0, 34.6] }, properties: { kind: "state", label: "NM" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-111.7, 39.2] }, properties: { kind: "state", label: "UT" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [-107.0, 41.6] }, properties: { kind: "state", label: "WY" } },
     { type: "Feature", geometry: { type: "Point", coordinates: [-105.7, 38.8] }, properties: { kind: "state", label: "CO" } }
   ]
 };
@@ -556,67 +468,43 @@ const STOPS = [
   { id: "loves-441", type: "gas", brand: "Love's", from: "santanella", seq: 10, name: "Love's #441", city: "Santa Nella, CA", highway: "I-5 Exit 407 / CA-33", address: "29025 West Plaza Dr", amenities: "85 truck · 8 DEF · 7 showers · dog park · laundry · Del Taco · 24h", pill: "24h", note: "Right at the CA-152 / I-5 junction; remodeled 2026.", map: "37.111363,-121.016625" },
   { id: "erreca", type: "rest", from: "santanella", seq: 20, name: "John \"Chuck\" Erreca Rest Area", city: "Near Firebaugh, CA", highway: "I-5 · 0.7 mi N of Fresno Co. Line", amenities: "Restrooms · picnic tables · water · parking", note: "First southbound I-5 rest area after CA-152.", map: "36.862435,-120.783805" },
   { id: "coalinga-avenal", type: "rest", from: "santanella", seq: 30, name: "Coalinga – Avenal Rest Area", city: "Near Avenal, CA", highway: "I-5 · 1.2 mi N of Lassen Ave", amenities: "Restrooms · picnic tables · water · parking", note: "Mid-valley break; ~50 mi between I-5 rest areas.", map: "36.089546,-120.116582" },
-  { id: "loves-230", type: "gas", brand: "Love's", from: "santanella", seq: 40, name: "Love's #230", city: "Lost Hills, CA", highway: "I-5 Exit 278 / CA-46", address: "21948 Highway 46", amenities: "75 truck · 7 DEF · 7 showers · dog park · laundry · RV dump · Arby's · 24h", pill: "24h", note: "Last Love's on I-5 before CA-58; TA Buttonwillow at Exit 257 is the major travel center at the CA-58 turnoff.", map: "35.616981,-119.65888" },
+  { id: "loves-230", type: "gas", brand: "Love's", from: "santanella", seq: 40, name: "Love's #230", city: "Lost Hills, CA", highway: "I-5 Exit 278 / CA-46", address: "21948 Highway 46", amenities: "75 truck · 7 DEF · 7 showers · dog park · laundry · RV dump · Arby's · 24h", pill: "24h", note: "Last Love's on I-5 before CA-58.", map: "35.616981,-119.65888" },
   { id: "buttonwillow-ra", type: "rest", from: "santanella", seq: 50, name: "Buttonwillow Rest Area", city: "Buttonwillow, CA", highway: "I-5 · 2 mi N of CA-58 · Kern PM 54.1", amenities: "Restrooms · picnic tables · water · pet area · vending", note: "Last I-5 rest area before CA-58 over Tehachapi Pass.", map: "35.417048,-119.424525" },
 
-  { id: "boron-ra", type: "rest", from: "buttonwillow", seq: 10, name: "Boron Rest Area", city: "Boron, CA", highway: "CA-58 Exit 199 · 3.9 mi W of Boron", amenities: "Restrooms · picnic tables · water · truck parking", note: "Key stop before Mojave and I-40.", map: "35.00787,-117.719259" },
+  { id: "boron-ra", type: "rest", from: "buttonwillow", seq: 10, name: "Boron Rest Area", city: "Boron, CA", highway: "CA-58 Exit 199 · 3.9 mi W of Boron", amenities: "Restrooms · picnic tables · water · truck parking", note: "Key stop on CA-58 before Mojave and Barstow.", map: "35.00787,-117.719259" },
   { id: "loves-755", type: "gas", brand: "Love's", from: "buttonwillow", seq: 20, name: "Love's #755", city: "Boron, CA", highway: "CA-58 Exit 199 / Boron Ave", address: "27201 Boron Frontage Rd N", amenities: "85 truck · 8 DEF · 8 showers · 6 L3 EV · dog park · laundry · Carl's Jr. · 24h", pill: "24h", map: "Love's Travel Stop 27201 Boron Frontage Rd N Boron CA" },
-  { id: "desert-oasis", type: "rest", from: "buttonwillow", seq: 30, name: "Desert Oasis Safety Roadside Rest Area", city: "Newberry Springs, CA", highway: "I-40 · PM 29.3 · 9 mi E of Newberry Springs", amenities: "Restrooms · shaded picnic area · water · parking", note: "77 mi to the next I-40 rest area; carry water.", map: "34.801519,-116.521216" },
-  { id: "loves-374", type: "gas", brand: "Love's", from: "buttonwillow", seq: 40, name: "Love's #374", city: "Barstow, CA", highway: "I-15 Exit 178 / Lenwood Rd", address: "2974 Lenwood Rd", amenities: "90 truck · 10 DEF · 7 showers · 4 L3 EV · 24h", pill: "24h", map: "Love's Travel Stop 2974 Lenwood Rd Barstow CA" },
 
-  { id: "john-wilkie", type: "rest", from: "barstow", seq: 10, name: "John Wilkie / Fenner Rest Area", city: "Fenner, CA", highway: "I-40 · PM 105.5 · 45 mi W of Needles", amenities: "Restrooms · picnic area when open", note: "Caltrans QuickMap reported closed both directions for emergency work (Nov 2026); verify before relying on it.", closed: true, map: "34.80814,-115.21907" },
-  { id: "loves-386", type: "gas", brand: "Love's", from: "barstow", seq: 20, name: "Love's #386", city: "Lake Havasu City, AZ", highway: "I-40 Exit 9", amenities: "84 truck · travel-center fuel and food", pill: "Verify hours", pillClass: "warn", map: "Love's Travel Stop I-40 Exit 9 Lake Havasu City AZ" },
-  { id: "haviland", type: "rest", from: "barstow", seq: 30, name: "Haviland Rest Area", city: "Near Mohave Valley, AZ", highway: "I-40 · MP 22–23", amenities: "Restrooms · picnic tables · parking", note: "First Arizona I-40 stop from Needles.", map: "Haviland Rest Area I-40 Mohave Valley AZ" },
-  { id: "loves-970", type: "gas", brand: "Love's", from: "barstow", seq: 40, name: "Love's #970", city: "Kingman, AZ", highway: "I-40 Exit 37 / W Griffith Rd", address: "3375 W Griffith Rd", amenities: "127 truck · 9 DEF · 6 showers · 9 back-in RV · 24h · opened Sept 2026", pill: "24h", map: "Love's Travel Stop 3375 W Griffith Rd Kingman AZ" },
-  { id: "maverik-471", type: "gas", brand: "Maverik", from: "barstow", seq: 50, name: "Maverik #471", city: "Kingman, AZ", highway: "US-66 / E Andy Devine Ave", address: "3480 E Andy Devine Ave", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 3480 E Andy Devine Ave Kingman AZ" },
-  { id: "loves-272", type: "gas", brand: "Love's", from: "barstow", seq: 60, name: "Love's #272", city: "Kingman, AZ", highway: "I-40 Exit 59 / E Minerva Ln", address: "6035 E Minerva Ln", amenities: "86 truck · 9 DEF · 24h", pill: "24h", map: "Love's Travel Stop 6035 E Minerva Ln Kingman AZ" },
+  { id: "loves-374", type: "gas", brand: "Love's", from: "tehachapi", seq: 10, name: "Love's #374", city: "Barstow, CA", highway: "I-15 Exit 178 / Lenwood Rd", address: "2974 Lenwood Rd", amenities: "90 truck · 10 DEF · 7 showers · 4 L3 EV · 24h", pill: "24h", map: "Love's Travel Stop 2974 Lenwood Rd Barstow CA" },
+  { id: "clyde-kane", type: "rest", from: "barstow", seq: 10, name: "Clyde V. Kane Rest Area", city: "Near Newberry Springs, CA", highway: "I-15 NB · MP 217 · 30 mi E of Barstow", amenities: "Restrooms · picnic tables · water · parking", note: "Caltrans I-15 pair; 53 mi to Valley Wells.", map: "Clyde V. Kane Rest Area I-15 Northbound Newberry Springs CA" },
+  { id: "valley-wells", type: "rest", from: "barstow", seq: 20, name: "Valley Wells Rest Area", city: "Near Baker, CA", highway: "I-15 NB · MP 270 · 26 mi W of NV line", amenities: "Restrooms · picnic tables · water · parking", note: "53 mi to the next I-15 rest area in Mesquite; carry water.", map: "Valley Wells Rest Area I-15 Northbound Baker CA" },
+  { id: "loves-340", type: "gas", brand: "Love's", from: "barstow", seq: 30, name: "Love's #340", city: "Las Vegas, NV", highway: "I-15 Exit 64 / Apex", address: "12501 Apex Great Basin Pkwy", amenities: "153 truck · 8 DEF · 8 showers · dog park · laundry · Subway · Godfather's Pizza · 24h", pill: "24h", map: "36.381561,-114.896529" },
 
-  { id: "loves-553", type: "gas", brand: "Love's", from: "williams", seq: 10, name: "Love's #553", city: "Williams, AZ", highway: "I-40 Exit 163", address: "1055 N Grand Canyon Blvd", amenities: "90 truck · 8 DEF · 7 showers · RV dump · Subway · Carl's Jr. · 24h", pill: "24h", map: "Love's Travel Stop 1055 N Grand Canyon Blvd Williams AZ" },
-  { id: "parks", type: "rest", from: "williams", seq: 20, name: "Parks Rest Area", city: "W of Bellemont, AZ", highway: "I-40 · MP 185", amenities: "Truck parking · portable toilets · hand wash", note: "Truck-only facility; passenger-car parking is not available.", pill: "Truck only", pillClass: "warn", map: "Parks Rest Area I-40 Bellemont AZ" },
-  { id: "maverik-288", type: "gas", brand: "Maverik", from: "williams", seq: 30, name: "Maverik #288", city: "Flagstaff, AZ", highway: "W Route 66", address: "1690 W Route 66", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 1690 W Route 66 Flagstaff AZ" },
-  { id: "maverik-466", type: "gas", brand: "Maverik", from: "williams", seq: 40, name: "Maverik #466", city: "Flagstaff, AZ", highway: "E Butler Ave", address: "4190 E Butler Ave", amenities: "BonFire · Cinnabon · diesel · propane · 24h", pill: "24h", map: "Maverik 4190 E Butler Ave Flagstaff AZ" },
+  { id: "mesquite-wc", type: "rest", from: "lasvegas", seq: 10, name: "Mesquite Welcome Center", city: "Mesquite, NV", highway: "I-15 · MP 122 · North Sandhill Blvd", amenities: "Restrooms · welcome center · Wi-Fi · parking", note: "NDOT rest areas have an 18-hour stay limit in any two-week period; dogs on leash.", map: "36.81132,-114.06375" },
+  { id: "kanarraville-ra", type: "rest", from: "stgeorge", seq: 10, name: "Kanarraville Rest Area", city: "Kanarraville, UT", highway: "I-15 NB · MP 45", amenities: "Restrooms · pet area · vending · parking", note: "Northbound I-15 rest area between St. George and Cedar City.", map: "Kanarraville Rest Area I-15 Northbound UT" },
+  { id: "loves-335", type: "gas", brand: "Love's", from: "stgeorge", seq: 20, name: "Love's #335", city: "Cedar City, UT", highway: "I-15 Exit 62", address: "2645 N Canyon Ranch Dr", amenities: "48 truck · 8 DEF · 5 showers · dog park · RV dump · Subway · Carl's Jr. · 24h", pill: "24h", map: "37.725785,-113.051367" },
+  { id: "lunt-park", type: "rest", from: "cedarcity", seq: 10, name: "Lunt Park Rest Area", city: "Paragonah, UT", highway: "I-15 NB · MP 88", amenities: "Restrooms · pet area · vending · parking", map: "Lunt Park Rest Area I-15 Northbound Paragonah UT" },
+  { id: "beaver-rest", type: "rest", from: "cedarcity", seq: 20, name: "Beaver Rest Stop", city: "Beaver, UT", highway: "I-15 · MP 112 / Exit 112", amenities: "Restrooms · vending · parking", map: "Beaver Rest Stop I-15 Beaver UT" },
+  { id: "cove-fort", type: "rest", from: "beaver", seq: 10, name: "Cove Fort Rest Stop", city: "Cove Fort, UT", highway: "I-15 · MP 135 / Exit 135", amenities: "Restrooms · pet area · vending · parking", note: "High-plateau stop (~6,000 ft) between Beaver and Fillmore.", map: "Cove Fort Rest Stop I-15 Cove Fort UT" },
+  { id: "loves-835", type: "gas", brand: "Love's", from: "beaver", seq: 20, name: "Love's #835", city: "Fillmore, UT", highway: "I-15 Exit 163", address: "915 South 1100 West", amenities: "79 truck · 8 DEF · 7 showers · 8 back-in RV · dog park · laundry · Taco John's · 24h", pill: "24h", map: "38.948548,-112.352721" },
+  { id: "scipio-rest", type: "rest", from: "beaver", seq: 30, name: "Scipio Rest Stop", city: "Scipio, UT", highway: "I-15 · MP 188 / Exit 188", amenities: "Restrooms · vending · parking", map: "Scipio Rest Stop I-15 Scipio UT" },
+  { id: "loves-518", type: "gas", brand: "Love's", from: "nephi", seq: 10, name: "Love's #518", city: "Springville, UT", highway: "I-15 Exit 260", address: "358 South 2200 West", amenities: "55 truck · 8 DEF · 7 showers · Subway · 24h", pill: "24h", note: "UDOT rest areas post no overnight camping; extended stays are monitored.", map: "Love's Travel Stop 358 South 2200 West Springville UT" },
 
-  { id: "meteor-crater", type: "rest", from: "flagstaff", seq: 10, name: "Meteor Crater Rest Area", city: "30 mi E of Flagstaff, AZ", highway: "I-40 · MP 235–237", amenities: "Restrooms · picnic tables · scenic area · parking", note: "Good winter break after the Flagstaff climb.", map: "Meteor Crater Rest Area I-40 Arizona" },
-  { id: "loves-971", type: "gas", brand: "Love's", from: "flagstaff", seq: 20, name: "Love's #971", city: "Winslow, AZ", highway: "I-40 Exit 255 / Transcon Ln", address: "720 Transcon Ln", amenities: "81 truck · 9 DEF · 6 showers · dog park · laundry · RV dump · Arby's · 24h", pill: "24h", map: "Love's Travel Stop 720 Transcon Ln Winslow AZ" },
-
-  { id: "painted-cliffs", type: "rest", from: "winslow", seq: 10, name: "Painted Cliffs Welcome Center", city: "AZ/NM border · Lupton, AZ", highway: "I-40 · MP 358–359", amenities: "Restrooms · welcome center · picnic area · parking", map: "Painted Cliffs Welcome Center I-40 Lupton AZ" },
-  { id: "manuelito", type: "rest", from: "winslow", seq: 20, name: "Manuelito Welcome Center & Rest Area", city: "Mentmore, NM", highway: "I-40 · MP 3.2 EB", amenities: "Restrooms · welcome center · picnic area · parking", note: "First New Mexico I-40 stop east of the border.", map: "Manuelito Welcome Center Rest Area I-40 NM" },
-
-  { id: "loves-215", type: "gas", brand: "Love's", from: "gallup", seq: 10, name: "Love's #215", city: "Gallup, NM", highway: "I-40 Exit 16", address: "3380 W 66th", amenities: "36 truck · 8 DEF · 5 showers · Subway · Chester's · 24h", pill: "24h", map: "Love's Travel Stop 3380 W 66th Gallup NM" },
-  { id: "maverik-645", type: "gas", brand: "Maverik", from: "gallup", seq: 20, name: "Maverik #645", city: "Gallup, NM", highway: "Historic US-66", address: "3540 E Historic Highway 66", amenities: "BonFire · Cinnabon · RV dumps and lanes · high-flow diesel · DEF · 24h", pill: "24h", map: "Maverik 3540 E Historic Highway 66 Gallup NM" },
-  { id: "maverik-744", type: "gas", brand: "Maverik", from: "gallup", seq: 30, name: "Maverik #744", city: "Milan, NM", highway: "Motel Dr", address: "1510 Motel Dr", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 1510 Motel Dr Milan NM" },
-  { id: "loves-257", type: "gas", brand: "Love's", from: "gallup", seq: 40, name: "Love's #257", city: "Milan, NM", highway: "I-40 Exit 79", address: "257 Horizon Blvd", amenities: "66 truck · 6 DEF · 5 showers · laundry · Subway · Godfather's · 24h", pill: "24h", map: "Love's Travel Stop 257 Horizon Blvd Milan NM" },
-  { id: "acomita", type: "rest", from: "gallup", seq: 50, name: "Acomita Rest Area", city: "Acoma Pueblo, NM", highway: "I-40 Exit 102", amenities: "Restrooms · picnic tables · parking", note: "NMDOT handbook lists 7:30 AM–2:30 PM; verify seasonal hours.", pill: "Verify hours", pillClass: "warn", map: "Acomita Rest Area I-40 Exit 102 NM" },
-
-  { id: "loves-614", type: "gas", brand: "Love's", from: "grants", seq: 10, name: "Love's #614", city: "Albuquerque, NM", highway: "I-40 Exit 149", address: "12605 Central Ave NW", amenities: "65 truck · 7 DEF · 7 showers · 24h", pill: "24h", map: "Love's Travel Stop 12605 Central Ave NW Albuquerque NM" },
-  { id: "loves-210", type: "gas", brand: "Love's", from: "grants", seq: 20, name: "Love's #210", city: "Albuquerque, NM", highway: "I-40 Exit 158", address: "2200 6th St NW", amenities: "3 truck · 7 DEF · Subway · Godfather's · 24h", pill: "24h", note: "Light truck parking; use #614 or #257 for easier maneuvering.", map: "Love's Travel Stop 2200 6th St NW Albuquerque NM" },
-  { id: "maverik-622", type: "gas", brand: "Maverik", from: "grants", seq: 30, name: "Maverik #622", city: "Albuquerque, NM", highway: "Wyoming Blvd NE", address: "1401 Wyoming Blvd NE", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 1401 Wyoming Blvd NE Albuquerque NM" },
-
-  { id: "la-bajada", type: "rest", from: "abq", seq: 10, name: "La Bajada Rest Area", city: "S of Santa Fe, NM", highway: "I-25 · MP 268–269 · NB only", amenities: "Restrooms · picnic tables · parking", note: "Northbound only, so it works for Denver-bound travel.", map: "La Bajada Rest Area I-25 NM" },
-  { id: "maverik-632", type: "gas", brand: "Maverik", from: "abq", seq: 20, name: "Maverik #632", city: "Santa Fe, NM", highway: "Sawmill Rd", address: "2650 Sawmill Rd", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 2650 Sawmill Rd Santa Fe NM" },
-
-  { id: "fort-union", type: "rest", from: "santafe", seq: 10, name: "Fort Union Rest Area", city: "Near Watrous, NM", highway: "I-25 · MP 376 · NB", amenities: "Restrooms · picnic tables · parking", note: "Last major NM I-25 stop before Raton Pass.", map: "Fort Union Rest Area I-25 Watrous NM" },
-  { id: "maverik-740", type: "gas", brand: "Maverik", from: "santafe", seq: 20, name: "Maverik #740", city: "Las Vegas, NM", highway: "N Grand Ave", address: "2472 N Grand Ave", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 2472 N Grand Ave Las Vegas NM" },
-
-  { id: "thaxton", type: "rest", from: "lasvegasnm", seq: 10, name: "Thaxton / Maxwell Rest Area", city: "Maxwell, NM", highway: "I-25 · MP 434 · both directions", amenities: "Restrooms · picnic tables · parking", note: "Useful pre-climb stop before Raton Pass.", map: "Thaxton Maxwell Rest Area I-25 NM" },
-  { id: "maverik-793", type: "gas", brand: "Maverik", from: "lasvegasnm", seq: 20, name: "Maverik #793", city: "Raton, NM", highway: "S 2nd St", address: "1651 S 2nd St", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 1651 S 2nd St Raton NM" },
-  { id: "raton-wc", type: "rest", from: "lasvegasnm", seq: 30, name: "Raton Welcome Center", city: "Just S of Raton Pass, NM", highway: "I-25 · Exit 451 · NB", amenities: "Restrooms · welcome center · parking", note: "Final NM stop before the Raton Pass summit and CO line.", map: "Raton Welcome Center I-25 Exit 451 NM" },
-
-  { id: "trinidad-wc", type: "rest", from: "raton", seq: 10, name: "Trinidad Welcome Center", city: "Trinidad, CO", highway: "I-25 · Exit 13B NB / 14B SB · MP 13", amenities: "Restrooms · welcome center · picnic area · parking", note: "First Colorado I-25 welcome center northbound.", map: "Trinidad Welcome Center I-25 Exit 13B CO" },
-
-  { id: "el-moro", type: "rest", from: "trinidad", seq: 10, name: "El Moro Rest Area", city: "Near Trinidad, CO", highway: "I-25 · MP 18 · between Exits 15 and 18", amenities: "Restrooms · picnic tables · parking", map: "El Moro Rest Area I-25 Colorado" },
-  { id: "maverik-775", type: "gas", brand: "Maverik", from: "trinidad", seq: 20, name: "Maverik #775", city: "Trinidad, CO", highway: "I-25 Exit 18", address: "16420 County Rd 71.1", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 16420 County Rd 71.1 Trinidad CO" },
-  { id: "cuerno-verde", type: "rest", from: "trinidad", seq: 30, name: "Cuerno Verde – Colorado City Rest Area", city: "Colorado City, CO", highway: "I-25 · Exit 74 / MP 74", amenities: "Restrooms · picnic tables · parking", note: "Last reliable northbound rest area before Pueblo.", map: "Cuerno Verde Colorado City Rest Area I-25 CO" },
-
-  { id: "loves-226", type: "gas", brand: "Love's", from: "pueblo", seq: 10, name: "Love's #226", city: "Pueblo, CO", highway: "I-25 Exit 104", address: "6470 N Elizabeth St", amenities: "70 truck · 6 DEF · 5 showers · dog park · Subway · Godfather's · 24h", pill: "24h", map: "Love's Travel Stop 6470 N Elizabeth St Pueblo CO" },
-  { id: "maverik-5454", type: "gas", brand: "Maverik", from: "pueblo", seq: 20, name: "Maverik #5454", city: "Pueblo, CO", highway: "N Pueblo Blvd", address: "3620 N Pueblo Blvd", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 3620 N Pueblo Blvd Pueblo CO" },
-  { id: "pueblo-south", type: "rest", from: "pueblo", seq: 30, name: "Pueblo South / Piñon Rest Area", city: "Pueblo, CO", highway: "I-25 · MP 111–112 · SB only", amenities: "Restrooms · parking when open", note: "Southbound only; opposite direction for Denver-bound travel.", wrongWay: true, map: "Pueblo South Pinon Rest Area I-25 CO" },
-  { id: "pueblo-north", type: "rest", from: "pueblo", seq: 40, name: "Pueblo North / Piñon Rest Area", city: "Pueblo, CO", highway: "I-25 · MP 115 · NB", amenities: "Currently unavailable", note: "Closed since 2020 due to water and wastewater issues; CDOT is designing a replacement near Exit 108.", closed: true, map: "Pueblo North Pinon Rest Area I-25 CO" },
-  { id: "maverik-636", type: "gas", brand: "Maverik", from: "pueblo", seq: 50, name: "Maverik #636", city: "Colorado Springs, CO", highway: "E Motor Way", address: "135 E Motor Way", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 135 E Motor Way Colorado Springs CO" },
-
-  { id: "maverik-5313", type: "gas", brand: "Maverik", from: "cosprings", seq: 10, name: "Maverik #5313", city: "Colorado Springs, CO", highway: "Garden of the Gods Rd", address: "1450 Garden of the Gods Rd", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 1450 Garden of the Gods Rd Colorado Springs CO" },
-  { id: "maverik-5373", type: "gas", brand: "Maverik", from: "cosprings", seq: 20, name: "Maverik #5373", city: "Castle Rock, CO", highway: "Lombard Ln", address: "4455 Lombard Ln", amenities: "Fuel · convenience store · 24h", pill: "24h", map: "Maverik 4455 Lombard Ln Castle Rock CO" },
-  { id: "maverik-700", type: "gas", brand: "Maverik", from: "cosprings", seq: 30, name: "Maverik #700", city: "Denver, CO", highway: "I-25 Exit 215", address: "5803 Broadway", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 5803 Broadway Denver CO" }
+  { id: "echo-canyon-ra", type: "rest", from: "slc", seq: 10, name: "Echo Canyon Rest Area", city: "Echo, UT", highway: "I-80 EB · MP 170", amenities: "Restrooms · picnic tables · parking", note: "First eastbound I-80 rest area out of Salt Lake City.", map: "Echo Canyon Rest Area I-80 Eastbound Echo UT" },
+  { id: "bear-river-ic", type: "rest", from: "evanston", seq: 10, name: "Bear River Information Center", city: "1 mi E of Evanston, WY", highway: "I-80 EB · MP 6", amenities: "Restrooms · information center · parking", note: "First Wyoming I-80 stop; 35 mi to Lyman.", map: "Bear River Information Center I-80 MP 6 Evanston WY" },
+  { id: "pilot-141", type: "gas", brand: "Pilot", from: "evanston", seq: 20, name: "Pilot Travel Center #141", city: "Evanston, WY", highway: "I-80 Exit 6", address: "289 Bear River Drive", amenities: "Fuel · laundry · overnight parking · RV dump · scales · pet friendly", pill: "24h", map: "Pilot Travel Center 289 Bear River Drive Evanston WY" },
+  { id: "lyman-ra", type: "rest", from: "evanston", seq: 30, name: "Lyman Rest Area", city: "36 mi E of Evanston, WY", highway: "I-80 · MP 41", amenities: "Restrooms · picnic tables · parking", map: "Lyman Rest Area I-80 MP 41 WY" },
+  { id: "flyingj-764", type: "gas", brand: "Flying J", from: "rocksprings", seq: 10, name: "Flying J #764", city: "Rock Springs, WY", highway: "I-80 Exit 104", address: "650 Stagecoach Blvd", amenities: "Fuel · laundry · overnight parking · RV dump · scales · pet friendly", pill: "24h", map: "Flying J Travel Center 650 Stagecoach Blvd Rock Springs WY" },
+  { id: "bitter-creek-ra", type: "rest", from: "rocksprings", seq: 20, name: "Bitter Creek Rest Area", city: "41 mi E of Rock Springs, WY", highway: "I-80 EB · MP 144", amenities: "Restrooms · picnic tables · parking", map: "Bitter Creek Rest Area I-80 MP 144 Eastbound WY" },
+  { id: "loves-310", type: "gas", brand: "Love's", from: "rocksprings", seq: 30, name: "Love's #310", city: "Wamsutter, WY", highway: "I-80 Exit 173", address: "314 Kelly Rd", amenities: "Fuel · laundry · overnight parking · RV dump · scales · tire care", pill: "24h", map: "Love's Travel Stop 314 Kelly Rd Wamsutter WY" },
+  { id: "flyingj-763", type: "gas", brand: "Flying J", from: "rocksprings", seq: 40, name: "Flying J #763", city: "Rawlins, WY", highway: "I-80 Exit 209 / Johnson Rd", amenities: "Fuel · laundry · overnight parking · RV dump · scales · pet friendly", pill: "24h", map: "Flying J Travel Center Johnson Rd Rawlins WY" },
+  { id: "ft-steele-ra", type: "rest", from: "rawlins", seq: 10, name: "Fort Steele Rest Area", city: "13 mi E of Rawlins, WY", highway: "I-80 · MP 228", amenities: "Restrooms · picnic tables · parking", map: "Fort Steele Rest Area I-80 MP 228 WY" },
+  { id: "wagonhound-ra", type: "rest", from: "rawlins", seq: 20, name: "Wagonhound Rest Area", city: "50 mi W of Laramie, WY", highway: "I-80", amenities: "Restrooms · picnic tables · parking", map: "Wagonhound Rest Area I-80 WY" },
+  { id: "loves-723", type: "gas", brand: "Love's", from: "laramie", seq: 10, name: "Love's #723", city: "Laramie, WY", highway: "I-80 Exit 310 / W Curtis St", address: "1770 McCue St", amenities: "82 truck · 9 DEF · 7 showers · dog park · laundry · RV dump · Carl's Jr. · 24h", pill: "24h", map: "41.329021,-105.610322" },
+  { id: "summit-ra", type: "rest", from: "laramie", seq: 20, name: "Summit Rest Area", city: "9 mi E of Laramie, WY", highway: "I-80", amenities: "Restrooms · picnic tables · parking", map: "Summit Rest Area I-80 9 miles east of Laramie WY" },
+  { id: "loves-220", type: "gas", brand: "Love's", from: "cheyenne", seq: 10, name: "Love's #220", city: "Cheyenne, WY", highway: "I-25 Exit 7 / I-80 junction", address: "3305 W College Dr", amenities: "40 truck · 7 DEF · 5 showers · dog park · laundry · RV dump · Wendy's · 24h", pill: "24h", note: "Right where I-80 east turns onto I-25 south for Denver.", map: "41.098166,-104.848606" },
+  { id: "cheyenne-ra", type: "rest", from: "cheyenne", seq: 20, name: "Cheyenne Rest Area", city: "Cheyenne, WY", highway: "I-25 · WYDOT", amenities: "Restrooms · picnic tables · parking", map: "Cheyenne Rest Area I-25 WYDOT WY" },
+  { id: "loves-668", type: "gas", brand: "Love's", from: "fortcollins", seq: 10, name: "Love's #668", city: "Berthoud, CO", highway: "I-25 Exit 250 / SH-56", address: "3800 E State Highway 56", amenities: "89 truck · 8 DEF · 7 showers · laundry · RV dump · 24h", pill: "24h", map: "40.305165,-104.984229" },
+  { id: "maverik-700", type: "gas", brand: "Maverik", from: "fortcollins", seq: 20, name: "Maverik #700", city: "Denver, CO", highway: "I-25 Exit 215", address: "5803 Broadway", amenities: "Fuel · convenience store", pill: "Verify hours", pillClass: "warn", map: "Maverik 5803 Broadway Denver CO" }
 ];
 
 const WMO = {
@@ -630,17 +518,17 @@ const WMO = {
 };
 
 const ROAD_ZONES = {
-  sf: { state: "CA", districts: ["d4"], routes: ["I-280", "US-101"] },
-  santanella: { state: "CA", districts: ["d4", "d10", "d6"], routes: ["CA-152", "I-5"] },
+  sf: { state: "CA", districts: ["d4"], routes: ["I-280"] },
+  sanjose: { state: "CA", districts: ["d4"], routes: ["I-280", "US-101"] },
+  santanella: { state: "CA", districts: ["d4", "d10", "d6"], routes: ["US-101", "CA-152", "I-5"] },
   buttonwillow: { state: "CA", districts: ["d6"], routes: ["I-5", "CA-58"] },
-  barstow: { state: "CA", districts: ["d6", "d8"], routes: ["CA-58", "I-40"] },
-  trinidad: { state: "CO", min: 0, max: 40 },
-  pueblo: { state: "CO", min: 75, max: 125 },
-  cosprings: { state: "CO", min: 125, max: 175 },
-  denver: { state: "CO", min: 175, max: 225 }
+  tehachapi: { state: "CA", districts: ["d6"], routes: ["CA-58"] },
+  barstow: { state: "CA", districts: ["d6", "d8"], routes: ["CA-58", "I-15"] },
+  fortcollins: { state: "CO", min: 255, max: 300 },
+  denver: { state: "CO", min: 190, max: 255 }
 };
 
-const CA_ROUTES = ["I-5", "CA-58", "I-40", "CA-152", "US-101", "I-280"];
+const CA_ROUTES = ["I-280", "US-101", "CA-152", "I-5", "CA-58", "I-15"];
 
 let state = loadState();
 let weatherData = {};
@@ -698,7 +586,7 @@ function appleStopPlace(stop) {
 }
 
 function legCitiesFor(legIndex) {
-  const endId = ["flagstaff", "abq", "denver"][legIndex];
+  const endId = ["lasvegas", "slc", "denver"][legIndex];
   return CITIES.filter(c => c.leg === legIndex || c.id === endId);
 }
 
@@ -713,7 +601,10 @@ function appleLegRoute(legIndex) {
 }
 
 function appleFullRoute() {
-  return "https://maps.apple.com/directions?source=" + encodeURIComponent("San Francisco, CA") + "&destination=" + encodeURIComponent("Denver, CO") + "&waypoint=" + encodeURIComponent("Flagstaff, AZ") + "&waypoint=" + encodeURIComponent("Albuquerque, NM") + "&mode=driving";
+  const stops = ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Cheyenne, WY"];
+  let url = "https://maps.apple.com/directions?source=" + encodeURIComponent("San Francisco, CA") + "&destination=" + encodeURIComponent("Denver, CO") + "&mode=driving";
+  stops.forEach(s => { url += "&waypoint=" + encodeURIComponent(s); });
+  return url;
 }
 
 function linkBtn(url, text, primary, small) {
@@ -792,26 +683,6 @@ function statusPill(stop) {
   return "";
 }
 
-function isDogPark(stop) {
-  return /dog park/i.test(stop.amenities || "");
-}
-
-function preferredLevel(stop) {
-  if (stop.closed || stop.wrongWay) return "";
-  if (isDogPark(stop)) return "dog";
-  if (stop.type === "rest") return "rest";
-  if (stop.brand === "Love's") return "loves";
-  return "";
-}
-
-function preferredPills(stop) {
-  const level = preferredLevel(stop);
-  if (level === "dog") return '<span class="pill ok">Dog park</span><span class="pill">Sleep-friendly</span>';
-  if (level === "rest") return '<span class="pill ok">State rest area</span><span class="pill">Sleep-friendly</span>';
-  if (level === "loves") return '<span class="pill warn">Sleep-friendly</span>';
-  return "";
-}
-
 function miniMap(city) {
   const feats = ROUTE_GEOJSON.features.filter(f => f.properties.leg === city.leg);
   const coords = [];
@@ -844,7 +715,7 @@ function miniMap(city) {
       : `<circle class="mm-dot" cx="${x}" cy="${y}" r="3"></circle>`;
   }).join("");
   const [cx, cy] = xy([city.lon, city.lat]);
-  const short = city.name.split(" / ")[0].split(",")[0].replace("Colorado Springs", "Colo Spgs");
+  const short = city.name.split(" / ")[0].split(",")[0].replace("Salt Lake City", "SLC");
   const toRight = cx < 140;
   const labelX = toRight ? Math.min(cx + 9, 160) : Math.max(cx - 9, 60);
   const labelY = Math.min(Math.max(cy - 8, 14), 142);
@@ -878,9 +749,9 @@ function miniMap(city) {
 
 function renderLegBar() {
   const items = [
-    { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Flagstaff" },
-    { stage: 1, num: "2", title: "Flagstaff", sub: "Leg 2 · to Albuquerque" },
-    { stage: 2, num: "3", title: "Albuquerque", sub: "Leg 3 · to Denver" },
+    { stage: 0, num: "1", title: "San Francisco", sub: "Leg 1 · to Las Vegas" },
+    { stage: 1, num: "2", title: "Las Vegas", sub: "Leg 2 · to Salt Lake City" },
+    { stage: 2, num: "3", title: "Salt Lake City", sub: "Leg 3 · to Denver" },
     { stage: 3, num: "4", title: "Denver", sub: "Destination" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
@@ -890,12 +761,11 @@ function renderLegBar() {
 
 function renderIntro() {
   const target = document.getElementById("intro");
-  const timelineHtml = `<div class="timeline"><strong>Southern route timeline</strong><span>Leg 1 ~760 mi · 12h 30m</span><span>Leg 2 ~323 mi · 5h</span><span>Leg 3 ~447 mi · 6h 30m</span><span>~1,530 mi · ~24h driving</span><span class="pace">Steady pace · 2-hr dog &amp; sleep breaks</span></div>`;
+  const timelineHtml = `<div class="timeline"><strong>Route timeline</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2 ~423 mi · 6h 06m</span><span>Leg 3 ~543 mi · 7h 43m</span><span>~1,553 mi · 22h 19m Apple Maps</span></div>`;
   if (state.stage === 3) {
-    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the Southern Winter Bypass · ~1,530 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
+    target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Destination</div><h2>Denver, CO</h2><p class="sub">End of the trip · ~1,553 mi total from San Francisco.</p></div><div class="btn-row">${linkBtn(appleFullRoute(), "Full route · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
       ${timelineHtml}
-      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>
-      <p class="legend">Preferred stops: <strong>dog-park Love's</strong> → <strong>state rest areas</strong> → <strong>Love's overnight</strong>; all in travel order and open in Apple Maps.</p>`;
+      <p class="watch"><strong>Scroll below</strong> for Denver weather, alerts, traffic, and the full Leg 3 stop list.</p>`;
     return;
   }
   const leg = LEGS[state.stage];
@@ -905,14 +775,13 @@ function renderIntro() {
     ${timelineHtml}
     <div class="road">${esc(leg.roads)}</div>
     <p class="watch"><strong>Watch:</strong> ${esc(leg.watch)}</p>
-    <p class="legend">Preferred stops: <strong>dog-park Love's</strong> → <strong>state rest areas</strong> → <strong>Love's overnight</strong>; all in travel order and open in Apple Maps.</p>
     <div class="quick-links">${dotBtns}</div>`;
 }
 
 function renderCity(city) {
   const d = weatherData[city.id];
   const dot = DOT[city.state];
-  const alerts = alertMap[city.alertPoint] || [];
+  const alerts = alertMap[city.id] || [];
   const roads = roadMap[city.id];
   const linkRoute = dot.routeUrls.filter((u, i) => city.dotIdx.includes(i));
   const weatherHtml = d
@@ -922,10 +791,10 @@ function renderCity(city) {
   const alertHtml = alerts.length
     ? `<div class="alert-banner has-alert"><strong>${esc(alerts[0].event || "Active weather alert")}${alerts.length > 1 ? ` (+${alerts.length - 1} more)` : ""}</strong> · ${esc(shortText(alerts[0].areaDesc || "", 110))}</div>
        <details class="alert-details"><summary>Read ${alerts.length === 1 ? "alert details" : "all " + alerts.length + " alert details"}</summary>${alerts.map(a => {
-         const body = [plainText(a.description), plainText(a.instruction)].filter(Boolean).join("\n\n");
-         const meta = [a.severity, a.urgency, a.effective ? "Effective " + fmtIso(a.effective) : "", a.expires ? "Expires " + fmtIso(a.expires) : ""].filter(Boolean).join(" · ");
-         return `<div class="alert-item"><strong>${esc(a.event || "Active weather alert")}</strong>${meta ? `<div class="alert-meta">${esc(meta)}</div>` : ""}${body ? `<p>${esc(shortText(body, 1400))}</p>` : ""}</div>`;
-       }).join("")}</details>`
+          const body = [plainText(a.description), plainText(a.instruction)].filter(Boolean).join("\n\n");
+          const meta = [a.severity, a.urgency, a.effective ? "Effective " + fmtIso(a.effective) : "", a.expires ? "Expires " + fmtIso(a.expires) : ""].filter(Boolean).join(" · ");
+          return `<div class="alert-item"><strong>${esc(a.event || "Active weather alert")}</strong>${meta ? `<div class="alert-meta">${esc(meta)}</div>` : ""}${body ? `<p>${esc(shortText(body, 1400))}</p>` : ""}</div>`;
+        }).join("")}</details>`
     : '<div class="alert-banner">No active NWS alerts at this point</div>';
   const roadHtml = roads === undefined
     ? '<div class="road-live"><strong>Live road conditions</strong><span class="sub">Loading live road conditions...</span></div>'
@@ -949,16 +818,15 @@ function renderCity(city) {
 }
 
 function renderStop(stop) {
-  const pref = preferredLevel(stop);
   const tagClass = stop.type === "rest" ? "rest" : (stop.brand === "Love's" ? "loves" : "maverik");
   const tagText = stop.type === "rest" ? "REST" : esc(stop.brand);
   const where = stop.address ? `${esc(stop.highway)} · ${esc(stop.address)}` : esc(stop.highway);
-  return `<div class="stop-row ${pref ? "preferred " + pref : ""}"><div class="stop-main">
-      <div class="stop-line"><span class="type-tag ${tagClass}">${tagText}</span><h3>${esc(stop.name)}</h3>${statusPill(stop)}${preferredPills(stop)}</div>
+  return `<div class="stop-row"><div class="stop-main">
+      <div class="stop-line"><span class="type-tag ${tagClass}">${tagText}</span><h3>${esc(stop.name)}</h3>${statusPill(stop)}</div>
       <div class="stop-where">${where} · ${esc(stop.city)}</div>
       <div class="stop-amen">${esc(stop.amenities)}</div>
       ${stop.note ? `<div class="note">${esc(stop.note)}</div>` : ""}
-    </div><div class="stop-actions">${linkBtn(appleStopDir(stop), "Directions · Apple Maps", !!pref, true)}${linkBtn(appleStopPlace(stop), "Show on map", false, true)}</div></div>`;
+    </div><div class="stop-actions">${linkBtn(appleStopDir(stop), "Directions · Apple Maps", true, true)}${linkBtn(appleStopPlace(stop), "Show on map", false, true)}</div></div>`;
 }
 
 function renderJourney() {
@@ -987,7 +855,7 @@ function renderJourney() {
     if (stops.length) {
       html += `<section class="stops"><div class="stops-head"><div class="eyebrow">Heading to ${esc(next.name)}</div><span class="sub">${stops.length} stops in travel order</span></div>${stops.map(renderStop).join("")}</section>`;
     } else {
-      html += `<section class="stops"><p class="empty-stretch">No listed Love's, Maverik, or rest areas between ${esc(city.name)} and ${esc(next.name)}.</p></section>`;
+      html += `<section class="stops"><p class="empty-stretch">No listed stops between ${esc(city.name)} and ${esc(next.name)}.</p></section>`;
     }
   });
 
@@ -1065,7 +933,7 @@ function ccText(rec) {
   const status = sd.status || "";
   if (String(cc.inService) !== "true" || !status || status === "R-0") return null;
   const route = routeKey(loc.route);
-  if (!["I-5", "CA-58", "I-40"].includes(route)) return null;
+  if (!["I-5", "CA-58"].includes(route)) return null;
   const parts = [route, status, plainText(loc.locationName), loc.nearbyPlace ? "(" + loc.nearbyPlace + ")" : "", plainText(sd.statusDescription)];
   return {
     route,
@@ -1155,7 +1023,10 @@ function loadRoads() {
     const coItems = ((results[caFiles.length] && results[caFiles.length].features) || []).map(coText).filter(Boolean);
     CITIES.forEach(c => {
       const z = ROAD_ZONES[c.id];
-      if (!z) { roadMap[c.id] = []; return; }
+      if (!z) {
+        roadMap[c.id] = [{ level: "", text: "Check the " + DOT[c.state].short + " live link below for current conditions." }];
+        return;
+      }
       const seen = new Set();
       const match = z.state === "CA"
         ? caItems.filter(r => r && z.routes.includes(r.route) && r.districts.some(d => z.districts.includes(d)))
