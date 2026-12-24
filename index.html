@@ -272,7 +272,7 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · resilient road data";
+const APP_VERSION = "2026-12-24 · Nevada road links";
 
 const LEG1 = {
   index: 0,
@@ -377,6 +377,7 @@ const DOT = {
       { label: "Live conditions", url: "https://www.nvroads.com/" }
     ],
     extra: [
+      { label: "NHP road closures & incidents", url: "https://roadhazards.nv.gov/" },
       { label: "Rest areas", url: "https://www.dot.nv.gov/travel-info/rest-areas-welcome-centers" }
     ]
   },
@@ -1281,7 +1282,7 @@ function loadRoads() {
     CITIES.forEach(c => {
       const z = ROAD_ZONES[c.id];
       if (!z) {
-        nextMap[c.id] = [{ level: "", text: "Check the " + DOT[c.state].short + " live link below for current conditions." }];
+        nextMap[c.id] = [{ level: "", text: c.state === "NV" ? "Nevada 511 requires a developer key; use the NVRoads and NHP live links below." : "Check the " + DOT[c.state].short + " live link below for current conditions." }];
         return;
       }
       const seen = new Set();
