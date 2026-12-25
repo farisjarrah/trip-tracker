@@ -274,7 +274,7 @@ const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
 const OPTIONS = ["A", "B", "C"];
 const OPTION_TOTALS = { A: 1290, B: 1566, C: 1347 };
-const APP_VERSION = "2026-12-25 · Cache refresh fix for Option A";
+const APP_VERSION = "2026-12-25 · District 3 I-80 chain controls";
 
 const LEG1 = {
   index: 0,
@@ -800,9 +800,9 @@ const WMO = {
 
 const ROAD_ZONES = {
   sf: { state: "CA", districts: ["d4"], routes: ["I-280", "I-80"] },
-  "sacramento-a": { state: "CA", districts: ["d4"], routes: ["I-80"] },
-  donnersummit: { state: "CA", districts: ["d4"], routes: ["I-80"] },
-  truckee: { state: "CA", districts: ["d4"], routes: ["I-80"] },
+  "sacramento-a": { state: "CA", districts: ["d3"], routes: ["I-80"] },
+  donnersummit: { state: "CA", districts: ["d3"], routes: ["I-80"] },
+  truckee: { state: "CA", districts: ["d3"], routes: ["I-80"] },
   sanjose: { state: "CA", districts: ["d4"], routes: ["I-280", "US-101"] },
   santanella: { state: "CA", districts: ["d4", "d10", "d6"], routes: ["US-101", "CA-152", "I-5"] },
   buttonwillow: { state: "CA", districts: ["d6"], routes: ["I-5", "CA-58"] },
@@ -818,7 +818,7 @@ const ROAD_ZONES = {
 };
 
 const CA_ROUTES = ["I-280", "US-101", "CA-152", "I-5", "CA-58", "I-15", "I-80"];
-const CACHE_VERSION = "2026-12-25-a";
+const CACHE_VERSION = "2026-12-25-b";
 
 let state = loadState();
 let dataCache = loadDataCache();
@@ -1339,14 +1339,17 @@ function ccText(rec) {
   const status = sd.status || "";
   if (String(cc.inService) !== "true" || !status || status === "R-0") return null;
   const route = routeKey(loc.route);
-  if (!["I-5", "CA-58"].includes(route)) return null;
-  const parts = [route, status, plainText(loc.locationName), loc.nearbyPlace ? "(" + loc.nearbyPlace + ")" : "", plainText(sd.statusDescription)];
+  if (!["I-5", "CA-58", "I-80"].includes(route)) return null;
+  const desc = plainText(sd.statusDescription);
+  const parts = [route, status, plainText(loc.locationName), loc.nearbyPlace ? "(" + loc.nearbyPlace + ")" : "", desc];
   return {
     route,
     districts: [districtKey(loc.district)],
     mainline: true,
+    priority: status === "R-2" ? 3 : status === "R-1" ? 2 : 1,
+    dedupeKey: route + "|" + status + "|" + desc,
     level: "danger",
-    text: shortText(parts.filter(Boolean).join(" · "), 220)
+    text: shortText(parts.filter(Boolean).join(" · "), 420)
   };
 }
 
@@ -1405,10 +1408,11 @@ function coText(f) {
 }
 
 function loadRoads() {
-  const districts = ["d4", "d10", "d6", "d8"];
+  const districts = ["d3", "d4", "d10", "d6", "d8"];
+  const ccDistricts = ["d3", "d6"];
   const caFiles = [
     ...districts.map(d => "https://cwwp2.dot.ca.gov/data/" + d + "/lcs/lcsStatus" + d.toUpperCase() + ".json"),
-    "https://cwwp2.dot.ca.gov/data/d6/cc/ccStatusD06.json",
+    ...ccDistricts.map(d => "https://cwwp2.dot.ca.gov/data/" + d + "/cc/ccStatus" + d.toUpperCase() + ".json"),
     "https://cwwp2.dot.ca.gov/data/d6/rwis/rwisStatusD06.json"
   ];
   const coFile = "https://api-511x-co.carsprogram.org/events/map-features?eventClassifications=roadClosures,roadReports,roadWork,chainLaws";
@@ -1428,10 +1432,12 @@ function loadRoads() {
       return;
     }
     const caItems = [];
+    const lcsEnd = districts.length;
+    const ccEnd = lcsEnd + ccDistricts.length;
     results.slice(0, caFiles.length).forEach((d, idx) => {
       const rows = (d && d.data) || [];
-      if (idx < districts.length) rows.forEach(r => { if (r.lcs) caItems.push(caClosureText(r.lcs)); });
-      else if (idx === districts.length) rows.forEach(r => { if (r.cc) caItems.push(ccText(r.cc)); });
+      if (idx < lcsEnd) rows.forEach(r => { if (r.lcs) caItems.push(caClosureText(r.lcs)); });
+      else if (idx < ccEnd) rows.forEach(r => { if (r.cc) caItems.push(ccText(r.cc)); });
       else rows.forEach(r => { if (r.rwis) caItems.push(rwisText(r.rwis)); });
     });
     const coItems = ((results[caFiles.length] && results[caFiles.length].features) || []).map(coText).filter(Boolean);
@@ -1447,8 +1453,8 @@ function loadRoads() {
         ? caItems.filter(r => r && z.routes.includes(r.route) && r.districts.some(d => z.districts.includes(d)))
         : coItems.filter(r => (r.min === null || r.max === null) || (r.min <= z.max && r.max >= z.min));
       nextMap[c.id] = match
-        .sort((a, b) => (b.mainline ? 1 : 0) - (a.mainline ? 1 : 0))
-        .filter(r => !seen.has(r.text) && seen.add(r.text))
+        .sort((a, b) => (b.mainline ? 1 : 0) - (a.mainline ? 1 : 0) || (b.priority || 0) - (a.priority || 0))
+        .filter(r => { const k = r.dedupeKey || r.text; return !seen.has(k) && seen.add(k); })
         .slice(0, 4)
         .map(r => ({ level: r.level, text: r.text }));
     });
