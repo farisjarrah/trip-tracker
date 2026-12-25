@@ -272,7 +272,9 @@ const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
 const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
-const APP_VERSION = "2026-12-24 · More 3A / 3B stops";
+const OPTIONS = ["A", "B", "C"];
+const OPTION_TOTALS = { A: 1566, B: 1566, C: 1347 };
+const APP_VERSION = "2026-12-25 · Three route options";
 
 const LEG1 = {
   index: 0,
@@ -792,7 +794,7 @@ function loadState() {
     if (![0, 1, 2].includes(Number(cleaned.stage))) cleaned.stage = 0;
     else cleaned.stage = Number(cleaned.stage);
     if (cleaned.theme !== "dark" && cleaned.theme !== "light") cleaned.theme = "light";
-    if (cleaned.option !== "A" && cleaned.option !== "B") cleaned.option = "A";
+    if (!OPTIONS.includes(cleaned.option)) cleaned.option = "A";
     return cleaned;
   } catch (err) {
     return { ...DEFAULT_STATE };
@@ -834,8 +836,17 @@ function appleStopPlace(stop) {
   return applePlace(stop.map);
 }
 
+function matchesGroup(group, option) {
+  const g = group || "both";
+  return g === "both" || g.includes(option);
+}
+
+function legLabel(option, legIndex) {
+  return (legIndex + 1) + option;
+}
+
 function legCitiesFor(option, legIndex) {
-  return CITIES.filter(c => c.leg === legIndex && (c.group === "both" || c.group === option));
+  return CITIES.filter(c => c.leg === legIndex && matchesGroup(c.group, option));
 }
 
 function appleLegRoute(option, legIndex) {
@@ -848,12 +859,15 @@ function appleLegRoute(option, legIndex) {
   return url;
 }
 
+const FULL_ROUTE_WAYPOINTS = {
+  A: ["Truckee, CA", "Reno, NV", "Elko, NV", "Salt Lake City, UT", "Cheyenne, WY"],
+  B: ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Four Points by Sheraton Salt Lake City Airport, UT", "Cheyenne, WY"],
+  C: ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Cove Fort, UT", "Grand Junction, CO", "Glenwood Springs, CO", "Vail, CO"]
+};
+
 function appleFullRoute(option) {
-  const stops = option === "B"
-    ? ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Cove Fort, UT", "Grand Junction, CO", "Glenwood Springs, CO", "Vail, CO"]
-    : ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Four Points by Sheraton Salt Lake City Airport, UT", "Cheyenne, WY"];
   let url = "https://maps.apple.com/directions?source=" + encodeURIComponent("San Francisco, CA") + "&destination=" + encodeURIComponent("Denver, CO") + "&mode=driving";
-  stops.forEach(s => { url += "&waypoint=" + encodeURIComponent(s); });
+  FULL_ROUTE_WAYPOINTS[option].forEach(s => { url += "&waypoint=" + encodeURIComponent(s); });
   return url;
 }
 
@@ -923,7 +937,7 @@ function applyTheme() {
 }
 
 function stopsFrom(fromId, option) {
-  return STOPS.filter(s => s.from === fromId && ((s.group || "both") === "both" || s.group === option)).sort((a, b) => a.seq - b.seq);
+  return STOPS.filter(s => s.from === fromId && matchesGroup(s.group, option)).sort((a, b) => a.seq - b.seq);
 }
 
 function statusPill(stop) {
@@ -934,7 +948,7 @@ function statusPill(stop) {
 }
 
 function miniMap(city, option) {
-  const line = ROUTE_LINES.find(l => l.leg === city.leg && (l.option === option || l.option === "both"));
+  const line = ROUTE_LINES.find(l => l.leg === city.leg && matchesGroup(l.option, option));
   const cities = legCitiesFor(option, city.leg);
   const coords = [...line.coordinates, ...cities.map(c => [c.lon, c.lat])];
   const lats = coords.map(c => c[1]);
@@ -1023,7 +1037,7 @@ function renderIntro() {
     : `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2B ~280 mi · 4h 10m</span><span>Leg 3B ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`;
   const leg = OPTION_LEGS[o][state.stage];
   const dotBtns = leg.dot.map(code => linkBtn(DOT[code].hero, DOT[code].short + " live map")).join("");
-  target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${leg.label} of 3 · Option ${o} · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
+  target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${legLabel(o, state.stage)} of 3 · Option ${o} · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
       <div class="btn-row">${linkBtn(appleLegRoute(o, leg.index), "This leg · Apple Maps", true)}<button id="refreshBtn" class="btn small" type="button">Refresh live data</button></div></div>
     ${timelineHtml}
     <div class="road">${esc(leg.roads)}</div>
@@ -1032,11 +1046,12 @@ function renderIntro() {
 }
 
 function milesFromSf(city, option) {
-  return option === "B" && city.miB != null ? city.miB : city.mi;
+  const key = "mi" + option;
+  return city[key] != null ? city[key] : city.mi;
 }
 
 function milesToDenver(city, option) {
-  return (option === "B" ? 1347 : 1566) - milesFromSf(city, option);
+  return OPTION_TOTALS[option] - milesFromSf(city, option);
 }
 
 function renderCity(city, option) {
@@ -1112,7 +1127,7 @@ function renderJourney() {
 
   if (state.stage < 2) {
     const nextLeg = OPTION_LEGS[option][state.stage + 1];
-    html += `<div class="continue"><button class="btn primary" type="button" data-stage="${state.stage + 1}">Continue to Leg ${nextLeg.label} →</button></div>`;
+    html += `<div class="continue"><button class="btn primary" type="button" data-stage="${state.stage + 1}">Continue to Leg ${legLabel(option, state.stage + 1)} →</button></div>`;
   } else {
     html += `<div class="continue">${linkBtn(appleFullRoute(option), "Trip complete · Open full route in Apple Maps", true)}</div>`;
   }
@@ -1383,7 +1398,7 @@ function setStage(stage) {
 }
 
 function setOption(option) {
-  state.option = option === "B" ? "B" : "A";
+  state.option = OPTIONS.includes(option) ? option : "A";
   saveState();
   renderAll();
   window.scrollTo({ top: 0, behavior: "smooth" });
