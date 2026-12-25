@@ -249,8 +249,8 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 <div class="app">
 <header class="topbar">
   <div>
-    <div class="eyebrow">Winter road trip · I-80 / Donner Summit avoided</div>
-    <h1>SF → Denver · Southern Winter Route</h1>
+    <div class="eyebrow">Winter road trip · I-80 / I-15 / I-70 options</div>
+    <h1>SF → Denver · Winter Route Options</h1>
     <p class="sub">San Francisco → Truckee / Reno or Las Vegas → Salt Lake City or Cove Fort → Denver · I-80 E / I-25 S, I-15 N / I-80 E, or I-15 N / I-70 E</p>
   </div>
   <div class="top-actions">
@@ -271,9 +271,9 @@ footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0
 const STORAGE_KEY = "southernBypassSimple";
 const DATA_KEY = "southernBypassData";
 const MIN_MANUAL_REFRESH_MS = 60000;
-const DEFAULT_STATE = { stage: 0, theme: "light", option: "B" };
+const DEFAULT_STATE = { stage: 0, theme: "light", option: "A" };
 const OPTIONS = ["A", "B", "C"];
-const OPTION_TOTALS = { A: 1450, B: 1566, C: 1347 };
+const OPTION_TOTALS = { A: 1290, B: 1566, C: 1347 };
 const APP_VERSION = "2026-12-25 · Three route options";
 
 const LEG1 = {
@@ -290,7 +290,52 @@ const LEG1 = {
   dot: ["CA", "NV"]
 };
 
+const LEG1_A = {
+  index: 0,
+  label: "1A",
+  from: "San Francisco, CA",
+  to: "Truckee, CA",
+  miles: 194,
+  hours: "~3 hr 10 min",
+  states: ["CA"],
+  roads: "I-80 East (Bay Bridge → Emeryville → Vallejo → Sacramento → Donner Summit)",
+  via: "Oakland · Berkeley · Vallejo · Vacaville · Davis · Sacramento · Roseville · Auburn · Colfax · Donner Summit · Truckee",
+  watch: "I-80 east crosses Donner Summit (~7,239 ft), where Caltrans chain controls and closures are common in winter storms. Check QuickMap and CHP before crossing; carry chains and watch the steep grade from Colfax to the summit.",
+  dot: ["CA"]
+};
+
+const LEG3_SLC_DENVER = {
+  index: 2,
+  label: "3A/3B",
+  from: "Salt Lake City, UT",
+  to: "Denver, CO",
+  miles: 556,
+  hours: "~7 hr 55 min",
+  states: ["UT", "WY", "CO"],
+  roads: "I-80 East → I-25 South",
+  via: "Four Points SLC Airport · Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
+  watch: "Four Points by Sheraton SLC Airport (I-80 Exit 113) and Love's #436 (Exit 118) sit west of I-15, so reaching them from downtown SLC is a short westbound detour before heading east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
+  dot: ["UT", "WY", "CO"]
+};
+
 const OPTION_LEGS = {
+  A: [
+    LEG1_A,
+    {
+      index: 1,
+      label: "2A",
+      from: "Truckee, CA",
+      to: "Salt Lake City, UT",
+      miles: 540,
+      hours: "~8 hr 05 min",
+      states: ["CA", "NV", "UT"],
+      roads: "I-80 East across Nevada → Bonneville Salt Flats → Salt Lake City",
+      via: "Reno · Fernley · Fallon · Lovelock · Winnemucca · Battle Mountain · Elko · Wells · Pequop Summit · West Wendover · Bonneville",
+      watch: "I-80 across Nevada has long remote stretches between services, especially Pequop Summit (~6,967 ft) and the Great Salt Lake Desert. NDOT wind and snow closures are frequent in winter; carry water, fuel, and chains and check NVRoads and UDOT before departure.",
+      dot: ["NV", "UT"]
+    },
+    LEG3_SLC_DENVER
+  ],
   B: [
     LEG1,
     {
@@ -306,19 +351,7 @@ const OPTION_LEGS = {
       watch: "Virgin River Gorge crosswinds and heavy trucks, then the 5,500–6,000 ft plateau from Cedar City to Cove Fort where UDOT winter traction controls apply in storms. Overnight lows near 15°F can leave frost on bridges and overpasses. Leg 2 ends at Four Points by Sheraton SLC Airport (200 N Admiral Byrd Rd, I-80 Exit 113), west of I-15.",
       dot: ["NV", "AZ", "UT"]
     },
-    {
-      index: 2,
-      label: "3B",
-      from: "Salt Lake City, UT",
-      to: "Denver, CO",
-      miles: 556,
-      hours: "~7 hr 55 min",
-      states: ["UT", "WY", "CO"],
-      roads: "I-80 East → I-25 South",
-      via: "Four Points SLC Airport · Echo Canyon · Evanston · Rock Springs · Rawlins · Laramie · Cheyenne · Fort Collins",
-      watch: "Four Points by Sheraton SLC Airport (I-80 Exit 113) and Love's #436 (Exit 118) sit west of I-15, so reaching them from downtown SLC is a short westbound detour before heading east over Echo Canyon and Wyoming's high plains into Cheyenne, then I-25 south to Denver. Check UDOT and WYDOT before departure for wind, snow, and traction controls.",
-      dot: ["UT", "WY", "CO"]
-    }
+    LEG3_SLC_DENVER
   ],
   C: [
     LEG1,
@@ -363,7 +396,8 @@ const DOT = {
       { label: "CA-152", url: "https://roads.dot.ca.gov/?roadnumber=152" },
       { label: "I-5", url: "https://roads.dot.ca.gov/?roadnumber=5" },
       { label: "CA-58", url: "https://roads.dot.ca.gov/?roadnumber=58" },
-      { label: "I-15", url: "https://roads.dot.ca.gov/?roadnumber=15" }
+      { label: "I-15", url: "https://roads.dot.ca.gov/?roadnumber=15" },
+      { label: "I-80", url: "https://roads.dot.ca.gov/?roadnumber=80" }
     ],
     extra: [
       { label: "Road conditions", url: "https://roads.dot.ca.gov/" },
@@ -438,7 +472,21 @@ const DOT = {
 };
 
 const CITIES = [
-  { id: "sf", leg: 0, group: "BC", name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", mi: 0, dotIdx: [0], elev: "~80 ft" },
+  { id: "sf", leg: 0, group: "ABC", name: "San Francisco", state: "CA", lat: 37.7749, lon: -122.4194, role: "Start", mi: 0, miA: 0, dotIdx: [0, 6], elev: "~80 ft" },
+  { id: "sacramento-a", leg: 0, group: "A", name: "Sacramento", state: "CA", lat: 38.5816, lon: -121.4944, role: "I-80 capital corridor", miA: 87, dotIdx: [6], elev: "~30 ft" },
+  { id: "donnersummit", leg: 0, group: "A", name: "Donner Summit", state: "CA", lat: 39.3135, lon: -120.3225, role: "I-80 summit · chain controls", miA: 171, dotIdx: [6], elev: "~7,240 ft" },
+  { id: "truckee", leg: 0, group: "A", name: "Truckee", state: "CA", lat: 39.3280, lon: -120.1830, role: "Leg 1A end · I-80 / CA-89", miA: 194, dotIdx: [6], elev: "~5,800 ft" },
+  { id: "truckee-start", leg: 1, group: "A", name: "Truckee", state: "CA", lat: 39.3280, lon: -120.1830, role: "Leg 2A start · I-80 E", miA: 194, dotIdx: [6], elev: "~5,800 ft" },
+  { id: "reno", leg: 1, group: "A", name: "Reno", state: "NV", lat: 39.5296, lon: -119.8138, role: "Truckee Meadows · I-80 / US-395", miA: 219, dotIdx: [0], elev: "~4,500 ft" },
+  { id: "fernley", leg: 1, group: "A", name: "Fernley", state: "NV", lat: 39.2547, lon: -119.2349, role: "I-80 Exit 48 / US-95 Alt.", miA: 252, dotIdx: [0], elev: "~4,160 ft" },
+  { id: "fallon", leg: 1, group: "A", name: "Fallon / Trinity Junction", state: "NV", lat: 39.4735, lon: -118.7724, role: "I-80 Exit 83 / US-95", miA: 287, dotIdx: [0], elev: "~3,960 ft" },
+  { id: "lovelock", leg: 1, group: "A", name: "Lovelock", state: "NV", lat: 40.1802, lon: -118.4763, role: "I-80 Exit 105 · Humboldt Valley", miA: 309, dotIdx: [0], elev: "~3,980 ft" },
+  { id: "winnemucca", leg: 1, group: "A", name: "Winnemucca", state: "NV", lat: 40.9730, lon: -117.7376, role: "I-80 Exit 176 / US-95", miA: 380, dotIdx: [0], elev: "~4,290 ft" },
+  { id: "battlemountain", leg: 1, group: "A", name: "Battle Mountain", state: "NV", lat: 40.6441, lon: -116.9344, role: "I-80 Exit 231 / US-305", miA: 435, dotIdx: [0], elev: "~4,600 ft" },
+  { id: "elko", leg: 1, group: "A", name: "Elko", state: "NV", lat: 40.8324, lon: -115.7631, role: "I-80 Exit 301 · Ruby Mountains", miA: 505, dotIdx: [0], elev: "~5,060 ft" },
+  { id: "wells", leg: 1, group: "A", name: "Wells", state: "NV", lat: 41.1107, lon: -114.9650, role: "I-80 Exit 352 / US-93", miA: 556, dotIdx: [0], elev: "~5,630 ft" },
+  { id: "wendover", leg: 1, group: "A", name: "West Wendover / Bonneville", state: "NV", lat: 40.7291, lon: -114.0386, role: "I-80 Exit 410 · NV/UT line", miA: 614, dotIdx: [0], elev: "~4,340 ft" },
+  { id: "slc-end", leg: 1, group: "A", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 2A end · I-80 E", miA: 734, dotIdx: [0], elev: "~4,290 ft" },
   { id: "sanjose", leg: 0, group: "BC", name: "San Jose / I-280 to US-101", state: "CA", lat: 37.3562, lon: -121.9317, role: "I-280 southern end", mi: 48, dotIdx: [0, 1], elev: "~30 ft" },
   { id: "santanella", leg: 0, group: "BC", name: "Santa Nella / Firebaugh", state: "CA", lat: 37.1045, lon: -121.0158, role: "CA-152 / I-5 junction", mi: 115, dotIdx: [2, 3], elev: "~150 ft" },
   { id: "buttonwillow", leg: 0, group: "BC", name: "Buttonwillow", state: "CA", lat: 35.3997, lon: -119.4004, role: "I-5 / CA-58 east turnoff", mi: 220, dotIdx: [3, 4], elev: "~290 ft" },
@@ -451,14 +499,14 @@ const CITIES = [
   { id: "beaver", leg: 1, group: "BC", name: "Beaver", state: "UT", lat: 38.2654, lon: -112.6446, role: "High plateau ~6,000 ft", mi: 827, dotIdx: [0], elev: "~5,880 ft" },
   { id: "nephi", leg: 1, group: "B", name: "Nephi", state: "UT", lat: 39.6923, lon: -111.8361, role: "Fillmore–Nephi open stretch", mi: 947, dotIdx: [0], elev: "~5,130 ft" },
   { id: "fourpoints-end", leg: 1, group: "B", name: "Four Points by Sheraton SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Leg 2 end · hotel · I-80 Exit 113", mi: 1018, dotIdx: [0], elev: "~4,250 ft" },
-  { id: "slc", leg: 2, group: "AB", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 3A / 3B start · I-80 E", mi: 1010, dotIdx: [0], elev: "~4,290 ft" },
-  { id: "fourpoints", leg: 2, group: "AB", name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", mi: 1018, dotIdx: [0], elev: "~4,250 ft" },
-  { id: "evanston", leg: 2, group: "AB", name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", mi: 1065, dotIdx: [0], elev: "~6,760 ft" },
-  { id: "rocksprings", leg: 2, group: "AB", name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", mi: 1175, dotIdx: [0], elev: "~6,280 ft" },
-  { id: "rawlins", leg: 2, group: "AB", name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", mi: 1335, dotIdx: [0], elev: "~6,850 ft" },
-  { id: "laramie", leg: 2, group: "AB", name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", mi: 1455, dotIdx: [0], elev: "~7,160 ft" },
-  { id: "cheyenne", leg: 2, group: "AB", name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", mi: 1505, dotIdx: [0], elev: "~6,120 ft" },
-  { id: "fortcollins", leg: 2, group: "AB", name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", mi: 1540, dotIdx: [0, 1], elev: "~4,930 ft" },
+  { id: "slc", leg: 2, group: "AB", name: "Salt Lake City", state: "UT", lat: 40.7608, lon: -111.8910, role: "Leg 3A / 3B start · I-80 E", mi: 1010, miA: 734, dotIdx: [0], elev: "~4,290 ft" },
+  { id: "fourpoints", leg: 2, group: "AB", name: "Four Points SLC Airport", state: "UT", lat: 40.7724519, lon: -112.022108, role: "Four Points by Sheraton · I-80 Exit 113", mi: 1018, miA: 742, dotIdx: [0], elev: "~4,250 ft" },
+  { id: "evanston", leg: 2, group: "AB", name: "Evanston", state: "WY", lat: 41.2712, lon: -110.9575, role: "I-80 / WY line", mi: 1065, miA: 789, dotIdx: [0], elev: "~6,760 ft" },
+  { id: "rocksprings", leg: 2, group: "AB", name: "Rock Springs", state: "WY", lat: 41.5969, lon: -109.2024, role: "I-80 high desert", mi: 1175, miA: 899, dotIdx: [0], elev: "~6,280 ft" },
+  { id: "rawlins", leg: 2, group: "AB", name: "Rawlins", state: "WY", lat: 41.7872, lon: -107.2557, role: "I-80 continental divide", mi: 1335, miA: 1059, dotIdx: [0], elev: "~6,850 ft" },
+  { id: "laramie", leg: 2, group: "AB", name: "Laramie", state: "WY", lat: 41.3032, lon: -105.5945, role: "I-80 Laramie Valley", mi: 1455, miA: 1179, dotIdx: [0], elev: "~7,160 ft" },
+  { id: "cheyenne", leg: 2, group: "AB", name: "Cheyenne", state: "WY", lat: 41.1461, lon: -104.8328, role: "I-80 / I-25 S junction", mi: 1505, miA: 1229, dotIdx: [0], elev: "~6,120 ft" },
+  { id: "fortcollins", leg: 2, group: "AB", name: "Fort Collins", state: "CO", lat: 40.5853, lon: -105.0097, role: "I-25 Front Range", mi: 1540, miA: 1264, dotIdx: [0, 1], elev: "~4,930 ft" },
   { id: "covefortjct", leg: 1, group: "C", name: "Cove Fort / I-70 Junction", state: "UT", lat: 38.575, lon: -112.598, role: "I-15 Exit 135 → I-70 E", mi: 867, dotIdx: [0], elev: "~6,100 ft" },
   { id: "salina", leg: 2, group: "C", name: "Salina", state: "UT", lat: 38.9469, lon: -111.8605, role: "I-70 / US-50 junction", mi: 902, dotIdx: [0], elev: "~5,280 ft" },
   { id: "greenriver", leg: 2, group: "C", name: "Green River", state: "UT", lat: 38.9955, lon: -110.1597, role: "I-70 Colorado River crossing", mi: 962, dotIdx: [0], elev: "~4,080 ft" },
@@ -467,12 +515,24 @@ const CITIES = [
   { id: "vail", leg: 2, group: "C", name: "Vail", state: "CO", lat: 39.6403, lon: -106.3742, role: "I-70 Vail Pass approach", mi: 1232, dotIdx: [0, 1], elev: "~8,200 ft" },
   { id: "eisenhower", leg: 2, group: "C", name: "Eisenhower Tunnel", state: "CO", lat: 39.679, lon: -105.914, role: "Continental Divide · ~11,000 ft", mi: 1267, dotIdx: [0, 1], elev: "~11,000 ft" },
   { id: "idahoSprings", leg: 2, group: "C", name: "Idaho Springs", state: "CO", lat: 39.7425, lon: -105.5144, role: "I-70 Clear Creek Canyon", mi: 1302, dotIdx: [0, 1], elev: "~7,520 ft" },
-  { id: "denver", leg: 2, group: "both", name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", mi: 1566, miC: 1347, dotIdx: [0, 1], elev: "~5,250 ft" }
+  { id: "denver", leg: 2, group: "both", name: "Denver", state: "CO", lat: 39.7392, lon: -104.9903, role: "Destination", mi: 1566, miA: 1290, miC: 1347, dotIdx: [0, 1], elev: "~5,250 ft" }
 ];
 
 const ALERT_POINTS = CITIES.map(c => ({ id: c.id, label: c.name, lat: c.lat, lon: c.lon }));
 
 const ROUTE_LINES = [
+  {
+    leg: 0,
+    option: "A",
+    name: "Leg 1A corridor · I-80 over Donner Summit",
+    coordinates: [[-122.419449, 37.774939], [-122.387, 37.822], [-122.303, 37.868], [-122.267, 37.886], [-122.276, 37.925], [-122.295, 37.957], [-122.263, 37.995], [-122.278, 38.055], [-122.187, 38.098], [-122.062, 38.114], [-121.878, 38.132], [-121.739, 38.196], [-121.673, 38.256], [-121.494, 38.582], [-121.384, 38.636], [-121.304, 38.695], [-121.249, 38.759], [-121.087, 38.842], [-120.954, 38.898], [-120.843, 38.925], [-120.765, 38.983], [-120.702, 39.044], [-120.617, 39.098], [-120.534, 39.154], [-120.467, 39.202], [-120.377, 39.251], [-120.322, 39.313], [-120.183, 39.328]]
+  },
+  {
+    leg: 1,
+    option: "A",
+    name: "Leg 2A corridor · I-80 across Nevada",
+    coordinates: [[-120.183, 39.328], [-119.94, 39.371], [-119.814, 39.53], [-119.72, 39.52], [-119.556, 39.456], [-119.345, 39.39], [-119.235, 39.255], [-119.0, 39.36], [-118.773, 39.474], [-118.55, 39.75], [-118.476, 40.18], [-118.35, 40.55], [-118.05, 40.8], [-117.738, 40.973], [-117.4, 40.82], [-117.1, 40.72], [-116.934, 40.644], [-116.6, 40.73], [-116.2, 40.8], [-115.763, 40.832], [-115.35, 40.95], [-114.965, 41.111], [-114.6, 41.32], [-114.25, 41.34], [-114.039, 40.729], [-113.7, 40.72], [-113.3, 40.73], [-112.9, 40.74], [-112.5, 40.75], [-112.022, 40.772], [-111.891, 40.761]]
+  },
   {
     leg: 0,
     option: "BC",
@@ -708,7 +768,10 @@ const WMO = {
 };
 
 const ROAD_ZONES = {
-  sf: { state: "CA", districts: ["d4"], routes: ["I-280"] },
+  sf: { state: "CA", districts: ["d4"], routes: ["I-280", "I-80"] },
+  "sacramento-a": { state: "CA", districts: ["d4"], routes: ["I-80"] },
+  donnersummit: { state: "CA", districts: ["d4"], routes: ["I-80"] },
+  truckee: { state: "CA", districts: ["d4"], routes: ["I-80"] },
   sanjose: { state: "CA", districts: ["d4"], routes: ["I-280", "US-101"] },
   santanella: { state: "CA", districts: ["d4", "d10", "d6"], routes: ["US-101", "CA-152", "I-5"] },
   buttonwillow: { state: "CA", districts: ["d6"], routes: ["I-5", "CA-58"] },
@@ -723,7 +786,7 @@ const ROAD_ZONES = {
   denver: { state: "CO", min: 190, max: 290 }
 };
 
-const CA_ROUTES = ["I-280", "US-101", "CA-152", "I-5", "CA-58", "I-15"];
+const CA_ROUTES = ["I-280", "US-101", "CA-152", "I-5", "CA-58", "I-15", "I-80"];
 
 let state = loadState();
 let dataCache = loadDataCache();
@@ -794,7 +857,7 @@ function loadState() {
     if (![0, 1, 2].includes(Number(cleaned.stage))) cleaned.stage = 0;
     else cleaned.stage = Number(cleaned.stage);
     if (cleaned.theme !== "dark" && cleaned.theme !== "light") cleaned.theme = "light";
-    if (!OPTIONS.includes(cleaned.option)) cleaned.option = "B";
+    if (!OPTIONS.includes(cleaned.option)) cleaned.option = "A";
     return cleaned;
   } catch (err) {
     return { ...DEFAULT_STATE };
@@ -860,6 +923,7 @@ function appleLegRoute(option, legIndex) {
 }
 
 const FULL_ROUTE_WAYPOINTS = {
+  A: ["Truckee, CA", "Reno, NV", "Winnemucca, NV", "Elko, NV", "Wells, NV", "West Wendover, NV", "Salt Lake City, UT", "Cheyenne, WY"],
   B: ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Salt Lake City, UT", "Four Points by Sheraton Salt Lake City Airport, UT", "Cheyenne, WY"],
   C: ["San Jose, CA", "Buttonwillow, CA", "Las Vegas, NV", "Cove Fort, UT", "Grand Junction, CO", "Glenwood Springs, CO", "Vail, CO"]
 };
@@ -1008,6 +1072,7 @@ function miniMap(city, option) {
 
 function renderOptionBar() {
   const opts = [
+    { key: "A", title: "Option A · via Truckee & I-80 E", sub: "I-80 E → I-25 S · ~1,290 mi · 19h 10m" },
     { key: "B", title: "Option B · via Salt Lake City", sub: "I-15 N → I-80 E / I-25 S · ~1,566 mi · 22h 31m" },
     { key: "C", title: "Option C · via I-70 East", sub: "I-15 N → Cove Fort → I-70 E · ~1,350 mi · ~20h" }
   ];
@@ -1019,9 +1084,9 @@ function renderOptionBar() {
 function renderLegBar() {
   const o = state.option;
   const items = [
-    { stage: 0, num: "1", title: "San Francisco → Las Vegas", sub: "Leg 1 · ~587 mi" },
-    { stage: 1, num: "2" + o, title: o === "B" ? "Las Vegas → Salt Lake City" : "Las Vegas → Cove Fort / I-15 East Turnoff", sub: o === "B" ? "Leg 2B · ends at Four Points by Sheraton" : "Leg 2C · I-70 E turnoff at Cove Fort" },
-    { stage: 2, num: "3" + o, title: o === "B" ? "Salt Lake City → Denver" : "Cove Fort → Denver", sub: o === "B" ? "Leg 3B · I-80 / I-25 to Denver" : "Leg 3C · I-70 E to Denver" }
+    { stage: 0, num: "1" + o, title: o === "A" ? "San Francisco → Truckee" : "San Francisco → Las Vegas", sub: o === "A" ? "Leg 1A · I-80 E over Donner Summit" : "Leg 1 · ~587 mi" },
+    { stage: 1, num: "2" + o, title: o === "A" ? "Truckee → Salt Lake City" : (o === "B" ? "Las Vegas → Salt Lake City" : "Las Vegas → Cove Fort / I-15 East Turnoff"), sub: o === "A" ? "Leg 2A · I-80 E across Nevada" : (o === "B" ? "Leg 2B · ends at Four Points by Sheraton" : "Leg 2C · I-70 E turnoff at Cove Fort") },
+    { stage: 2, num: "3" + o, title: o === "C" ? "Cove Fort → Denver" : "Salt Lake City → Denver", sub: o === "C" ? "Leg 3C · I-70 E to Denver" : "Leg 3" + o + " · I-80 / I-25 to Denver" }
   ];
   document.getElementById("legBar").innerHTML = items.map(item =>
     `<button type="button" class="leg-btn ${state.stage === item.stage ? "active" : ""}" data-stage="${item.stage}"><span class="leg-num">${item.num}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.sub)}</small></span></button>`
@@ -1031,9 +1096,11 @@ function renderLegBar() {
 function renderIntro() {
   const target = document.getElementById("intro");
   const o = state.option;
-  const timelineHtml = o === "B"
-    ? `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2B ~423 mi · 6h 06m</span><span>Leg 3B ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`
-    : `<div class="timeline"><strong>Route timeline · C</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2C ~280 mi · 4h 10m</span><span>Leg 3C ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`;
+  const timelineHtml = o === "A"
+    ? `<div class="timeline"><strong>Route timeline · A</strong><span>Leg 1A ~194 mi · 3h 10m</span><span>Leg 2A ~540 mi · 8h 05m</span><span>Leg 3A ~556 mi · 7h 55m</span><span>~1,290 mi · 19h 10m Apple Maps</span></div>`
+    : (o === "B"
+      ? `<div class="timeline"><strong>Route timeline · B</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2B ~423 mi · 6h 06m</span><span>Leg 3B ~556 mi · 7h 55m</span><span>~1,566 mi · 22h 31m Apple Maps</span></div>`
+      : `<div class="timeline"><strong>Route timeline · C</strong><span>Leg 1 ~587 mi · 8h 30m</span><span>Leg 2C ~280 mi · 4h 10m</span><span>Leg 3C ~480 mi · 7h 20m</span><span>~1,350 mi · ~20h Apple Maps</span></div>`);
   const leg = OPTION_LEGS[o][state.stage];
   const dotBtns = leg.dot.map(code => linkBtn(DOT[code].hero, DOT[code].short + " live map")).join("");
   target.innerHTML = `<div class="intro-head"><div><div class="eyebrow">Leg ${legLabel(o, state.stage)} of 3 · Option ${o} · ${esc(leg.states.join(" / "))}</div><h2>${esc(leg.from)} → ${esc(leg.to)}</h2><p class="sub">${leg.miles} mi · ${esc(leg.hours)}</p></div>
@@ -1397,7 +1464,7 @@ function setStage(stage) {
 }
 
 function setOption(option) {
-  state.option = OPTIONS.includes(option) ? option : "B";
+  state.option = OPTIONS.includes(option) ? option : "A";
   saveState();
   renderAll();
   window.scrollTo({ top: 0, behavior: "smooth" });
